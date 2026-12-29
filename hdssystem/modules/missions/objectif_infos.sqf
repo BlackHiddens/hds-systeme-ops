@@ -45,19 +45,8 @@ _tacheDesc = format ["Rechercher la %1 dans la zone d'opération",_veh_nom];
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"intel"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _intelobj] call hds_fnc_debugTache;
-//création de l'add action pour récuperer les documents
-_Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
-[_intelobj,"Récupérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",{},{},
-  {
-  deleteVehicle _target;
-  },
-{},[],3,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_intelobj];
-
-//Attend que la tache soit effectué ou que l'objet n'existe plus
-waitUntil {!alive _intelobj ||[_tache] call BIS_fnc_taskCompleted}; // Si la tache est accomplie
-if (!alive _intelobj) then {
-  [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
-};
+// Ramasser l'objet ; détruit ou supprimé, la tâche échoue.
+[[_intelobj], _tache, 3] call hds_fnc_objetsRamasser;
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;
 

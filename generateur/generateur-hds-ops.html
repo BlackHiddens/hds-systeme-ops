@@ -1249,7 +1249,7 @@ const STEPS = {
   collecter: {
     label: 'Récupérer des objets',
     group: 'Tâches',
-    help: 'Récupérer des objets. Pose-les dans l’éditeur et nomme-les (caisse_0), ou laisse le script les créer.',
+    help: 'Récupérer des objets : si l’un est détruit ou supprimé, la tâche échoue. Pose-les dans l’éditeur et nomme-les (caisse_0), ou laisse le script les créer.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
@@ -1354,7 +1354,7 @@ const STEPS = {
   telecharger: {
     label: 'Pirater un objet',
     group: 'Tâches',
-    help: 'Pirater un ordinateur ou une radio. Pose l’objet et nomme-le, ou laisse le script créer un ordinateur.',
+    help: 'Pirater un ordinateur ou une radio : s’il est détruit ou supprimé, la tâche échoue. Pose l’objet et nomme-le, ou laisse le script créer un ordinateur.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
@@ -2548,7 +2548,7 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
 /* ---------- diagnostic : lire le journal copié depuis le jeu ---------- */
 /* Les scripts livrés : c'est ce qui dit si une erreur vient du script ou d'un
    mod. À tenir à jour avec les .sqf du dépôt. */
-const DG_SCRIPTS = new Set(('capture creer action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
+const DG_SCRIPTS = new Set(('objets capture creer action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
 /* Ceux-là sont écrits par le générateur : une erreur dedans se règle ici. */
 const DG_A_TOI = new Set(['mes-reglages', 'init-scenario']);
 /* Ces noms-là sont dans le trafic civil livré, mais aussi chez bien des mods. */

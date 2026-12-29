@@ -98,6 +98,9 @@ véhicule, à la position choisie. Décoché : tu les poses et les nommes
 toi-même, comme avant. Les déclencheurs d'une tâche libre restent à
 poser à la main.
 
+Collecter et pirater : si un objet à ramasser ou à pirater est détruit
+(grenade, explosion) ou supprimé, la tâche échoue.
+
 Capturer une cible : elle se bat tant que sa garde tient. Quand il
 reste moins de trois hommes debout dans son groupe (elle comprise, un
 inconscient compte comme tombé), elle abandonne et lève les mains, et

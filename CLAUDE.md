@@ -8,6 +8,8 @@ Mission Arma 3 en SQF (`NewHDS.Stratis`) : occupations IA, objectifs, tactiques,
 
 `mission.sqm` n'est pas suivi par git, exprès.
 
+`architecture.md` donne la carte du projet à l'auteur et les points qui attendent son accord : la tenir à jour, et ne rien faire de ces points sans son feu vert.
+
 ## Démarrage
 
 - Serveur : `initserver.sqf` (`#include mes-parametres.sqf`) → `hdssystem/init-systeme.sqf` (`#include` des `h-init.sqf` : factions, occupations, missions, tactiques, scenario) → `hdssystem/init-scenario.sqf`.
