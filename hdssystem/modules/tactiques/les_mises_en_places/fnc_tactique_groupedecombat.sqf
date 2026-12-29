@@ -40,6 +40,7 @@ for "_i" from 1 to (_this select 4) do {
   (_this select 3),
   (_this select 1)
   ] call bis_fnc_spawngroup;
+  [_groupedecombat, _this select 0] call hds_fnc_marquerZone;
   [(_this select 0),(_this select 2),(_groupedecombat)] spawn fnc_tactique_missionsassaut;
   sleep 0.3;
 };
@@ -53,6 +54,8 @@ for "_i" from 1 to (_this select 6) do {
       (selectrandom (_this select 5)),
       (_this select 3)
       ] call bis_fnc_spawnvehicle;
+    [_vehicule select 0, _this select 0] call hds_fnc_marquerZone;
+    [_vehicule select 2, _this select 0] call hds_fnc_marquerZone;
 
     [(_this select 0),(_this select 2),(_vehicule select 2)] spawn fnc_tactique_missionassautvehicule;
     sleep 0.3;

@@ -5,29 +5,43 @@
 // ═══════════════════════════════════════════════════════════
 
 hdsversion  = "newhds.stratis";
-hdsnombase  = ["hds_base_newhds"];
-// ─── Mode debug ───
-// Ce qu'il allume : les traces dans le RPT, les messages en chat, les
-// cercles rouges de zone d'occupation et les marqueurs d'ennemis sur la
-// carte. Autrement dit, tout ce qui ne doit pas se voir en ligne.
-//
-// Il ne faut pas avoir à s'en souvenir avant une mise en ligne : la
-// valeur se déduit de qui fait tourner la mission.
-//
-//   "AUTO"  → allumé quand c'est toi qui l'héberges sur ta machine
-//             (aperçu d'éditeur, serveur local), éteint dès qu'elle
-//             tourne sur un serveur dédié. À laisser.
-//   true    → forcé allumé, même en ligne.
-//   false   → forcé éteint, même en local.
-//
-// isServer && hasInterface, c'est exactement « la machine qui héberge
-// est aussi celle où je joue ». Un serveur dédié n'a pas d'interface,
-// et un client n'est pas serveur : les deux retombent sur false.
-//
-// Le réglage CBA « Mode debug » (Échap → Options → Addons → HDS) passe
-// par-dessus en cours de partie, et comme il est déclaré global c'est
-// la valeur du serveur qui fait loi pour tout le monde.
+// ═══════════════════════════════════════════════════════════
+// TES RÉGLAGES SONT DANS mes-reglages.sqf, PAS ICI.
+// Les lignes ci-dessous ne sont qu'un filet : si l'une manque dans ton
+// fichier (copier-coller incomplet, fichier absent), le système démarre
+// quand même avec ces valeurs.
+// ═══════════════════════════════════════════════════════════
+hdsnombase      = ["hds_base_newhds"];
 hds_debug_choix = "AUTO";
+
+sontdesmanageurs  = [];
+sontdesexpertcoms = [];
+sontdesmedecins   = [];
+sontdesingenieurs = [];
+sontdespilotes    = [];
+sontdescontractor = [];
+
+sontdeslieudesoin             = [];
+sontdesarsenales              = [];
+sontdespostesdecommunications = [];
+sontdesconsolesdemission      = nil;
+
+hds_administrateurs      = ["76561198024919122"];
+hds_console_admins_seuls = false;
+
+// call compile et non #include : une faute de frappe dans tes réglages
+// ne fait tomber qu'eux, pas tout le système.
+call compile preprocessFileLineNumbers "mes-reglages.sqf";
+
+// PC de mission : à défaut, le poste de communication.
+if (isNil "sontdesconsolesdemission") then { sontdesconsolesdemission = +sontdespostesdecommunications };
+
+// ─── Mode debug ───
+// Il allume les traces dans le RPT, les messages en chat, les cercles
+// de zone et les marqueurs d'ennemis : tout ce qui ne doit pas se voir
+// en ligne. En "AUTO", allumé quand la machine qui héberge est aussi
+// celle où l'on joue, éteint sur serveur dédié. Le réglage CBA « Mode
+// debug » passe par-dessus en cours de partie.
 hdssysteme = if (hds_debug_choix isEqualType true) then {
     hds_debug_choix
 } else {
@@ -41,41 +55,13 @@ hdssysteme = if (hds_debug_choix isEqualType true) then {
 // pour elle-meme garde l'opacite qu'elle a choisie.
 hds_debug_alpha = 0.3;
 
-// ─── Rôles joueurs ───
-// Des CHAÎNES : comparées à vehicleVarName player.
-// Les noms correspondent à ceux posés dans mission.sqm :
-//   chef_alpha_0        B_Soldier_TL_F   chef d'equipe
-//   mitrailleur_alpha_0 B_soldier_AR_F
-//   grenadier_alpha_0   B_Soldier_GL_F
-//   antichar_alpha_0    B_soldier_LAT_F
-//
-// Le chef est « manageur » : il reçoit les traits ingénieur ET médecin,
-// ce qui suffit à couvrir les deux besoins avec une équipe de quatre.
-sontdesmanageurs    = ["chef_alpha_0"];
-sontdesexpertcoms   = ["grenadier_alpha_0"];   // non lu par le chemin vivant (voir note en bas)
-sontdesmedecins     = [];                      // couvert par le manageur
-sontdesingenieurs   = [];                      // couvert par le manageur
-sontdespilotes      = [];
-sontdescontractor   = [];
-
+// ─── Listes héritées, lues par aucun chemin actif ───
 sontdesappuismanageurs  = [];
 sontdesappuisexpertcoms = [];
 sontdesappuismedicals   = [];
 sontdesappuisingenieurs = [];
 sontdesappuispilotes    = [];
 sontdesappuiscontractor = [];
-
-// ─── Objets de la base ───
-// Des OBJETS, pas des chaînes : ce sont les noms de variables de
-// mission.sqm, résolus directement.
-//   arsenal_alpha_0/1  B_supplyCrate_F
-//   soins_alpha_0      Box_NATO_Support_F
-//   console_alpha_0    Land_Laptop_unfolded_F
-// initserver.sqf les repose au sol après chargement, pour qu'un
-// décalage de terrain ne les laisse pas flotter.
-sontdeslieudesoin             = [soins_alpha_0];
-sontdesarsenales              = [arsenal_alpha_0, arsenal_alpha_1];
-sontdespostesdecommunications = [console_alpha_0];
 
 lelieuestunvehicule = false;
 estunravitaillement = [[0, 0, 0], 10];
@@ -101,9 +87,6 @@ foxforactive  = isClass (configFile >> "CfgPatches" >> "FFCamoPack_Common");
 cosactive     = isClass (configFile >> "CfgPatches" >> "COS_equips");
 rdsactive     = isClass (configFile >> "CfgPatches" >> "rds_A2_Civilians");
 numbactive    = isClass (configFile >> "CfgPatches" >> "Project_Numb_3");
-
-// ─── Admins ───
-hds_administrateurs = ["76561198024919122"];
 
 prix = [0,0,0,0,0,0,0,0,0,0,0];
 
@@ -175,6 +158,9 @@ fnc_hds_ajoutaction            = compile preprocessFile "hdssystem\fonctions\ajo
 fnc_hds_arsenaux               = compile preprocessFile "hdssystem\fonctions\arsenaux.sqf";
 fnc_hds_medical                = compile preprocessFile "hdssystem\fonctions\lieumedical.sqf";
 fnc_hds_poste_de_communication = compile preprocessFile "hdssystem\fonctions\postedecommunication.sqf";
+
+// PC de mission : la fenêtre en jeu qui génère une mission à la demande.
+call compile preprocessFileLineNumbers "hdssystem\ui\console-mission.sqf";
 
 // Circuit de patrouille sur les routes d'une zone, pour les
 // equipes embarquees. Rend faux si la zone est sans route.

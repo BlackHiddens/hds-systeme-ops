@@ -1,13 +1,15 @@
 
 params ["_Position","_NomCible","_Taille"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
+private _suivi = _this param [3, createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]]];
 _Localiter = nearestLocations [[0,0,0],["NameVillage","NameCity","NameLocal","Name","Strategic"],40000];
 
 //zone globale de la missions
 _marqueurzonedecombat = [(_this select 0),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
 _marqueurlieudelivraison = [(locationposition (selectrandom _Localiter)),100,"colorBlufor"] call fnc_objectif_creermarqueur;
 _marqueurlieuderecuperation = [((_marqueurzonedecombat call bis_fnc_randomPosTrigger)),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
+(_suivi get "marqueurs") append [_marqueurzonedecombat, _marqueurlieudelivraison, _marqueurlieuderecuperation];
 
 _marqueurzonedecombat setMarkerAlpha 0;
 _marqueurlieuderecuperation setMarkerAlpha var_mission_transparance_marqueur;
@@ -18,31 +20,16 @@ _marqueurlieuderecuperation setMarkerAlpha var_mission_transparance_marqueur;
 //configuration de la Cible
 _Cible = [(_this select 0),0,(selectRandom ["I_Story_Officer_01_F"]),independent] call bis_fnc_spawnvehicle;
 _GroupeCible = [(_this select 0),independent,5] call bis_fnc_spawnGroup;
+(_suivi get "objets") append (units _GroupeCible);
+(_suivi get "objets") pushBack (_Cible select 0);
 (units _GroupeCible) join (_Cible select 0);
 _GroupeCible = (_Cible select 2);
 //Positionnement de la cible
 //--------Début des vérifications-----------------
-_TousObjetsTrouve = [(_this select 2),getpos (_Cible select 0),['house']] call fnc_objectif_liste_batimentsetplaces;
-if(count _TousObjetsTrouve isequalto 0)exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurzonedecombat;                                               //Supprime le marquer sur carte
-  deleteMarker _marqueurlieuderecuperation;
-  deleteMarker _marqueurlieudelivraison;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-_Un_Batiment_occupable = selectrandom (_TousObjetsTrouve select 0);
-if(isnil "_Un_Batiment_occupable")exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurzonedecombat;                                               //Supprime le marquer sur carte
-  deleteMarker _marqueurlieuderecuperation;
-  deleteMarker _marqueurlieudelivraison;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-//------------Fin de vérification-------------
-_Poste_dans_batiment = selectrandom ([_Un_Batiment_occupable] call BIS_fnc_buildingPositions);
+// Dans une maison s'il y en a une, sinon dehors.
+_maison = [getpos (_Cible select 0), (_this select 2)] call hds_fnc_maisonAuHasard;
 {
-  _Poste_dans_batiment = selectrandom ([_Un_Batiment_occupable] call BIS_fnc_buildingPositions);
-  _x setPos _Poste_dans_batiment;
+  if !(isNull _maison) then { _x setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
   _x forceSpeed 0;
 } foreach (units _GroupeCible);
 
@@ -56,6 +43,7 @@ _tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
 // qui pose le repere quand le mode debug est allume, et qui le
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"interact"] call BIS_fnc_taskCreate;
+(_suivi get "taches") pushBack _tache;
 [_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
 
 
@@ -96,5 +84,4 @@ deleteMarker _marqueurzonedecombat;                                             
 deleteMarker _marqueurlieuderecuperation;
 deleteMarker _marqueurlieudelivraison;
 
-tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
 true

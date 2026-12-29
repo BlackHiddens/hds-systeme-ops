@@ -36,6 +36,9 @@ if (aceestactive) then {
 // ─── Postes de communication (action ajoutée localement) ───
 [sontdespostesdecommunications] spawn fnc_hds_poste_de_communication;
 
+// ─── PC de mission (générer / nettoyer une mission) ───
+[sontdesconsolesdemission] spawn hds_fnc_consoleInstaller;
+
 // ─── Appel de renfort allié ───
 // Personne n'appelait fnc_EstUnTerminalRenfort : l'action n'existait
 // nulle part, et la fonctionnalité était donc inatteignable. On la pose

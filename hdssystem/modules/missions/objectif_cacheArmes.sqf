@@ -1,9 +1,11 @@
 params ["_Position","_NomCache","_Taille"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
+private _suivi = _this param [3, createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]]];
 
 _marqueurzonedecombat = [(_this select 0),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
 _marqueurdemission = [((_marqueurzonedecombat call bis_fnc_randomPosTrigger)),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
+(_suivi get "marqueurs") append [_marqueurzonedecombat, _marqueurdemission];
 
 _marqueurzonedecombat setMarkerAlpha 0;
 _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
@@ -19,23 +21,10 @@ _Cache = _CacheSelectionner createVehicle ([_marqueurdemission] call BIS_fnc_ran
 
 //Positionnement de la cible
 //--------Début des vérifications-----------------
-_TousObjetsTrouve = [(_this select 2),getpos _Cache,['house']] call fnc_objectif_liste_batimentsetplaces;
-if(count _TousObjetsTrouve isequalto 0)exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurdemission;
-  deleteMarker _marqueurzonedecombat;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-_Un_Batiment_occupable = selectrandom (_TousObjetsTrouve select 0);
-if(isnil "_Un_Batiment_occupable")exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurdemission;
-  deleteMarker _marqueurzonedecombat;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-//----------Fin-------------------
-_Poste_dans_batiment = selectrandom ([_Un_Batiment_occupable] call BIS_fnc_buildingPositions);
-_Cache setPos _Poste_dans_batiment;                                        //Place l'otage au coordonnées choisi
+// Dans une maison s'il y en a une, sinon la cible reste dehors.
+_maison = [getpos _Cache, (_this select 2)] call hds_fnc_maisonAuHasard;
+if !(isNull _maison) then { _Cache setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
+(_suivi get "objets") pushBack _Cache;
 
 //creation de la tache
 _tache = "TacheCache" + _rnum + str((_this select 0));
@@ -46,6 +35,7 @@ _tacheDesc = format ["Détruire %1 se trouvant dans la zone d'opération",(_this
 // qui pose le repere quand le mode debug est allume, et qui le
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"box"] call BIS_fnc_taskCreate;
+(_suivi get "taches") pushBack _tache;
 [_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
 //--------------------------------------------Condition de fin de mission-----------------------------------
 //Attendre que la caisse soit complètement détruite
@@ -60,5 +50,4 @@ deleteMarker _marqueurdemission;                                               /
 deleteMarker _marqueurzonedecombat;
 
 
-tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
 true

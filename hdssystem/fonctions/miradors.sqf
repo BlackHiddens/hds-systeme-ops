@@ -168,6 +168,7 @@ private _deja   = 0;
             ]] call hds_fnc_log;
         } else {
             _homme setPosATL _place;
+            [_homme, _centre] call hds_fnc_marquerZone;
 
             // Il regarde vers l'extérieur du secteur : c'est de là que
             // ça vient, et c'est ce qu'on attend d'un guetteur.

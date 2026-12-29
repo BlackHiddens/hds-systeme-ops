@@ -652,10 +652,10 @@ body.wiki-on .bar { display: none !important; }
         <section id="paneParamsOut" aria-label="Code des joueurs et objets" hidden>
           <ol class="howto">
             <li>Clique <b>Copier le code</b>, en bas</li>
-            <li>Ouvre <code class="path">mes-parametres.sqf</code> dans ta mission</li>
-            <li>Remplace les lignes de même nom — <b>garde le reste du fichier</b></li>
+            <li>Ouvre <code class="path">mes-reglages.sqf</code> dans ta mission</li>
+            <li><b>Efface tout</b> et colle — ce fichier ne contient que tes réglages</li>
           </ol>
-          <p class="code-file">mes-parametres.sqf</p>
+          <p class="code-file">mes-reglages.sqf</p>
           <pre class="code" id="code-params" tabindex="0"></pre>
         </section>
       </div>
@@ -707,7 +707,7 @@ body.wiki-on .bar { display: none !important; }
       <ul>
         <li><code>mission.sqm</code><span>Ta carte. Tu la fais dans l'éditeur Arma, pas dans un fichier texte.</span></li>
         <li><code>hdssystem\init-scenario.sqf</code><span>Ton scénario. Le générateur l'écrit en entier&nbsp;: onglet <b>Code</b>.</span></li>
-        <li><code>mes-parametres.sqf</code><span>Les noms que tu as donnés à tes objets dans l'éditeur&nbsp;: onglet <b>Joueurs</b>.</span></li>
+        <li><code>mes-reglages.sqf</code><span>Les noms que tu as donnés à tes objets dans l'éditeur. Le générateur l'écrit en entier&nbsp;: onglet <b>Joueurs</b>.</span></li>
       </ul>
     </div>
     <div class="wk-fg gray">
@@ -715,6 +715,7 @@ body.wiki-on .bar { display: none !important; }
       <ul>
         <li><code>hdssystem\</code><span>Le système lui-même. Tout, sauf <code>init-scenario.sqf</code>.</span></li>
         <li><code>engima\</code><span>Le trafic civil sur les routes.</span></li>
+        <li><code>mes-parametres.sqf</code><span>Le chargement des réglages et des fonctions.</span></li>
         <li><code>initserver.sqf</code><span>Le démarrage côté serveur.</span></li>
         <li><code>initplayerlocal.sqf</code><span>Le démarrage côté joueur.</span></li>
         <li><code>onplayerrespawn.sqf</code><span>Ce qui se passe quand un joueur réapparaît.</span></li>
@@ -743,7 +744,7 @@ body.wiki-on .bar { display: none !important; }
     </div></li>
     <li><span class="wk-n">3</span><div>
       <strong>Dis à HDS comment s'appellent tes objets</strong>
-      <p>Onglet <b>Joueurs</b> ici &rarr; <b>Copier les lignes</b> &rarr; remplace celles du même nom dans <code>mes-parametres.sqf</code>. Garde tout le reste du fichier.</p>
+      <p>Onglet <b>Joueurs</b> ici &rarr; <b>Copier le code</b> &rarr; remplace <u>tout</u> le contenu de <code>mes-reglages.sqf</code>.</p>
     </div></li>
     <li><span class="wk-n">4</span><div>
       <strong>Écris ton scénario</strong>
@@ -1079,6 +1080,14 @@ function coerce(f, raw) {
       const out = '[' + list.map((s) => (f.quote ? q(s) : s)).join(',') + ']';
       return wrong.length
         ? { out, issue: { level: 'error', msg: 'Noms invalides : ' + wrong.join(', ') } }
+        : { out };
+    }
+    case 'uids': {
+      const list = parseList(raw);
+      const wrong = list.filter((s) => !/^[0-9]{17}$/.test(s));
+      const out = '[' + list.map(q).join(',') + ']';
+      return wrong.length
+        ? { out, issue: { level: 'error', msg: 'UID Steam : 17 chiffres (' + wrong.join(', ') + ')' } }
         : { out };
     }
     case 'locs': {
@@ -1423,23 +1432,28 @@ const STEPS = {
 
 const STEP_GROUPS = ['Missions et ennemis', 'Tâches', 'Tactiques', 'Autre'];
 
-/* ---------- joueurs et objets (mes-parametres.sqf) ---------- */
+/* ---------- joueurs et objets (mes-reglages.sqf) ---------- */
 const PARAM_FIELDS = [
   { k: 'base', l: 'Marqueur de ta base', t: 'marker', def: 'hds_base_newhds', hint: 'Le nom du marqueur posé sur ta base dans l’éditeur. Celui de la mission livrée avec le dépôt s’appelle hds_base_newhds.' },
-  ids('arsenaux', 'Arsenaux', 'arsenal_console', 'Objets de l’éditeur, séparés par des virgules.', { opt: true }),
-  ids('soins', 'Lieux de soins', 'soins', null, { opt: true }),
-  ids('postes', 'Postes de communication', 'arsenal_console', null, { opt: true }),
-  ids('chefs', 'Chefs d’équipe', 'chef_one, chef_two', 'Joueurs : les guillemets sont ajoutés pour toi.', { opt: true, quote: true }),
-  ids('radios', 'Opérateurs radio', 'communication_one, communication_two', null, { opt: true, quote: true }),
-  ids('medecins', 'Médecins', 'medecin_one, medecin_two', null, { opt: true, quote: true }),
-  ids('ingenieurs', 'Mécaniciens', 'mecano_one, mecano_two', null, { opt: true, quote: true }),
-  ids('pilotes', 'Pilotes', 'pilote_one, pilote_two', null, { opt: true, quote: true }),
-  ids('contractors', 'Mercenaires', 'contractor_1, contractor_2', null, { opt: true, quote: true }),
+  ids('arsenaux', 'Arsenaux', 'arsenal_alpha_0, arsenal_alpha_1', 'Objets de l’éditeur, séparés par des virgules.', { opt: true }),
+  ids('soins', 'Lieux de soins', 'soins_alpha_0', null, { opt: true }),
+  ids('postes', 'Postes de communication', 'console_alpha_0', null, { opt: true }),
+  ids('consoles', 'PC de mission', 'console_alpha_0', null, { opt: true }),
+  ids('chefs', 'Chefs d’équipe', 'chef_alpha_0', 'Joueurs : les guillemets sont ajoutés pour toi.', { opt: true, quote: true }),
+  ids('radios', 'Opérateurs radio', 'grenadier_alpha_0', null, { opt: true, quote: true }),
+  ids('medecins', 'Médecins', '', null, { opt: true, quote: true }),
+  ids('ingenieurs', 'Mécaniciens', '', null, { opt: true, quote: true }),
+  ids('pilotes', 'Pilotes', '', null, { opt: true, quote: true }),
+  ids('contractors', 'Mercenaires', '', null, { opt: true, quote: true }),
+  { k: 'admins', l: 'Administrateurs (UID Steam)', t: 'uids', def: '' },
+  bool('consoleAdmins', 'PC de mission réservé aux admins', false),
+  bool('debug', 'Debug aussi sur serveur dédié', false),
 ];
 const PARAM_VARS = {
   arsenaux: 'sontdesarsenales',
   soins: 'sontdeslieudesoin',
   postes: 'sontdespostesdecommunications',
+  consoles: 'sontdesconsolesdemission',
   chefs: 'sontdesmanageurs',
   radios: 'sontdesexpertcoms',
   medecins: 'sontdesmedecins',
@@ -1516,16 +1530,34 @@ function generateParams(p) {
   const lines = [];
   const R = values(PARAM_FIELDS, p);
   R.issues.forEach((it) => issues.push({ scope: 'param', k: it.k, level: it.level, msg: it.msg }));
-  lines.push('// Extrait de mes-parametres.sqf.');
-  lines.push('// Remplace les lignes qui portent les mêmes noms dans ton fichier.');
+  const vide = (k) => !parseList(p[k]).length;
+  lines.push('// TES RÉGLAGES, écrits avec le générateur hds-ops.');
+  lines.push('// Efface tout le contenu de mes-reglages.sqf et colle ceci à la place.');
   lines.push('');
-  if (String(p.base || '').trim()) lines.push(`hdsnombase = [${R.O.base}];`);
-  lines.push('');
-  lines.push('// Objets (sans guillemets)');
+  if (String(p.base || '').trim()) {
+    lines.push('// Marqueur de ta base');
+    lines.push(`hdsnombase = [${R.O.base}];`);
+    lines.push('');
+  }
+  lines.push("// Objets posés dans l'éditeur (noms de variables, sans guillemets)");
   ['arsenaux', 'soins', 'postes'].forEach((k) => lines.push(`${PARAM_VARS[k]} = ${R.O[k]};`));
+  // Vide : la ligne est omise et le PC de mission est le poste de communication.
+  if (!vide('consoles')) lines.push(`${PARAM_VARS.consoles} = ${R.O.consoles};`);
   lines.push('');
-  lines.push('// Joueurs (entre guillemets)');
+  lines.push('// Joueurs (entre guillemets). Le chef reçoit ingénieur et médecin.');
   ['chefs', 'radios', 'medecins', 'ingenieurs', 'pilotes', 'contractors'].forEach((k) => lines.push(`${PARAM_VARS[k]} = ${R.O[k]};`));
+  lines.push('');
+  // Vide : on n'écrit rien, pour ne pas retirer les droits de tout le monde.
+  if (!vide('admins')) {
+    lines.push('// Administrateurs (UID Steam)');
+    lines.push(`hds_administrateurs = ${R.O.admins};`);
+    lines.push('');
+  }
+  lines.push('// PC de mission réservé aux administrateurs ?');
+  lines.push(`hds_console_admins_seuls = ${R.O.consoleAdmins};`);
+  lines.push('');
+  lines.push('// Mode debug : "AUTO" (allumé chez toi, éteint sur serveur dédié), true ou false');
+  lines.push(`hds_debug_choix = ${p.debug ? 'true' : '"AUTO"'};`);
   lines.push('');
   return { code: lines.join('\n'), issues };
 }
@@ -2548,6 +2580,13 @@ function loadState() {
     const d = defaultState();
     s.ctx = Object.assign(d.ctx, s.ctx);
     s.params = Object.assign(d.params, s.params);
+    // Les anciens noms d'exemple ne désignent rien dans la mission.
+    const anciens = {
+      arsenaux: 'arsenal_console', soins: 'soins', postes: 'arsenal_console', chefs: 'chef_one, chef_two',
+      radios: 'communication_one, communication_two', medecins: 'medecin_one, medecin_two',
+      ingenieurs: 'mecano_one, mecano_two', pilotes: 'pilote_one, pilote_two', contractors: 'contractor_1, contractor_2',
+    };
+    Object.keys(anciens).forEach((k) => { if (s.params[k] === anciens[k]) s.params[k] = defaults(PARAM_FIELDS)[k]; });
     s.mode = s.mode === 'prive' ? 'prive' : 'public';
     s.tab = ['clair', 'code', 'params'].includes(s.tab) ? s.tab : 'clair';
     s.nextId = Math.max(s.nextId || 1, s.pub.id + 1, ...s.steps.map((st) => st.id + 1), 1);
@@ -2730,6 +2769,8 @@ const TIPS = {
   'ctx.civOubli': 'Au-delà de cette distance du joueur le plus proche, un civil d’ambiance est supprimé. C’est ce qui économise les ressources du serveur.',
   'param.base': 'Nom du marqueur posé sur ta base dans l’éditeur.',
   'param.arsenaux': 'Objets de l’éditeur, séparés par des virgules.',
+  'param.consoles': 'Objet (un PC) sur lequel on génère ou nettoie une mission en jeu. Vide : le poste de communication.',
+  'param.admins': 'Identifiants Steam à 17 chiffres, séparés par des virgules. Vide : ceux déjà prévus.',
 };
 const LOC_SHORT = { NameVillage: 'Villages', NameCity: 'Villes', NameLocal: 'Lieux particuliers', Name: 'Lieux communs', Strategic: 'Bases' };
 const shortOf = (scope, f) => SHORT[scope + '.' + f.k] || SHORT[f.k] || f.l;
@@ -2786,7 +2827,7 @@ function field(prefix, scope, f, vals, owner, grp) {
     });
     control.value = vals[f.k] == null ? '' : vals[f.k];
     control.addEventListener('input', () => { vals[f.k] = control.value; touch(); });
-    node = h('div', { class: 'f' + (f.t === 'text' || f.t === 'idents' ? ' f-wide' : '') }, lab(id), control, err);
+    node = h('div', { class: 'f' + (f.t === 'text' || f.t === 'idents' || f.t === 'uids' ? ' f-wide' : '') }, lab(id), control, err);
   }
   reg[id] = { control, def: f, errEl: err, vals, owner, grp };
   return node;
@@ -3856,8 +3897,8 @@ function setTab(t) {
     $(tab).setAttribute('aria-selected', String(k === t));
     $(pane).hidden = k !== t;
   });
-  $('outFile').textContent = t === 'params' ? 'mes-parametres.sqf' : 'init-scenario.sqf';
-  const label = t === 'params' ? 'Copier les lignes' : 'Copier le code';
+  $('outFile').textContent = t === 'params' ? 'mes-reglages.sqf' : 'init-scenario.sqf';
+  const label = 'Copier le code';
   $('copyT').textContent = label;
   $('copyBarT').textContent = label;
   $('issues').hidden = true;

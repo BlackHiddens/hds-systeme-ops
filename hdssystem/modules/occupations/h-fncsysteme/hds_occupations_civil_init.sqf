@@ -453,6 +453,8 @@ for "_i" from 1 to _nb do {
     };
 
     if (!isNull _hommeC) then {
+        [_hommeC, _centre] call hds_fnc_marquerZone;
+
         // ─── Plus de hds_fnc_garnison ───
         // C'est la fonction de garnison MILITAIRE : elle pose
         // BIS_fnc_ambientAnimCombat, setUnitPos "UP" et disableAI
@@ -503,6 +505,7 @@ for "_i" from 1 to _nb do {
         if (!isNull _grpP) then { deleteGroup _grpP };
     } else {
         _hommeP setPosATL _depart;
+        [_hommeP, _centre] call hds_fnc_marquerZone;
 
         // ── Les deux taskPatrol ne prennent pas la même chose en
         //    quatrième position ──

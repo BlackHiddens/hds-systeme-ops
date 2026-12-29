@@ -1,23 +1,20 @@
 params ["_Position","_NomZone","_TempsTenir","_Taille","_faction"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
+private _suivi = _this param [5, createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]]];
 
 //Positionnement de la cible
 
-_Batiments = [(_this select 2),(_this select 0),['house']] call fnc_objectif_liste_batimentsetplaces;     //Liste des batiments dans le zone
-if(count _Batiments isequalto 0)exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-_Batiments_occupable = selectRandom (_Batiments select 0);
-if(isnil "_Batiments_occupable")exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
+// La zone à tenir : une maison s'il y en a une, sinon le centre.
+// Les marqueurs sont posés DESSUS : ils étaient au centre du lieu,
+// loin du bâtiment à tenir, et la tâche ne pouvait pas réussir.
+_maison = [(_this select 0), (_this select 2)] call hds_fnc_maisonAuHasard;
+_aTenir = if (isNull _maison) then { _this select 0 } else { getpos _maison };
 
 //--------------------------Création de marqueur----------------------------------
-_marqueurzonedecombat = [(_this select 0),(_this select 3),"colorOPFOR"] call fnc_objectif_creermarqueur;
-_marqueurdemission = [((_marqueurzonedecombat call bis_fnc_randomPosTrigger)),(_this select 3),"colorOPFOR"] call fnc_objectif_creermarqueur;
+_marqueurzonedecombat = [_aTenir,(_this select 3),"colorOPFOR"] call fnc_objectif_creermarqueur;
+_marqueurdemission = [_aTenir,(_this select 3),"colorOPFOR"] call fnc_objectif_creermarqueur;
+(_suivi get "marqueurs") append [_marqueurzonedecombat, _marqueurdemission];
 
 _marqueurzonedecombat setMarkerAlpha 0;
 _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
@@ -31,7 +28,8 @@ _condition = format ["this"];
 _quandactiver = "";
 _quanddesactiver = "";
 
-_declencheur = createtrigger ["emptydetector",(getpos _Batiments_occupable)];
+_declencheur = createtrigger ["emptydetector",_aTenir];
+(_suivi get "objets") pushBack _declencheur;
 _declencheur settriggerarea [(_this select 3),(_this select 3),0,false,30];
 _declencheur settriggeractivation ["west","present",true];
 _declencheur setTriggerStatements [_condition,_quandactiver,_quanddesactiver];
@@ -45,6 +43,7 @@ _tacheDesc = format ["%1 doit être capturé et tenu pendant %2 de secondes",_No
 // qui pose le repere quand le mode debug est allume, et qui le
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"defend"] call BIS_fnc_taskCreate;
+(_suivi get "taches") pushBack _tache;
 [_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
 //----------------------------------------------------------------------------------
 
@@ -92,5 +91,4 @@ if ([_marqueurzonedecombat,leader group (selectRandom Allplayers)] call bis_fnc_
 deleteMarker _marqueurzonedecombat;
 deleteVehicle _declencheur;                                          //Supprime le marquer sur carte
 
-tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
 true

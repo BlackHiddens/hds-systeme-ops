@@ -1,61 +1,32 @@
 /*
  * fnc_hds_missions
  * ─────────────────────────────────────────────────────────────
- * Enchaîne des missions aléatoires : pour chacune, une occupation
- * ennemie sur une localisation tirée au sort, de la planification
- * tactique autour, éventuellement des civils, et une ou plusieurs
- * tâches. Quand les tâches sont faites, pause, nettoyage du secteur,
- * et on recommence.
+ * Enchaîne des missions : pour chacune, une occupation ennemie sur un
+ * lieu, des renforts, éventuellement des civils, et une ou plusieurs
+ * tâches. Quand les tâches sont faites : pause, nettoyage, suivante.
+ *
+ * Une mission attend ses tâches SANS limite de temps. Si l'une d'elles
+ * ne peut plus être finie, on débloque à la main depuis le PC
+ * (« Nettoyer la mission en cours »).
  *
  * 0 : <NUMBER>             rayon d'action de la mission (m)
- * 1 : <NUMBER|STRING|SIDE> faction ennemie — passe par le registre,
- *                          donc 0..7, un id ("rhs_faction_vdv") ou
- *                          east / "AUTO"
+ * 1 : <NUMBER|STRING|SIDE> faction ennemie — 0..7, un id
+ *                          ("rhs_faction_vdv") ou east / "AUTO"
  * 2 : <NUMBER>             nombre de missions à enchaîner
  * 3 : <NUMBER>             difficulté : densité des occupations
  * 4 : <ARRAY>              types de localisation où chercher un lieu
  * 5 : <BOOL>               population civile sur place ?
- * 6 : <BOOL>              faction tirée au sort ? (ignore le 1)
+ * 6 : <BOOL>               faction tirée au sort ? (ignore le 1)
  * 7 : <NUMBER>             nombre de tâches par mission
+ * --- facultatifs, utilisés par le PC de mission ---
+ * 8 : <ARRAY>              position de la première mission ([] : au hasard)
+ * 9 : <STRING>             type d'objectif ("" : au hasard)
+ * 10: <BOOL>               renforts ennemis ?
+ * 11: <STRING>             origine : "auto" ou "console"
  *
  * À lancer avec spawn :
  *   [700, 0, 2, 1, ["NameCity","NameLocal","NameVillage"], true, false, 3]
  *     spawn fnc_hds_missions;
- *
- * ─────────────────────────────────────────────────────────────
- * ── Ce qui a été réparé en la câblant ──
- *
- * Le corps de cette fonction existait depuis le début dans
- * hdssystem\fonctions\fonctions\ops-missions.sqf, mais n'était assigné
- * à aucun nom : un corps sans étiquette. Le générateur web, lui,
- * savait déjà émettre « spawn fnc_hds_missions ». Choisir cette étape
- * produisait donc une variable indéfinie, et comme en SQF cela AVORTE
- * le script, toutes les étapes suivantes du scénario tombaient avec
- * elle.
- *
- * En l'assignant, trois défauts sont apparus, qu'il fallait corriger
- * sous peine de livrer un piège :
- *
- *   1. Boucle infinie. « while {nombre_de_missions > 0} » ne
- *      décrémentait jamais rien. La ligne 30 lisait le compteur dans
- *      une variable locale aussitôt oubliée — visiblement l'endroit
- *      où le décompte devait se trouver. Il y est maintenant.
- *      (Le seul « nombre_de_missions - 1 » du dépôt est dans une
- *      branche d'échec de objectif_infos.sqf : ce n'était pas le
- *      compteur de boucle.)
- *
- *   2. Le nettoyage supprimait les joueurs. « deleteVehicle » était
- *      appliqué à tous les "Man" du rayon, sans distinction. Un joueur
- *      encore sur place après la mission y passait, et les renforts
- *      alliés qu'il avait appelés aussi. On protège désormais les
- *      joueurs, les groupes qui en contiennent un, et tout le camp
- *      des joueurs.
- *
- *   3. Attente sans issue. « waitUntil {tache_effectuee isEqualTo n} »
- *      exigeait l'égalité stricte : une tâche qui s'incrémente deux
- *      fois (plusieurs objectif_* le font sur leur chemin d'échec) et
- *      le compteur sautait par-dessus la valeur attendue, pour ne plus
- *      jamais y revenir. C'est un >= , et il y a une limite de temps.
  */
 
 if (!isServer) exitWith {};
@@ -68,87 +39,112 @@ params [
     ["_typeLocalisation", ["NameCity", "NameLocal", "NameVillage"]],
     ["_civils",           true],
     ["_factionAleatoire", false],
-    ["_nbTaches",         1]
+    ["_nbTaches",         1],
+    ["_positionChoisie",  []],
+    ["_typeObjectif",     ""],
+    ["_renforts",         true],
+    ["_origine",          "auto"]
 ];
 
 if (!canSuspend) exitWith {
     ["ERREUR", "MISSIONS", "fnc_hds_missions doit etre lancee avec spawn, pas call"] call hds_fnc_log;
 };
 
-// ─── Compteurs partagés ───
-// pointdevehicule est normalement posé par fnc_scenario_init, que le
-// générateur émet toujours dans le bloc « Contexte ». Mais une mission
-// écrite à la main peut appeler cette fonction sans lui : on ne veut
-// pas d'un « pointdevehicule = pointdevehicule + 3 » sur une variable
-// qui n'existe pas, ce qui avorterait tout.
+// pointdevehicule est normalement posé par fnc_scenario_init, mais une
+// mission écrite à la main peut s'en passer.
 if (isNil "pointdevehicule") then { pointdevehicule = 0; publicVariable "pointdevehicule"; };
-if (isNil "tache_effectuee") then { tache_effectuee = 0; publicVariable "tache_effectuee"; };
 
 // ─── Lieux candidats ───
-// Centre de la carte et rayon worldSize : couvre n'importe quelle
-// carte, au lieu du coin [0,0,0] et des 40 km codés en dur.
 private _localisations = nearestLocations [
     [worldSize / 2, worldSize / 2, 0],
     _typeLocalisation,
     worldSize
 ];
 
-if (_localisations isEqualTo []) exitWith {
+// Pas de mission sur la base.
+private _base = getMarkerPos (hdsnombase select 0);
+private _loinDeLaBase = _localisations select {
+    (locationPosition _x) distance2D _base > (_rayon + 300)
+};
+if !(_loinDeLaBase isEqualTo []) then { _localisations = _loinDeLaBase };
+
+if (_localisations isEqualTo [] && { _positionChoisie isEqualTo [] }) exitWith {
     ["ALERTE", "MISSIONS", format [
         "aucune localisation de type %1 sur %2 - aucune mission generee",
         _typeLocalisation, worldName
     ]] call hds_fnc_log;
 };
 
-nombre_de_missions = _nbMissions;
-publicVariable "nombre_de_missions";
-
 ["INFO", "MISSIONS", format [
     "%1 mission(s) a enchainer, %2 tache(s) chacune, rayon %3 m, %4 lieu(x) candidat(s)",
     _nbMissions, _nbTaches, _rayon, count _localisations
 ]] call hds_fnc_log;
 
-while { nombre_de_missions > 0 } do {
+private _restantes = _nbMissions;
+private _premiere  = true;
 
-    tache_effectuee = 0;
-    publicVariable "tache_effectuee";
+while { _restantes > 0 } do {
 
-    // Les marqueurs présents AVANT la mission sont ceux de l'éditeur et
-    // de la base : le nettoyage ne doit pas y toucher. On ne supprimera
-    // que ceux apparus pendant.
-    private _marqueursAvant = allMapMarkers;
-
-    private _lieu = locationPosition (selectRandom _localisations);
-
-    waitUntil { count allPlayers > 0 };
+    waitUntil { sleep 1; !(allPlayers isEqualTo []) };
     sleep 10;
 
-    // ─── Faction ───
-    // HFactionennemi tient les anciens index ; hds_fnc_factionResoudre
-    // les accepte comme il accepte un id du registre. Rien à traduire
-    // ici.
+    // La position choisie sert à la première mission ; les suivantes
+    // tirent un lieu, sauf s'il n'y en a aucun du type demandé.
+    private _lieu = [];
+    if (!(_positionChoisie isEqualTo []) && { _premiere || { _localisations isEqualTo [] } }) then {
+        _lieu = [_positionChoisie select 0, _positionChoisie select 1, 0];
+    } else {
+        _lieu = locationPosition (selectRandom _localisations);
+    };
+    _premiere = false;
+
     private _ennemi = _faction;
     if (_factionAleatoire) then { _ennemi = selectRandom HFactionennemi; };
 
+    // La fiche de CETTE mission. Plusieurs peuvent tourner en même
+    // temps sans se marcher dessus.
+    private _mission = createHashMapFromArray [
+        ["numero",         call hds_fnc_numeroUnique],
+        ["origine",        _origine],
+        ["pos",            _lieu],
+        ["rayon",          _rayon],
+        ["debloquer",      false],
+        ["avant",          allUnits + allDeadMen + vehicles],
+        ["marqueursAvant", +allMapMarkers],
+        ["objectifs",      []],
+        ["scripts",        []],
+        ["declencheurs",   []]
+    ];
+    hds_missions_actives pushBack _mission;
+
     ["INFO", "MISSIONS", format [
-        "mission sur [%1,%2] - faction %3 - %4 restante(s)",
-        round (_lieu select 0), round (_lieu select 1), _ennemi, nombre_de_missions
+        "mission %1 sur [%2,%3] - faction %4 - %5 restante(s)",
+        _mission get "numero", round (_lieu select 0), round (_lieu select 1), _ennemi, _restantes
     ]] call hds_fnc_log;
 
-    // ─── Occupation et planification ───
-    [_lieu, _difficulte, _ennemi, _rayon, false] spawn fnc_hds_occupations;
-    [_lieu, _rayon * 2, _ennemi, 1, _difficulte + 1] spawn fnc_tactique_plannification;
+    // ─── Occupation ───
+    // On attend qu'elle soit en place avant de créer les tâches : une
+    // zone encore vide compterait comme « sécurisée ».
+    private _occupation = [_lieu, _difficulte, _ennemi, _rayon, false] spawn fnc_hds_occupations;
+    waitUntil { sleep 1; scriptDone _occupation };
+
+    // ─── Renforts ennemis ───
+    // Lancés ici, et non par fnc_tactique_plannification, pour pouvoir
+    // les arrêter quand la mission se termine.
+    if (_renforts) then {
+        for "_i" from 1 to ((round random (_difficulte + 1)) max 1) do {
+            (_mission get "scripts") pushBack (
+                [_lieu, _rayon * 2, _ennemi, _mission get "declencheurs"] spawn fnc_tactique_init
+            );
+        };
+    };
 
     // ─── Civils ───
-    // L'ancienne version traduisait l'index de faction en « nationalité »
-    // 0 à 3. Ces listes de classnames ont été retirées avec le reste des
-    // factions codées en dur : le registre choisit désormais une faction
-    // civile du serveur. On passe donc "" et on le laisse faire.
-    // hds_civils_actifs est le réglage CBA « Population civile ».
+    // Permanents : ce sont ceux de la mission, la vie civile d'ambiance
+    // ne doit pas les balayer parce que les joueurs sont encore loin.
+    private _scriptCivils = scriptNull;
     if (_civils && { missionNamespace getVariable ["hds_civils_actifs", true] }) then {
-        // -1 : prendre la densité réglée, au lieu du 0 codé en dur qui
-        // donnait la population la plus maigre possible.
-        [_lieu, -1, _rayon, "", false] spawn fnc_occupations_civil_init;
+        _scriptCivils = [_lieu, -1, _rayon, "", false, -1, true] spawn fnc_occupations_civil_init;
     };
 
     if (boutiqueactive) then {
@@ -157,8 +153,23 @@ while { nombre_de_missions > 0 } do {
 
     // ─── Tâches ───
     for "_i" from 1 to _nbTaches do {
+        if (_mission get "debloquer") exitWith {};
         sleep 5;
-        [_lieu, _rayon / 1.5, _ennemi] spawn fnc_objectif_aleatoire;
+
+        private _suivi = createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]];
+
+        // Si le premier objectif n'a pas pu créer sa tâche, on retombe
+        // sur « sécuriser », qui ne dépend de rien. Un objectif sans
+        // tâche ne doit jamais compter comme réussi.
+        {
+            private _script = [_lieu, _rayon / 1.5, _ennemi, _x, _suivi] call fnc_objectif_aleatoire;
+            _suivi set ["script", _script];
+            waitUntil { sleep 0.5; scriptDone _script || { !((_suivi get "taches") isEqualTo []) } };
+            if !((_suivi get "taches") isEqualTo []) exitWith {
+                (_mission get "objectifs") pushBack _suivi;
+            };
+            ["ALERTE", "MISSIONS", format ["objectif '%1' sans tache - remplace", _x]] call hds_fnc_log;
+        } forEach [_typeObjectif, "securiser"];
     };
 
     // ─── Simulation dynamique sur ce qui vient d'être posé ───
@@ -169,88 +180,63 @@ while { nombre_de_missions > 0 } do {
         _x enableDynamicSimulation true;
     } forEach (vehicles inAreaArray [_lieu, _rayon, _rayon, 0, false, 100]);
 
-    // ─── Attendre que les tâches soient faites ───
-    // Limite de temps : si une tâche ne s'achève jamais — objectif
-    // cassé, objet détruit avant d'être atteint — la chaîne de missions
-    // doit continuer au lieu de rester bloquée là pour la partie.
-    //
-    // Pas de sleep dans la condition : le code d'un waitUntil ne peut
-    // pas se suspendre. Deux comparaisons par image, c'est négligeable.
-    private _limite = time + 7200;
-    waitUntil { tache_effectuee >= _nbTaches || { time > _limite } };
+    // ─── Attendre les tâches ───
+    waitUntil {
+        sleep 2;
+        (_mission get "debloquer")
+        || { (_mission get "objectifs") findIf { !scriptDone (_x get "script") } < 0 }
+    };
 
-    if (tache_effectuee < _nbTaches) then {
-        ["ALERTE", "MISSIONS", format [
-            "limite de temps atteinte avec %1/%2 tache(s) - on passe a la suite",
-            tache_effectuee, _nbTaches
-        ]] call hds_fnc_log;
+    private _faites = { scriptDone (_x get "script") } count (_mission get "objectifs");
+
+    { terminate (_x get "script") } forEach (_mission get "objectifs");
+    { terminate _x } forEach (_mission get "scripts");
+    { deleteVehicle _x } forEach (_mission get "declencheurs");
+
+    if (_mission get "debloquer") then {
+        // Les tâches disparaissent tout de suite.
+        {
+            { [_x] call BIS_fnc_deleteTask } forEach (_x get "taches");
+        } forEach (_mission get "objectifs");
+        ["INFO", "MISSIONS", format ["mission %1 debloquee a la main", _mission get "numero"]] call hds_fnc_log;
     } else {
-        ["INFO", "MISSIONS", "mission terminee"] call hds_fnc_log;
+        ["INFO", "MISSIONS", format ["mission %1 terminee", _mission get "numero"]] call hds_fnc_log;
     };
 
-    // ─── Récompense ───
-    pointdevehicule = pointdevehicule + _nbTaches;
-    publicVariable "pointdevehicule";
-    [format ["%1 : %2 point(s) de véhicule ajouté(s)", hdsversion, _nbTaches]]
-        remoteExecCall ["systemChat", 0];
-
-    // ─── Décompte ───
-    // C'est la ligne qui manquait. Sans elle, la boucle ne finissait
-    // jamais, quel que soit le nombre de missions demandé.
-    nombre_de_missions = nombre_de_missions - 1;
-    publicVariable "nombre_de_missions";
-
-    // ─── Pause avant la suivante ───
-    if (nombre_de_missions > 0) then {
-        private _attente = 200 + round (random 400);
-        ["INFO", "MISSIONS", format ["pause de %1 s avant la mission suivante", _attente]]
-            call hds_fnc_log;
-        sleep _attente;
+    // ─── Récompense : les tâches réellement faites ───
+    if (_faites > 0) then {
+        pointdevehicule = pointdevehicule + _faites;
+        publicVariable "pointdevehicule";
+        [format ["%1 : %2 point(s) de véhicule ajouté(s)", hdsversion, _faites]]
+            remoteExecCall ["systemChat", 0];
     };
 
-    // ─── Nettoyage du secteur ───
-    // Ce qui est protégé : un joueur, un homme d'un groupe où il y a un
-    // joueur, et tout le camp des joueurs — les renforts alliés en
-    // font partie. Un véhicule vide n'est pas touché non plus : rien ne
-    // dit s'il appartient à la mission ou à un joueur, et supprimer
-    // l'hélico de quelqu'un coûte plus cher que laisser une épave.
-    private _campJoueurs = west;
-    if (count allPlayers > 0) then {
-        _campJoueurs = side (group (allPlayers select 0));
-    };
+    _restantes = _restantes - 1;
 
-    private _supprimes = 0;
-    {
-        private _o = _x;
-        private _gens = if (_o isKindOf "Man") then { [_o] } else { crew _o };
-
-        if !(_gens isEqualTo []) then {
-            private _garder = (_gens findIf {
-                isPlayer _x
-                || { side (group _x) isEqualTo _campJoueurs }
-                || { ((units (group _x)) findIf { isPlayer _x }) >= 0 }
-            }) >= 0;
-
-            if (!_garder) then {
-                { deleteVehicle _x } forEach _gens;
-                if !(_o isKindOf "Man") then { deleteVehicle _o };
-                _supprimes = _supprimes + 1;
+    // ─── Pause, que le déblocage manuel écourte ───
+    if !(_mission get "debloquer") then {
+        if (_restantes > 0) then {
+            private _fin = time + 200 + round (random 400);
+            waitUntil { sleep 1; time >= _fin || { _mission get "debloquer" } };
+        } else {
+            // Dernière mission : on ne fait pas disparaître le secteur
+            // sous les yeux des joueurs (10 minutes au plus).
+            private _fin = time + 600;
+            waitUntil {
+                sleep 5;
+                time >= _fin
+                || { _mission get "debloquer" }
+                || { allPlayers findIf { (_x distance2D _lieu) < _rayon } < 0 }
             };
         };
-    } forEach (nearestObjects [
-        _lieu,
-        ["Man", "Car", "Tank", "Helicopter", "Plane", "Ship"],
-        _rayon
-    ]);
+    };
 
-    {
-        if (!(_x in _marqueursAvant) && { (getMarkerPos _x) distance _lieu < _rayon }) then {
-            deleteMarker _x;
-        };
-    } forEach allMapMarkers;
+    // ─── Nettoyage ───
+    waitUntil { sleep 1; scriptDone _scriptCivils };
+    [_mission] call hds_fnc_missionNettoyer;
 
-    ["INFO", "MISSIONS", format ["secteur nettoye - %1 element(s) retire(s)", _supprimes]]
-        call hds_fnc_log;
+    private _i = hds_missions_actives findIf { (_x get "numero") == (_mission get "numero") };
+    if (_i >= 0) then { hds_missions_actives deleteAt _i };
 };
 
 ["INFO", "MISSIONS", "chaine de missions terminee"] call hds_fnc_log;
