@@ -113,6 +113,10 @@ Double-cliquez sur `generateur\generateur-hds-ops.html` et ouvrez-le avec **Chro
 
 Avec un autre navigateur, ou avec la [version en ligne](https://claude.ai/artifact/BrrYeF6fkgeWMrUgdY3SXa), copiez le code et collez-le dans le fichier.
 
+## Vérifier sa mission
+
+Le bouton **Diagnostic** du générateur lit le dossier de votre mission et dit ce qui manque et quoi faire : fichiers du script, joueurs, noms de variables, marqueur de base, fautes d'écriture. Rien n'est envoyé.
+
 ## À la main
 
 Le scénario s'écrit dans **`hdssystem\init-scenario.sqf`**. C'est votre journal de bord : il déroule votre mission. Remplacez tout son contenu.

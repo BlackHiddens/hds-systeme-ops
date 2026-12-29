@@ -1,5 +1,7 @@
 # Dépannage
 
+Commencez par le bouton **Diagnostic** du [générateur](https://claude.ai/artifact/BrrYeF6fkgeWMrUgdY3SXa) : il lit le dossier de votre mission et dit ce qui manque.
+
 | Ce que vous voyez | À vérifier |
 |---|---|
 | Aucune mission ne se lance | **CBA_A3** est activé, sur le serveur et chez les joueurs |
