@@ -98,6 +98,14 @@ véhicule, à la position choisie. Décoché : tu les poses et les nommes
 toi-même, comme avant. Les déclencheurs d'une tâche libre restent à
 poser à la main.
 
+Capturer une cible : elle se bat tant que sa garde tient. Quand il
+reste moins de trois hommes debout dans son groupe (elle comprise, un
+inconscient compte comme tombé), elle abandonne et lève les mains, et
+ses gardes encore en vie se rendent avec elle. Attache-la : elle
+rejoint ton groupe et te suit jusqu'au point de livraison. Sans ACE
+comme avec (les menottes ACE comptent aussi). Une cible posée sans
+garde dans son groupe se rend tout de suite.
+
 S'il manque le marqueur de base (hdsnombase), le script le crée au
 lancement là où le chef est placé : le premier de sontdesmanageurs,
 sinon un chef de groupe jouable. Place-le toi-même si ta base est
