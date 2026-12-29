@@ -45,26 +45,8 @@ _tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
 [_tache, getPosATL (_Cible select 0)] call hds_fnc_debugTache;
 
 
-_Apprehender = 0;
-while {alive (_Cible select 0) && _Apprehender == 0} do {
-    if(count units _GroupeCible < 3) then {
-      (_Cible select 0) setCaptive true;
-      [[(_Cible select 0),"Acts_CivilInjuredLegs_1"],"SwitchMove"] call bis_fnc_mp;
-      //Ajout de l'addAction à lz cible
-      _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
-      [(_Cible select 0),"Apprehender",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",
-        {},
-        {},
-        {[group _caller,_caller] remoteExec ["selectLeader", groupOwner group _caller];
-        _target SwitchMove "";
-        [_target] join (group _caller);
-        removeAllPrimaryWeaponItems _target;
-        },
-      {},[_Apprehender],6,0,true,true] remoteExec ["BIS_fnc_holdActionAdd",0,(_Cible select 0)];
-      _Apprehender = 1;
-    };
-    sleep 2;
-};
+// Elle se bat tant que sa garde tient, puis lève les mains.
+[_Cible select 0] call hds_fnc_captureAttendre;
 
 waitUntil {[_marqueurlieudelivraison,(_Cible select 0)] call bis_fnc_intrigger or  !alive (_Cible select 0)};
 

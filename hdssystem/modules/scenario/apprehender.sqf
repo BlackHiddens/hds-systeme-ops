@@ -44,27 +44,8 @@ _tachetitre = format ["Apprehender|%1", _NomCible];
 [true,[_tache],[_Description,_tachetitre],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"interact"] call BIS_fnc_taskCreate;
 
 
-_Apprehender = 0;
-while {alive _Cible && _Apprehender == 0} do {
-    if(count units group _Cible < 3) then {
-      _Cible setCaptive true;
-      [[_Cible,"Acts_CivilInjuredLegs_1"],"SwitchMove"] call bis_fnc_mp;
-      //_Cible switchMove "Acts_CivilInjuredLegs_1";
-      //Ajout de l'addAction à la cible
-      _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
-      [_Cible,"Apprehender",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",
-        {},
-        {},
-        {[group _caller,_caller] remoteExec ["selectLeader", groupOwner group _caller];
-        _target SwitchMove "";
-        [_target] join (group _caller);
-        removeAllPrimaryWeaponItems _target;
-        },
-      {},[],6,0,true,true] remoteExec ["BIS_fnc_holdActionAdd",0,_Cible];
-      _Apprehender = 1;
-    };
-    sleep 2;
-};
+// Elle se bat tant que sa garde tient, puis lève les mains.
+[_Cible] call hds_fnc_captureAttendre;
 
 waitUntil {[_NomMarqueurCible,_Cible] call bis_fnc_intrigger || !alive _Cible || [_tache] call BIS_fnc_taskCompleted};
 
