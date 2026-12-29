@@ -50,10 +50,10 @@ publicVariable _tache;
 [_tache, getPosATL _HommeCible] call hds_fnc_debugTache;
 
 //Attente que la cible soit tuée
-waitUntil {!alive _HommeCible};
+waitUntil { sleep 1; !alive _HommeCible};
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;                  //Complete la tache
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted};
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted};
 
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;

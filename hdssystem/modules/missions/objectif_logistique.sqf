@@ -38,10 +38,10 @@ _tacheDesc = format ["%1 est un élément de logistique prioritaire. détruisez-
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _Vehicule] call hds_fnc_debugTache;
 
-waitUntil {!alive _Vehicule || [_tache] call BIS_fnc_taskCompleted };
+waitUntil { sleep 1; !alive _Vehicule || [_tache] call BIS_fnc_taskCompleted };
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;

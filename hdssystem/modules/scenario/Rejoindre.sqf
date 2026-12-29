@@ -25,12 +25,12 @@ _DeclencheurArriver setTriggerArea [_Taille,_Taille,0,false];
 _DeclencheurArriver setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _DeclencheurArriver setTriggerStatements ["this", "", ""];
 
-waitUntil {TriggerActivated _DeclencheurArriver};
+waitUntil { sleep 0.25; TriggerActivated _DeclencheurArriver}; //court : on peut traverser la zone en roulant
 //waitUntil {SousOff inArea [ "PosFilature",_Taille,_Taille,0,false]};
 
 //Mission reussite
 [_Tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
-waitUntil{[_Tache] call BIS_fnc_taskCompleted};
+waitUntil{ sleep 1; [_Tache] call BIS_fnc_taskCompleted};
 
 //Mode nettoyage activé
 Sleep 10;

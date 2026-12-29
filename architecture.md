@@ -43,7 +43,7 @@ de gain.
 
 | | Sujet | Pourquoi | Ce qu'on ferait | Taille |
 |---|---|---|---|---|
-| 1 | Une trentaine d'attentes sans pause | Chacune est revérifiée dès que possible, et toutes partagent avec les autres scripts le petit temps de calcul que le serveur leur donne. | Une pause de 1 à 2 s dans chacune. Rien ne change pour les joueurs. | Petit |
 | 2 | Aucun contrôle automatique | Les vérifications faites pendant le développement ne sont pas dans le dépôt. Un changement qui casse un fichier passe inaperçu. | Les ranger dans le dépôt, GitHub les lance à chaque changement. Ne remplace pas l'essai en jeu. | Moyen |
 | 3 | Objectifs écrits deux fois (scénario et missions enchaînées) | Une correction est à faire deux fois, et on en oublie une. | Mettre les règles communes dans `fonctions/`, comme pour la capture et les objets. | Gros, petit à petit |
 | 4 | Une tâche ratée rapporte un point véhicule | Les missions enchaînées comptent les tâches terminées, réussies ou non. | Ne compter que les réussites. C'est ta règle du jeu. | Petit |
+| 5 | « Tenir une zone » se juge sur un joueur tiré au sort | À la fin du temps, le script regarde le chef de groupe d'un joueur pris au hasard : la zone peut être tenue et la tâche échouer. | Réussir si n'importe quel joueur est dans la zone. | Petit |

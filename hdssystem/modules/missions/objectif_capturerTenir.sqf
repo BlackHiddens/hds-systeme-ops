@@ -69,7 +69,7 @@ while {(leader group (selectRandom Allplayers)) isequalto Objnull} do {
   sleep 10;
 };
 
-waitUntil {[_Declencheur,(getpos leader group (selectRandom allplayers))] call bis_fnc_intrigger};
+waitUntil { sleep 1; (allPlayers findIf { [_Declencheur,(getPos leader group _x)] call bis_fnc_intrigger }) > -1 };
 //--------------------------------------------------------------------------------
 
 //---Création du déclencheur de tenir la position une fois la position contrôlé---

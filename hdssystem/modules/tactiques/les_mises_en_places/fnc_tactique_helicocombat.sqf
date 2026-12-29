@@ -27,7 +27,7 @@ _levehicule = [
 
 //Mission donnée au pilote de l'hélico d'attaque deplacement dans la zone + patrouille
 [(_levehicule select 2),(_this select 0)] call BIS_fnc_taskAttack;
-waituntil {(_levehicule select 0) inarea [(_this select 0),50,50,0,false,-1]};
+waituntil { sleep 0.5; (_levehicule select 0) inarea [(_this select 0),50,50,0,false,-1]};
 [(group driver (_levehicule select 0)),(_this select 0),(_this select 2)] call bis_fnc_taskpatrol;
 
 true

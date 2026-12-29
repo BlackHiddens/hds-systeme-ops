@@ -30,7 +30,7 @@ diag_log "[HDS][SYSTEME] Chargement du systeme...";
 
 // ─── Arsenaux (après connexion des joueurs) ───
 [] spawn {
-    waitUntil { count allPlayers > 0 };
+    waitUntil { sleep 1; count allPlayers > 0 };
     sleep 5;
     [sontdesarsenales] spawn fnc_hds_arsenaux;
     diag_log "[HDS][SYSTEME] Arsenaux initialises";

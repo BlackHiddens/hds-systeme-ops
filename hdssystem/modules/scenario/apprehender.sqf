@@ -47,7 +47,7 @@ _tachetitre = format ["Apprehender|%1", _NomCible];
 // Elle se bat tant que sa garde tient, puis lève les mains.
 [_Cible] call hds_fnc_captureAttendre;
 
-waitUntil {[_NomMarqueurCible,_Cible] call bis_fnc_intrigger || !alive _Cible || [_tache] call BIS_fnc_taskCompleted};
+waitUntil { sleep 1; [_NomMarqueurCible,_Cible] call bis_fnc_intrigger || !alive _Cible || [_tache] call BIS_fnc_taskCompleted};
 
 if (!alive _Cible) then {
   [_tache,'FAILED',true] call BIS_fnc_taskSetState;
@@ -57,7 +57,7 @@ if ([_NomMarqueurCible,_Cible] call bis_fnc_intrigger) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 };
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _NomMarquer;
 sleep 5;

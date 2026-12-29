@@ -55,7 +55,7 @@ _tacheDesc = format ["Extraire %1 actuellement captif sur zone",_NomCible];
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _HommeOtage] call hds_fnc_debugTache;
 
-waituntil {_HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false] || !alive _HommeOtage || [_tache] call BIS_fnc_taskCompleted};
+waituntil { sleep 1; _HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false] || !alive _HommeOtage || [_tache] call BIS_fnc_taskCompleted};
 
 if (!alive _HommeOtage) then {[_tache,'FAILED',true] call BIS_fnc_taskSetState;};
 if (_HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false]) then {[_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;};

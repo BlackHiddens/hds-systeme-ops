@@ -22,12 +22,12 @@ if ((_this select 6) isEqualTo false) then {
   [true,[_Tache],[(_this select 4),_TitreTache],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"whiteboard"] call BIS_fnc_taskCreate;
 };
 
-waituntil {triggeractivated (_this select 1) or triggeractivated (_this select 2)};
+waituntil { sleep 1; triggeractivated (_this select 1) or triggeractivated (_this select 2)};
 
 if (triggeractivated (_this select 1)) then {[_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState};
 if (triggeractivated (_this select 2)) then {[_tache,'FAILED',true] call BIS_fnc_taskSetState};
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted};
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted};
 
 deleteMarker _NomMarquer;
 sleep 10;

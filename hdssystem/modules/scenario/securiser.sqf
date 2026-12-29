@@ -30,7 +30,7 @@ _tacheDesc = "Capturer et sécuriser la zone";
 [true,[_tache],[_tacheDesc,_tachetitre],(_marqueurzonedecombat call BIS_fnc_randomPosTrigger),0,2,true,"attack"] call BIS_fnc_taskCreate;
 //----------------------------------------------------------------------------------
 
-waitUntil {Triggeractivated _Declencheur};
+waitUntil { sleep 1; Triggeractivated _Declencheur};
 
 //------------------Création du trigger de vérification
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;

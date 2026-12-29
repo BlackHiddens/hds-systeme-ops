@@ -49,11 +49,11 @@ While {alive _Tour} do {
   sleep 5;
 };
 
-  waitUntil {!alive _Tour};
+  waitUntil { sleep 1; !alive _Tour};
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 
 
-  waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+  waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 
   deleteMarker _marqueurdemission;
