@@ -48,7 +48,7 @@ _tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
 // Elle se bat tant que sa garde tient, puis lève les mains.
 [_Cible select 0] call hds_fnc_captureAttendre;
 
-waitUntil {[_marqueurlieudelivraison,(_Cible select 0)] call bis_fnc_intrigger or  !alive (_Cible select 0)};
+waitUntil { sleep 1; [_marqueurlieudelivraison,(_Cible select 0)] call bis_fnc_intrigger or  !alive (_Cible select 0)};
 
 if (!alive (_Cible select 0)) then {
   [_tache,'FAILED',true] call BIS_fnc_taskSetState;
@@ -58,7 +58,7 @@ if ([_marqueurlieudelivraison,(_Cible select 0)] call bis_fnc_intrigger) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 };
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _marqueurzonedecombat;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurlieuderecuperation;

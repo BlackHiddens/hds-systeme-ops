@@ -16,7 +16,7 @@ if (_Visible isEqualTo true) then {_MarkerZone setMarkerAlpha 0.2} else {_Marker
 //Prendre la mission en cours
 _MissionEnCour = DebutOperation;
 //--------------------------Attend que tous les joueurs rentre dans la zone de mission--------------------------------------------------------
-waitUntil {[_NomMarqueur,selectRandom allPlayers] call bis_fnc_inTrigger isEqualto true or DebutOperation > _MissionEnCour};
+waitUntil { sleep 1; (allPlayers findIf { [_NomMarqueur,_x] call bis_fnc_inTrigger }) > -1 || { DebutOperation > _MissionEnCour } };
 
 switch (round random 3) do {
     case 1:{['AmbientTrack02a_F_Tacops'] remoteExec ['PlayMusic',0]};
@@ -29,5 +29,5 @@ switch (round random 3) do {
 //["AmbientTrack02a_F_Tacops"] remoteExec ["PlayMusic",0];
 //----------------------------Attend la fin des taches pour effectuer le contenu----------------------------------------------------------------
 //Attend que la mission soit terminé pour être auto supprimé
-waitUntil {DebutOperation > _MissionEnCour};      //Si la mission en cours change de valeur alors c'est que la mission est terminée
+waitUntil { sleep 1; DebutOperation > _MissionEnCour};      //Si la mission en cours change de valeur alors c'est que la mission est terminée
 deleteMarker _NomMarqueur;                        //Supprimer le générateur d'ennemi (En effet il prend un peu de temps pour poser les soldats)

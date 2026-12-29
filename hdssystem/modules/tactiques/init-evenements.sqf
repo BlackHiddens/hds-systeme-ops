@@ -34,7 +34,7 @@ _Declencheur_independant setTriggerStatements [_Condition,_QuandActiver,""];
 // déclencheurs si elle s'arrête avant qu'ils aient servi.
 if (count _this > 3) then { (_this select 3) append [_Declencheur, _Declencheur_independant] };
 
-waitUntil {triggerActivated _Declencheur or triggerActivated _Declencheur_independant};
+waitUntil { sleep 1; triggerActivated _Declencheur or triggerActivated _Declencheur_independant};
 
 //Si l'un des joueurs (Choisi aléatoirement) arrive dans le zone d'opération alors attendre entre 100 et 700 secondes
   _intervalmax = random round intervalmax;
@@ -44,7 +44,7 @@ waitUntil {triggerActivated _Declencheur or triggerActivated _Declencheur_indepe
   _cibleprincipale = selectrandom allplayers;
   //attendre que les joueurs soit présent sur le serveur
   while {(_cibleprincipale inarea [(_this select 0),(_this select 1),(_this select 1),0,false] isequalto false)} do {
-      waitUntil {count allplayers > 0};
+      waitUntil { sleep 1; count allplayers > 0};
       _cibleprincipale = selectrandom allPlayers;
       sleep 5;
   };

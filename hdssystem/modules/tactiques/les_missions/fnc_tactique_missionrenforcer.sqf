@@ -11,7 +11,7 @@ _itineraire_extraction setWaypointType 'MOVE';
 
 {[_x,(_this select 0)] call bis_fnc_taskAttack} foreach (_this select 2);
 
-waituntil {((_this select 1) select 0) inarea [_pointextraction,100,100,0,false,-1] or (!alive ((_this select 1) select 0))};
+waituntil { sleep 1; ((_this select 1) select 0) inarea [_pointextraction,100,100,0,false,-1] or (!alive ((_this select 1) select 0))};
 if(hdssysteme)then{[format["%1 : Transport exécute extraction vers point extrat",hdstactiqueversion]] remoteexeccall ['systemChat',0]};
 
 {[_x,(_this select 0)] call bis_fnc_taskDefend} foreach (_this select 2);

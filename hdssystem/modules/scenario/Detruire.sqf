@@ -38,7 +38,7 @@ waitUntil {
 };
 //Mission reussite
 if !([_Tache] call BIS_fnc_taskCompleted) then { [_Tache,'SUCCEEDED',true] call BIS_fnc_taskSetState; };
-waitUntil{[_Tache] call BIS_fnc_taskCompleted};
+waitUntil{ sleep 1; [_Tache] call BIS_fnc_taskCompleted};
 
 //Mode nettoyage activé
 deleteMarker _NomMarquer;

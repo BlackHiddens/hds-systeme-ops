@@ -82,7 +82,7 @@ civilian setFriend [independent, 1];
 
 // ─── Zeus ───
 [] spawn {
-    waitUntil { count allPlayers > 0 };
+    waitUntil { sleep 1; count allPlayers > 0 };
     sleep 3;
     {
         if (getPlayerUID _x in hds_administrateurs) then {

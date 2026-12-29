@@ -32,7 +32,7 @@ if (_Visible isEqualTo false) then {
 //Action « Récupérer » sur chaque objet, puis attente de la fin. Un objet
 //détruit ou supprimé fait échouer la tâche.
 [_Objets, _Tache, 1] call hds_fnc_objetsRamasser;
-waitUntil{[_Tache] call BIS_fnc_taskCompleted};
+waitUntil{ sleep 1; [_Tache] call BIS_fnc_taskCompleted};
 //Mode nettoyage activé
 deleteMarker _NomMarquer;
 sleep 5;

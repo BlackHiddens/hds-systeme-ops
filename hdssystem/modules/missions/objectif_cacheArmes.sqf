@@ -38,7 +38,7 @@ _tacheDesc = format ["Détruire %1 se trouvant dans la zone d'opération",(_this
 [_tache, getPosATL _Cache] call hds_fnc_debugTache;
 //--------------------------------------------Condition de fin de mission-----------------------------------
 //Attendre que la caisse soit complètement détruite
-waitUntil {!alive _Cache || [_tache] call BIS_fnc_taskCompleted};
+waitUntil { sleep 1; !alive _Cache || [_tache] call BIS_fnc_taskCompleted};
 
 if (!alive _Cache) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;

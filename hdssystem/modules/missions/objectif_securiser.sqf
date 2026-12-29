@@ -36,7 +36,7 @@ _tacheDesc = "Capturer et sécuriser la zone";
 [_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
 //----------------------------------------------------------------------------------
 
-waitUntil {Triggeractivated _Declencheur};
+waitUntil { sleep 1; Triggeractivated _Declencheur};
 
 //------------------Création du trigger de vérification
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;

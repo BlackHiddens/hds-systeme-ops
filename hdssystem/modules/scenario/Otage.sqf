@@ -100,7 +100,7 @@ if (_CompteurOtagesMort >= (round (count _Otages / 2))) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 };
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _NomMarquer;
 sleep 10;
