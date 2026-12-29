@@ -8,6 +8,8 @@ Mission Arma 3 en SQF (`NewHDS.Stratis`) : occupations IA, objectifs, tactiques,
 
 `mission.sqm` n'est pas suivi par git, exprès.
 
+Le téléchargement GitHub (Download ZIP) ne doit contenir que l'utile : tout nouveau fichier qui ne sert pas à la mission ni à l'auteur sur son PC s'ajoute en `export-ignore` dans `.gitattributes`.
+
 `architecture.md` donne la carte du projet à l'auteur et les points qui attendent son accord : la tenir à jour, et ne rien faire de ces points sans son feu vert.
 
 ## Démarrage

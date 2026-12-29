@@ -54,6 +54,7 @@ Il faut **CBA_A3**, et rien d'autre. ACE3, RHS, CUP… sont facultatifs : le scr
    - les dossiers `hdssystem`, `engima` et `generateur` ;
    - les fichiers `description.ext`, `initserver.sqf`, `initplayerlocal.sqf`, `onplayerrespawn.sqf`, `mes-parametres.sqf` et `mes-reglages.sqf`.
 3. Si votre mission a déjà certains de ces fichiers, ajoutez leur contenu au lieu de les remplacer.
+4. Pour une mise à jour, gardez vos `mes-reglages.sqf` et `hdssystem\init-scenario.sqf` : ne les écrasez pas.
 
 Dans l'éditeur :
 

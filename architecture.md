@@ -15,6 +15,12 @@
 | l'écran du PC de mission | `hdssystem/ui/` |
 | le générateur | `generateur/generateur-hds-ops.html` |
 
+## Le téléchargement
+
+« Code > Download ZIP » ne donne que l'utile : ce fichier, `CLAUDE.md`, le
+dossier `wiki/` et les archives restent sur GitHub. La liste est dans
+`.gitattributes`.
+
 ## Au démarrage
 
 `initserver.sqf` → `hdssystem/init-systeme.sqf` (charge les modules) → `hdssystem/init-scenario.sqf` (ta mission).
