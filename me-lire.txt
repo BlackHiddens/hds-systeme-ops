@@ -91,6 +91,13 @@ mission : que le marqueur de base existe, que les otages et les caisses
 que tu réclames existent vraiment, et qu'ils sont bien là où l'étape se
 joue.
 
+Rien à poser dans l'éditeur, si tu veux : coche « Créer pour moi » sur
+une étape (ou « Tout créer pour moi »), et le script crée lui-même les
+otages, les caisses, l'ordinateur, la cible et ses gardes, ou le
+véhicule, à la position choisie. Décoché : tu les poses et les nommes
+toi-même, comme avant. Les déclencheurs d'une tâche libre restent à
+poser à la main.
+
 S'il manque le marqueur de base (hdsnombase), le script le crée au
 lancement là où le chef est placé : le premier de sontdesmanageurs,
 sinon un chef de groupe jouable. Place-le toi-même si ta base est

@@ -1,6 +1,7 @@
 
 fnc_scenario_apprehender = compile preprocessFile "hdssystem\modules\scenario\apprehender.sqf";
 fnc_scenario_collecter = compile preprocessFile "hdssystem\modules\scenario\collecter.sqf";
+fnc_scenario_creer = compile preprocessFile "hdssystem\modules\scenario\creer.sqf";
 fnc_scenario_detruire = compile preprocessFile "hdssystem\modules\scenario\detruire.sqf";
 fnc_scenario_otage = compile preprocessFile "hdssystem\modules\scenario\otage.sqf";
 fnc_scenario_personnalisee = compile preprocessFile "hdssystem\modules\scenario\personnalisee.sqf";

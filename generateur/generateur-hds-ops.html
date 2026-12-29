@@ -313,6 +313,8 @@ textarea { resize: vertical; line-height: 1.55; }
 .plan-chip .si { width: 15px; height: 15px; flex: none; }
 .lab-carte { display: inline-flex; flex: none; align-items: center; gap: 5px; margin-left: auto; padding: 3px 9px; border: 0; border-radius: 999px; background: var(--accent-soft); font-size: 12px; font-weight: 600; color: var(--accent-strong); cursor: pointer; }
 .lab-carte .si { width: 13px; height: 13px; }
+.tout-creer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 14px; padding: 11px 14px; border-radius: var(--r); background: var(--accent-soft); }
+.tout-creer small { color: var(--muted); font-size: 12.5px; }
 .plan-none { padding: 26px 18px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 .advice { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .advice li { padding: 8px 11px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; }
@@ -663,6 +665,10 @@ body.wiki-on .bar { display: none !important; }
           </div>
         </div>
         <div class="card-b">
+          <div class="tout-creer">
+            <label class="sw" for="toutCreer"><input type="checkbox" id="toutCreer" role="switch"><span class="knob" aria-hidden="true"></span><span>Tout créer pour moi</span></label>
+            <small>Otages, caisses, véhicules… sans passer par l’éditeur.</small>
+          </div>
           <ol class="steps" id="steps"></ol>
         </div>
       </section>
@@ -827,7 +833,7 @@ body.wiki-on .bar { display: none !important; }
 <h3 class="gw-h">2 façons de jouer</h3>
 <div class="gw-grid gw-two-c"><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-globe"/></svg></span><b>Mission publique</b><small>les missions s’enchaînent seules</small></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-plume"/></svg></span><b>Scénario privé</b><small>tu choisis chaque étape</small></div></div>
 <h3 class="gw-h">Ta vraie carte dans la page</h3>
-<div class="gw-flow"><div class="gw-card c-orange"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>En jeu</b><small><b>Échap</b> puis <b>Outils admin</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copier le registre</b><small>relief, marqueurs, objets</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Coller ici</b><small>dans <b>Registre du serveur</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-num">4</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Cliquer, glisser</b><small>les étapes se posent sur la carte</small></div></div>
+<div class="gw-flow"><div class="gw-card c-orange"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>En jeu</b><small><b>Échap</b> puis <b>Outils admin</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copier le registre</b><small>relief, marqueurs, objets</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Coller ici</b><small>dans <b>Registre du serveur</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-num">4</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Cliquer, glisser</b><small>les étapes se posent sur la carte</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-num">5</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-groupe"/></svg></span><b>Créer pour moi</b><small>le script pose otages, caisses, cible, camion</small></div></div>
 <h3 class="gw-h">Il te prévient avant la partie</h3>
 <div class="gw-grid gw-four"><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>Point dans la mer</b></div><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Étape trop loin</b></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Zones superposées</b></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg></span><b>Position d’exemple oubliée</b></div></div>
 </div>
@@ -1026,6 +1032,15 @@ const ids = (k, l, def, hint, extra) => Object.assign({ k, l, t: 'idents', def, 
 const locs = (k, l, def, hint) => ({ k, l, t: 'locs', def, hint });
 const camp = (k, l, def, hint) => ({ k, l, t: 'camp', def, hint });
 
+/* « Créer pour moi » : plus rien à poser ni à nommer dans l'éditeur.
+   « si » cache un champ selon ce choix. */
+const creer = (l) => bool('creer', l, false);
+const aNommer = (f) => Object.assign(f, { si: (v) => !v.creer });
+const siCree = (f) => Object.assign(f, { si: (v) => !!v.creer });
+const visibleIci = (f, v) => !f.si || f.si(v || {});
+/* L'appel qui remplace la liste de noms dans le scénario. */
+const cree = (genre, ou, rayon, combien) => `(["${genre}", ${ou}, ${rayon}, ${combien}] call fnc_scenario_creer)`;
+
 /* ---------- conversion et contrôle d'une valeur ---------- */
 function coerce(f, raw) {
   const bad = (msg, out) => ({ out, issue: { level: 'error', msg } });
@@ -1102,7 +1117,7 @@ function values(fields, v) {
   fields.forEach((f) => {
     const r = coerce(f, v ? v[f.k] : undefined);
     O[f.k] = r.out;
-    if (r.issue) issues.push({ k: f.k, level: r.issue.level, msg: r.issue.msg });
+    if (r.issue && visibleIci(f, v)) issues.push({ k: f.k, level: r.issue.level, msg: r.issue.msg });
   });
   return { O, issues };
 }
@@ -1216,67 +1231,74 @@ const STEPS = {
     label: 'Libérer des otages',
     group: 'Tâches',
     task: true,
-    help: 'Pose les otages dans l’éditeur et donne-leur un nom, par exemple otage_0.',
+    help: 'Pose les otages dans l’éditeur et nomme-les (otage_0), ou laisse le script les créer.',
     fields: [
       pos('centre', 'Où ils sont retenus', '4506.92, 5729.59, 0'),
       pos('livraison', 'Où les ramener', '4847.85, 4598.72, 0'),
-      ids('otages', 'Otages (noms de l’éditeur)', 'otage_0, otage_1', 'Séparés par des virgules.'),
+      creer('Créer les otages pour moi'),
+      aNommer(ids('otages', 'Otages (noms de l’éditeur)', 'otage_0, otage_1', 'Séparés par des virgules.')),
+      siCree(int('combien', 'Combien d’otages', 2, 1)),
       txt('nom', 'Nom affiché', "Pilotes de l'IDAP"),
       txt('desc', 'Consigne affichée', "Trouver et libérer les pilotes de l'IDAP"),
       TAILLE(50),
       VISIBLE,
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.livraison}, ${O.otages}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_otage;`,
+    gen: (O) => `[${O.centre}, ${O.livraison}, ${O.creer === 'true' ? cree('otage', O.centre, O.taille, O.combien) : O.otages}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_otage;`,
   },
   collecter: {
     label: 'Récupérer des objets',
     group: 'Tâches',
-    help: 'Récupérer des objets et les rapporter. Pose-les dans l’éditeur et nomme-les, par exemple caisse_0.',
+    help: 'Récupérer des objets. Pose-les dans l’éditeur et nomme-les (caisse_0), ou laisse le script les créer.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
-      ids('objets', 'Objets (noms de l’éditeur)', 'caisse_0, caisse_1', 'Séparés par des virgules.'),
+      creer('Créer les caisses pour moi'),
+      aNommer(ids('objets', 'Objets (noms de l’éditeur)', 'caisse_0, caisse_1', 'Séparés par des virgules.')),
+      siCree(int('combien', 'Combien de caisses', 2, 1)),
       txt('nom', 'Nom affiché', 'Caisses de munitions'),
       txt('desc', 'Consigne affichée', 'Récupérer les caisses'),
       TAILLE(50),
       VISIBLE,
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.objets}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_collecter;`,
+    gen: (O) => `[${O.centre}, ${O.creer === 'true' ? cree('caisse', O.centre, O.taille, O.combien) : O.objets}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_collecter;`,
   },
   detruire: {
     label: 'Détruire des cibles',
     group: 'Tâches',
-    help: 'Détruire des objets sur place : cache d’armes, radar, dépôt. Pose-les dans l’éditeur et nomme-les.',
+    help: 'Détruire des objets sur place : cache d’armes, dépôt. Pose-les dans l’éditeur, ou laisse le script créer des caisses.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
-      ids('cibles', 'Cibles (noms de l’éditeur)', 'cible_0', 'Séparées par des virgules.'),
+      creer('Créer les caisses à détruire pour moi'),
+      aNommer(ids('cibles', 'Cibles (noms de l’éditeur)', 'cible_0', 'Séparées par des virgules.')),
+      siCree(int('combien', 'Combien de caisses', 1, 1)),
       txt('nom', 'Nom affiché', 'Dépôt de munitions'),
       txt('desc', 'Consigne affichée', 'Détruire le dépôt'),
       TAILLE(50),
       VISIBLE,
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.cibles}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_detruire;`,
+    gen: (O) => `[${O.centre}, ${O.creer === 'true' ? cree('caisse', O.centre, O.taille, O.combien) : O.cibles}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_detruire;`,
   },
   apprehender: {
     label: 'Capturer une cible',
     group: 'Tâches',
-    help: 'Capturer un homme VIVANT et le livrer ailleurs. Pose-le dans l’éditeur et nomme-le.',
+    help: 'Capturer un homme VIVANT et le livrer ailleurs. Pose-le dans l’éditeur, ou laisse le script le créer avec ses gardes.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
       pos('livraison', 'Où la livrer', '4847.85, 4598.72, 0'),
-      idn('cible', 'Cible (nom de l’éditeur)', 'cible_hvt'),
+      creer('Créer la cible et ses gardes pour moi'),
+      aNommer(idn('cible', 'Cible (nom de l’éditeur)', 'cible_hvt')),
       txt('nom', 'Nom affiché', 'Chef rebelle'),
       txt('desc', 'Consigne affichée', 'Capturer le chef rebelle et le livrer'),
       TAILLE(50),
       VISIBLE,
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.livraison}, ${O.cible}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_apprehender;`,
+    gen: (O) => `[${O.centre}, ${O.livraison}, ${O.creer === 'true' ? `(${cree('cible', O.centre, O.taille, 1)} select 0)` : O.cible}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_apprehender;`,
   },
   rejoindre: {
     label: 'Rejoindre un point',
@@ -1309,32 +1331,42 @@ const STEPS = {
   voler: {
     label: 'Voler un véhicule',
     group: 'Tâches',
-    help: 'Voler un véhicule précis. Pose-le dans l’éditeur et nomme-le.',
+    help: 'Voler un véhicule et le ramener. Pose-le dans l’éditeur et nomme-le, ou laisse le script le créer.',
     task: true,
     fields: [
-      pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
-      idn('cible', 'Véhicule (nom de l’éditeur)', 'camion_ennemi'),
+      pos('centre', 'Où le ramener', '4506.92, 5729.59, 0'),
+      creer('Créer le véhicule pour moi'),
+      siCree(pos('depart', 'Où est le véhicule', '')),
+      aNommer(idn('cible', 'Véhicule (nom de l’éditeur)', 'camion_ennemi')),
       txt('nom', 'Nom affiché', 'Camion ennemi'),
       txt('desc', 'Consigne affichée', 'Voler le camion'),
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.cible}, ${O.nom}, ${O.desc}] spawn fnc_scenario_voler;`,
+    /* Trop près, le véhicule créé serait déjà arrivé. */
+    check: (v) => {
+      const a = parsePos(v.centre);
+      const b = v.creer && parsePos(v.depart);
+      return a && b && Math.hypot(a[0] - b[0], a[1] - b[1]) < 100
+        ? [{ k: 'depart', level: 'error', msg: 'Il serait déjà arrivé : éloigne-le d’au moins 100 m' }] : [];
+    },
+    gen: (O) => `[${O.centre}, ${O.creer === 'true' ? `(${cree('vehicule', O.depart, 50, 1)} select 0)` : O.cible}, ${O.nom}, ${O.desc}] spawn fnc_scenario_voler;`,
   },
   telecharger: {
     label: 'Pirater un objet',
     group: 'Tâches',
-    help: 'Pirater un ordinateur ou une radio pour en tirer des données. Pose l’objet et nomme-le.',
+    help: 'Pirater un ordinateur ou une radio. Pose l’objet et nomme-le, ou laisse le script créer un ordinateur.',
     task: true,
     fields: [
       pos('centre', 'Où se passe la mission', '4506.92, 5729.59, 0'),
-      idn('objet', 'Objet (nom de l’éditeur)', 'ordinateur_0'),
+      creer('Créer l’ordinateur pour moi'),
+      aNommer(idn('objet', 'Objet (nom de l’éditeur)', 'ordinateur_0')),
       txt('nom', 'Nom affiché', 'Ordinateur du QG'),
       txt('desc', 'Consigne affichée', 'Récupérer les données'),
       TAILLE(50),
       VISIBLE,
     ],
     sum: (v) => cut(v.nom, 40),
-    gen: (O) => `[${O.centre}, ${O.objet}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_telecharger;`,
+    gen: (O) => `[${O.centre}, ${O.creer === 'true' ? `(${cree('ordinateur', O.centre, O.taille, 1)} select 0)` : O.objet}, ${O.nom}, ${O.desc}, ${O.taille}, ${O.visible}] spawn fnc_scenario_telecharger;`,
   },
   personnalisee: {
     label: 'Tâche libre',
@@ -1607,11 +1639,17 @@ function defaultState() {
 }
 function newStep(state, type) {
   const id = state.nextId++;
-  return {
+  const st = {
     id, type,
     v: migreFaction(defaults(STEPS[type].fields)),
     wait: !!STEPS[type].task, waitN: null, open: true,
   };
+  if (state.toutCreer) toutCreer(st);
+  return st;
+}
+/* Coche « Créer pour moi » sur une étape qui le propose. */
+function toutCreer(st) {
+  if (STEPS[st.type].fields.some((f) => f.k === 'creer')) st.v.creer = true;
 }
 function preset(name) {
   const s = defaultState();
@@ -1655,6 +1693,7 @@ function around(raw) {
 function nameList(raw) { const a = parseList(raw); return a.length ? joinList(a) : 'noms à renseigner'; }
 function quoted(raw) { const s = String(raw == null ? '' : raw).trim(); return s ? '« ' + s + ' »' : '« (sans nom) »'; }
 function brief(raw, fallback) { const s = String(raw == null ? '' : raw).trim(); return s || fallback; }
+const crees = (v, un, des) => num(v.combien) + ' ' + plural(v.combien, un, des) + ' créé' + (un === 'caisse' ? 'e' : '') + plural(v.combien, '', 's') + ' par le script';
 const shown = (v) => (v.visible ? ' La zone est visible sur la carte.' : '');
 const consigne = (v) => ' Consigne affichée : ' + quoted(v.desc) + '.';
 
@@ -1667,14 +1706,14 @@ const DESCR = {
     + `${v.permanent ? ' Ils restent en place m\u00eame quand les joueurs s\u2019\u00e9loignent.' : ' Ils disparaissent quand les joueurs s\u2019\u00e9loignent.'}${shown(v)}`,
   presence: (v) => `Des ennemis de la faction ${fname(v.faction)} sont présents sur ${v.toujours ? 'tous les' : 'environ un quart des'} lieux suivants de la carte : ${locPlain(v.lieux)}. Zones de ${num(v.rayon)} m.`,
 
-  otage: (v) => `Libérer ${quoted(v.nom)} (${nameList(v.otages)}), retenus ${around(v.centre)}, et les ramener ${at(v.livraison)}.${consigne(v)}${shown(v)}`,
-  collecter: (v) => `Récupérer ${quoted(v.nom)} (${nameList(v.objets)}) ${around(v.centre)}.${consigne(v)}${shown(v)}`,
-  detruire: (v) => `Détruire ${quoted(v.nom)} (${nameList(v.cibles)}) ${around(v.centre)}.${consigne(v)}${shown(v)}`,
-  apprehender: (v) => `Capturer ${quoted(v.nom)} (${brief(v.cible, 'nom à renseigner')}) ${around(v.centre)}, puis le livrer ${at(v.livraison)}.${consigne(v)}${shown(v)}`,
+  otage: (v) => `Libérer ${quoted(v.nom)} (${v.creer ? crees(v, 'otage', 'otages') : nameList(v.otages)}), retenus ${around(v.centre)}, et les ramener ${at(v.livraison)}.${consigne(v)}${shown(v)}`,
+  collecter: (v) => `Récupérer ${quoted(v.nom)} (${v.creer ? crees(v, 'caisse', 'caisses') : nameList(v.objets)}) ${around(v.centre)}.${consigne(v)}${shown(v)}`,
+  detruire: (v) => `Détruire ${quoted(v.nom)} (${v.creer ? crees(v, 'caisse', 'caisses') : nameList(v.cibles)}) ${around(v.centre)}.${consigne(v)}${shown(v)}`,
+  apprehender: (v) => `Capturer ${quoted(v.nom)} (${v.creer ? 'créé par le script, avec ses gardes' : brief(v.cible, 'nom à renseigner')}) ${around(v.centre)}, puis le livrer ${at(v.livraison)}.${consigne(v)}${shown(v)}`,
   rejoindre: (v) => `Rejoindre ${quoted(v.nom)} ${at(v.centre)}.${consigne(v)}${shown(v)}`,
   securiser: (v) => `Sécuriser la zone ${quoted(v.nom)} de ${num(v.taille)} m ${at(v.centre)}.`,
-  voler: (v) => `Voler le véhicule ${brief(v.cible, 'nom à renseigner')} (${quoted(v.nom)}) ${around(v.centre)}.${consigne(v)}`,
-  telecharger: (v) => `Pirater ${brief(v.objet, 'objet à renseigner')} (${quoted(v.nom)}) ${around(v.centre)} pour en récupérer les données.${consigne(v)}${shown(v)}`,
+  voler: (v) => `Voler ${quoted(v.nom)} (${v.creer ? 'créé par le script ' + around(v.depart) : brief(v.cible, 'nom à renseigner')}) et le ramener ${at(v.centre)}.${consigne(v)}`,
+  telecharger: (v) => `Pirater ${v.creer ? 'un ordinateur créé par le script' : brief(v.objet, 'objet à renseigner')} (${quoted(v.nom)}) ${around(v.centre)} pour en récupérer les données.${consigne(v)}${shown(v)}`,
   personnalisee: (v) => `Tâche libre ${quoted(v.nom)} ${at(v.centre)} : réussie quand le déclencheur ${brief(v.ok, '?')} s’active, échouée quand le déclencheur ${brief(v.ko, '?')} s’active.${consigne(v)}${shown(v)}`,
 
   contreattaque: (v) => `La faction ${fname(v.faction)} contre-attaque ${at(v.centre)} avec ${num(v.inf)} ${plural(v.inf, 'groupe', 'groupes')} d’infanterie et ${num(v.veh)} ${plural(v.veh, 'véhicule', 'véhicules')}, qui partent à ${num(v.dist)} m.`,
@@ -1729,7 +1768,7 @@ function editorNames(state) {
     const def = STEPS[s.type];
     if (!def) return;
     def.fields.forEach((f) => {
-      if (f.t !== 'ident' && f.t !== 'idents') return;
+      if ((f.t !== 'ident' && f.t !== 'idents') || !visibleIci(f, s.v)) return;
       parseList(s.v[f.k]).forEach((n) => { if (IDENT.test(n) && !out.includes(n)) out.push(n); });
     });
   });
@@ -2007,6 +2046,7 @@ function buildPrompt(description) {
     'Positions : écris "x, y, z" uniquement si la description donne des coordonnées. Sinon mets null : l’utilisateur les renseignera. N’invente jamais de coordonnées.',
     'Noms d’objets de l’éditeur (otages, cibles, objets, véhicule, déclencheurs) : propose des noms simples en minuscules, sans espace ni accent (otage_0, otage_1, depot_0…), un par élément décrit.',
     'Textes affichés aux joueurs (nom, desc) : en français, courts, sans guillemets doubles.',
+    'Si la personne veut que tout soit généré, ou ne rien poser dans l’éditeur, mets "creer": true sur les tâches qui le proposent. Pour « voler », la position du véhicule va alors dans "depart".',
     'Respecte l’ordre chronologique de la description. Quand la suite doit attendre la fin d’une tâche (« puis », « ensuite », « une fois que », « après »), mets "wait": true sur cette tâche. Pour des tâches simultanées (« en même temps », « pendant que »), mets "wait": false sur chacune sauf la dernière du groupe.',
     'Si la description est floue, choisis une valeur raisonnable et dis-le dans "notes". Signale aussi dans "notes" tout ce qui ne correspond à aucun type d’étape.',
     'Garde des valeurs réalistes : rayons de 50 à 2000 m, quelques groupes et véhicules, jamais des dizaines.',
@@ -2473,7 +2513,9 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
     const inconnues = appels.filter((f) => !connues.has(f.toLowerCase()));
     if (connues.size && inconnues.length) {
       const proche = nomProche(inconnues[0], [...connues]);
-      dire('rouge', 'crayon', `Fonction inconnue : ${inconnues[0]}`, proche ? `Tu voulais peut-être dire ${proche}` : 'Regénère le scénario avec le générateur', liste(inconnues));
+      const vieux = inconnues.some((f) => f.toLowerCase() === 'fnc_scenario_creer');
+      dire('rouge', 'crayon', `Fonction inconnue : ${inconnues[0]}`, vieux ? 'Le script de ta mission est ancien : recopie le dossier hdssystem\\'
+        : proche ? `Tu voulais peut-être dire ${proche}` : 'Regénère le scénario avec le générateur', liste(inconnues));
     }
     if (!appels.some((f) => !/fnc_(renfort_init|scenario_init|hds_vie_civile)$/i.test(f))) {
       dire('orange', 'trajet', 'Aucune mission au lancement', 'Écris une étape avec le générateur, ou passe par le PC de mission en jeu');
@@ -2506,7 +2548,7 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
 /* ---------- diagnostic : lire le journal copié depuis le jeu ---------- */
 /* Les scripts livrés : c'est ce qui dit si une erreur vient du script ou d'un
    mod. À tenir à jour avec les .sqf du dépôt. */
-const DG_SCRIPTS = new Set(('action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
+const DG_SCRIPTS = new Set(('creer action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
 /* Ceux-là sont écrits par le générateur : une erreur dedans se règle ici. */
 const DG_A_TOI = new Set(['mes-reglages', 'init-scenario']);
 /* Ces noms-là sont dans le trafic civil livré, mais aussi chez bien des mods. */
@@ -3363,7 +3405,7 @@ const SHORT = {
   faction: 'Faction', nb: 'Missions', diff: 'Difficulté', lieux: 'Lieux', civils: 'Civils', alea: 'Ennemi au hasard', taches: 'Tâches',
   ratio: 'Densité', min: 'Événements min', max: 'Événements max', toujours: 'Tous les lieux', inf: 'Groupes', veh: 'Véhicules',
   dist: 'Distance (m)', s: 'Durée (s)', n: 'Nombre',
-  'auto.rayon': 'Taille (m)', 'auto.taches': 'Tâches par mission', 'securiser.nom': 'Zone', 'rejoindre.nom': 'Point', 'voler.cible': 'Véhicule',
+  'auto.rayon': 'Taille (m)', 'auto.taches': 'Tâches par mission', 'voler.centre': 'Où le ramener', depart: 'Où est le véhicule', combien: 'Combien', 'securiser.nom': 'Zone', 'rejoindre.nom': 'Point', 'voler.cible': 'Véhicule',
   'ctx.initiales': 'Tâches faites', 'ctx.remuneration': 'Récompense', 'ctx.vehicules': 'Véhicules', 'ctx.renforts': 'Renforts', 'ctx.camp': 'Camp',
   'ctx.trafic': 'Vie civile', 'param.base': 'Marqueur de base',
   'ctx.civTrafic': 'Trafic', 'ctx.civHabitants': 'Habitants',
@@ -3379,6 +3421,11 @@ const TIPS = {
   cibles: 'Noms de variable des cibles posées dans l’éditeur, séparés par des virgules.',
   cible: 'Nom de variable posé dans l’éditeur.',
   objet: 'Nom de variable posé dans l’éditeur.',
+  creer: 'Le script le crée à la position de l’étape : dans un bâtiment, sur une table, sinon près d’une tente. Rien à poser dans l’éditeur.',
+  'voler.creer': 'Le script gare un camion à l’endroit que tu choisis, au bord d’une route. Rien à poser dans l’éditeur.',
+  'voler.centre': 'Là où les joueurs doivent ramener le véhicule.',
+  depart: 'Là où le script gare le véhicule. À plus de 100 m du point de retour.',
+  combien: 'Combien le script en crée.',
   ok: 'Déclencheur de l’éditeur : quand il s’active, la tâche est réussie.',
   ko: 'Déclencheur de l’éditeur : quand il s’active, la tâche est échouée.',
   nom: 'Texte affiché aux joueurs.',
@@ -3439,7 +3486,15 @@ function field(prefix, scope, f, vals, owner, grp) {
 
   if (f.t === 'bool') {
     control = h('input', { type: 'checkbox', id, role: 'switch', checked: !!vals[f.k] });
-    control.addEventListener('change', () => { vals[f.k] = control.checked; touch(); });
+    control.addEventListener('change', () => {
+      vals[f.k] = control.checked;
+      if (f.k !== 'creer') { touch(); return; }
+      // D'autres champs apparaissent : on redessine les cartes.
+      if (!control.checked && state.toutCreer) { state.toutCreer = false; $('toutCreer').checked = false; }
+      renderSteps();
+      touch();
+      $(id).focus({ preventScroll: true });
+    });
     node = h('div', { class: 'f f-sw' },
       h('label', { class: 'sw', for: id }, control, h('span', { class: 'knob', 'aria-hidden': 'true' }), h('span', { text })),
       tip ? tipButton(tip) : null, err);
@@ -3569,7 +3624,7 @@ function planNomsEditeur(vs) {
   const out = [];
   const prendre = (fields, vals, ou, exemples) => {
     (fields || []).forEach((f) => {
-      if (f.t !== 'ident' && f.t !== 'idents') return;
+      if ((f.t !== 'ident' && f.t !== 'idents') || !visibleIci(f, vals)) return;
       const brut = vals ? vals[f.k] : '';
       const estExemple = exemples && String(brut || '').trim() === String(f.def || '').trim();
       parseList(brut).forEach((n) => out.push({ n, ou, champ: f.l, exemple: !!estExemple }));
@@ -3683,10 +3738,15 @@ function planPoints(vs) {
       const n = parseInt(s.v[fr.k], 10);
       r = Number.isFinite(n) ? n : (Number(fr.def) || 0);
     }
-    const c = parsePos(s.v.centre);
-    if (c) out.push({ id: s.id, n: i + 1, type: s.type, label: def.label, task: !!def.task, x: c[0], y: c[1], r, kind: 'main' });
-    const d = parsePos(s.v.livraison);
-    if (d) out.push({ id: s.id, n: i + 1, type: s.type, label: def.label, task: !!def.task, x: d[0], y: d[1], r: 0, kind: 'drop' });
+    const pin = (champ, kind, rayon) => {
+      const p = parsePos(s.v[champ]);
+      if (p) out.push({ id: s.id, n: i + 1, type: s.type, label: def.label, task: !!def.task, x: p[0], y: p[1], r: rayon, kind, champ });
+      return !!p;
+    };
+    /* Un véhicule créé : son épingle à lui, et le retour en vert. */
+    if (s.type === 'voler' && s.v.creer && pin('depart', 'main', 0)) { pin('centre', 'drop', 0); return; }
+    pin('centre', 'main', r);
+    pin('livraison', 'drop', 0);
   });
   return out;
 }
@@ -3720,7 +3780,7 @@ const planMarche = (m) => Math.max(1, Math.round(m / 75));
 let planArme = null; // champ qui attend un clic : { id, k }
 let planPoint = null; // endroit cliqué, en attente de savoir quoi y mettre
 
-const planPosDe = (type) => STEPS[type].fields.filter((c) => c.t === 'pos');
+const planPosDe = (type, v) => STEPS[type].fields.filter((c) => c.t === 'pos' && visibleIci(c, v));
 const planTexte = (p) => `${p.x}, ${p.y}, 0`;
 
 function planLacher() { planArme = null; planPoint = null; }
@@ -3743,12 +3803,18 @@ function planViser(s, k) {
 function planAjouter(type, p) {
   state.steps.forEach((x) => { x.open = false; });
   const s = newStep(state, type);
-  s.v.centre = planTexte(p);
-  if (planPosDe(type).some((c) => c.k === 'livraison')) {
-    // Ramener à la base si on la connaît, sinon juste à côté : à glisser.
-    const base = planBase(viewState());
-    const d = base && !base.manquant ? base : { x: p.x + 150, y: p.y };
-    s.v.livraison = planTexte({ x: Math.round(d.x), y: Math.round(d.y) });
+  // Ramener à la base si on la connaît, sinon juste à côté : à glisser.
+  const base = planBase(viewState());
+  const t = planTerrain();
+  const d = base && !base.manquant ? base : { x: p.x + 150 > t.taille ? p.x - 150 : p.x + 150, y: p.y };
+  const retour = planTexte({ x: Math.round(d.x), y: Math.round(d.y) });
+  if (type === 'voler' && s.v.creer) {
+    // Le clic dit où est le véhicule.
+    s.v.depart = planTexte(p);
+    s.v.centre = retour;
+  } else {
+    s.v.centre = planTexte(p);
+    if (planPosDe(type).some((c) => c.k === 'livraison')) s.v.livraison = retour;
   }
   state.steps.push(s);
   planLacher();
@@ -3780,10 +3846,12 @@ function planBrancher(box, f) {
     const choix = h('div', { class: 'plan-choix' },
       h('div', { class: 'plan-choix-t' }, h('b', { text: 'Que mettre ici ?' }), h('span', { text: `${p.x}, ${p.y}` }),
         h('button', { type: 'button', class: 'ico', 'aria-label': 'Fermer', text: '×', onclick: () => { planLacher(); refresh(); } })));
-    const ouverte = state.steps.find((s) => s.open && planPosDe(s.type).length);
+    const ouverte = state.steps.find((s) => s.open && planPosDe(s.type, s.v).length);
     if (ouverte) {
-      choix.append(h('div', { class: 'plan-chips' }, planPosDe(ouverte.type).map((c) => puce(
-        c.k === 'livraison' ? `Livraison de l’étape ${numero(ouverte)} ici` : `Déplacer l’étape ${numero(ouverte)} ici`,
+      const quoi = (k) => (k === 'livraison' ? 'Livraison de' : k === 'depart' ? 'Véhicule de'
+        : ouverte.type === 'voler' ? 'Retour de' : 'Déplacer');
+      choix.append(h('div', { class: 'plan-chips' }, planPosDe(ouverte.type, ouverte.v).map((c) => puce(
+        `${quoi(c.k)} l’étape ${numero(ouverte)} ici`,
         () => planPoser(ouverte, c.k, p), 'map'))));
     }
     [['Tâches', 'Nouvelle tâche'], ['Missions et ennemis', 'Ennemis et civils'], ['Tactiques', 'Renforts']].forEach(([groupe, titre]) => {
@@ -3973,9 +4041,9 @@ function renderPlan(vs) {
     const X = px(p.x); const Y = py(p.y);
     const noye = t && (p.x < 0 || p.y < 0 || p.x > t.taille || p.y > t.taille || planEstMer(t, p.x, p.y));
     const col = noye ? 'var(--danger)' : (p.kind === 'drop' ? 'var(--ok)' : 'var(--accent)');
-    const tip = p.label + (p.kind === 'drop' ? ' · où les ramener' : '')
+    const tip = p.label + (p.kind === 'drop' ? (p.type === 'voler' ? ' · où le ramener' : ' · où les ramener') : '')
       + ' — ' + Math.round(p.x) + ', ' + Math.round(p.y);
-    g.push('<g class="plan-pin" data-step="' + p.id + '" data-champ="' + (p.kind === 'drop' ? 'livraison' : 'centre') + '" tabindex="0" role="button">'
+    g.push('<g class="plan-pin" data-step="' + p.id + '" data-champ="' + p.champ + '" tabindex="0" role="button">'
       + '<title>' + planEsc(tip) + '</title>'
       + '<circle class="pin-h" cx="' + X.toFixed(1) + '" cy="' + Y.toFixed(1) + '" r="23" fill="' + col + '" fill-opacity=".22"/>'
       + '<circle class="pin-d" cx="' + X.toFixed(1) + '" cy="' + Y.toFixed(1) + '" r="13" fill="' + col + '" stroke="var(--surface)" stroke-width="2.5"/>'
@@ -4107,7 +4175,7 @@ function planAdvice(vs, pts) {
   }
 
   // Récupération → livraison
-  pts.filter((p) => p.kind === 'drop').forEach((p) => {
+  pts.filter((p) => p.kind === 'drop' && p.type !== 'voler').forEach((p) => {
     const a = mains.find((m) => m.id === p.id);
     if (!a) return;
     const d = planDist(a, p);
@@ -4203,7 +4271,7 @@ function planAdvice(vs, pts) {
          l'autre. */
       const n = parseInt(String(r.ou).replace(/\D+/g, ''), 10);
       const e = (vs.steps || [])[n - 1];
-      const p = e && parsePos(e.v.centre);
+      const p = e && e.type !== 'voler' && parsePos(e.v.centre);
       if (!p) return;
       const d = planDist({ x: p[0], y: p[1] }, o);
       if (d > 800 && (!loin || d > loin.d)) loin = { n: r.n, ou: r.ou, d };
@@ -4432,7 +4500,7 @@ function stepNode(s, i, count) {
       })));
 
   const main = h('div', { class: 'fields' });
-  def.fields.filter((f) => !f.adv).forEach((f) => main.append(field('s' + s.id, s.type, f, s.v, s, 'steps')));
+  def.fields.filter((f) => !f.adv && visibleIci(f, s.v)).forEach((f) => main.append(field('s' + s.id, s.type, f, s.v, s, 'steps')));
   const body = h('div', { class: 'step-body' }, main);
   const advFields = def.fields.filter((f) => f.adv);
   if (advFields.length) {
@@ -5075,6 +5143,7 @@ function renderPreview(res) {
     ].filter(Boolean));
     return;
   }
+  if (state.toutCreer) res.steps.forEach(toutCreer);
   const tmp = { ctx: Object.assign(defaultState().ctx, res.ctx), steps: res.steps, params: defaultState().params, nextId: 9999 };
   const missing = generate(tmp).issues.filter((i) => i.level === 'error').length;
   const pvBox = h('div', { class: 'd-wrap' });
@@ -5218,6 +5287,15 @@ function bindAll() {
   $('aiClaude').addEventListener('click', askClaude);
   $('aiCancel').addEventListener('click', () => { if (aiCtl) aiCtl.abort(); });
   $('addBtn').addEventListener('click', (e) => { e.stopPropagation(); if ($('addMenu').hidden) openMenu(); else closeMenu(); });
+  $('toutCreer').checked = !!state.toutCreer;
+  $('toutCreer').addEventListener('change', () => {
+    state.toutCreer = $('toutCreer').checked;
+    state.steps.forEach((s) => {
+      if (STEPS[s.type].fields.some((f) => f.k === 'creer')) s.v.creer = state.toutCreer;
+    });
+    renderSteps();
+    refresh();
+  });
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.tip')) hideTip();
     if (!e.target.closest('.addwrap')) closeMenu();
