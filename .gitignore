@@ -1,3 +1,6 @@
+# ─── Copies faites par le générateur avant de remplacer un fichier ───
+sauvegardes/
+
 # ─── Journaux ───
 # Extraits du RPT par outils\extraire-log.ps1 : produits, pas sources.
 logs/

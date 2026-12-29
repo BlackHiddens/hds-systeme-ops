@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Générateur de mission hds-ops</title>
+<meta name="claude:search" content="Générateur de mission pour Arma 3 avec les scripts hds-ops. On décrit la mission ou on assemble ses étapes dans un formulaire, et la page écrit le code SQF et les réglages à placer dans le dossier de la mission.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -307,6 +308,8 @@ textarea { resize: vertical; line-height: 1.55; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .advice .lv-ok { color: var(--ok); } }
 .out-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-top: 1px solid var(--line); background: var(--surface-2); }
 .out-file { font: 11.5px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.out-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+#openMission { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- ce qu'il faut faire du résultat ---------- */
 .lead { margin-bottom: 12px; font-size: 12.5px; color: var(--muted); }
@@ -662,7 +665,11 @@ body.wiki-on .bar { display: none !important; }
       <ul class="issues" id="issues" hidden></ul>
       <div class="out-foot">
         <span class="out-file" id="outFile">init-scenario.sqf</span>
-        <button type="button" class="btn" id="copy"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyT">Copier le code</span></button>
+        <div class="out-actions">
+          <button type="button" class="btn btn-soft" id="openMission" hidden>Ouvrir ma mission</button>
+          <button type="button" class="btn" id="saveMission" hidden>Enregistrer</button>
+          <button type="button" class="btn" id="copy"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyT">Copier le code</span></button>
+        </div>
       </div>
     </aside>
   </main>
@@ -725,7 +732,8 @@ body.wiki-on .bar { display: none !important; }
     <div class="wk-fg dark">
       <p class="wk-fg-t"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></svg> À laisser de côté</p>
       <ul>
-        <li><code>outils\</code><span>Ce générateur et le lecteur de journal. Inutile sur le serveur.</span></li>
+        <li><code>generateur\</code><span>Cette page. Ouverte depuis ce dossier dans Chrome ou Edge, elle enregistre directement dans ta mission&nbsp;: <b>Ouvrir ma mission</b>, puis <b>Enregistrer</b>. Inutile sur le serveur.</span></li>
+        <li><code>outils\</code><span>Le lecteur de journal. Inutile sur le serveur.</span></li>
         <li><code>archive\</code><span>Vieux essais mis de côté. Supprimable.</span></li>
         <li><code>logs\</code><span>Journaux extraits. Supprimable.</span></li>
       </ul>
@@ -1532,7 +1540,7 @@ function generateParams(p) {
   R.issues.forEach((it) => issues.push({ scope: 'param', k: it.k, level: it.level, msg: it.msg }));
   const vide = (k) => !parseList(p[k]).length;
   lines.push('// TES RÉGLAGES, écrits avec le générateur hds-ops.');
-  lines.push('// Efface tout le contenu de mes-reglages.sqf et colle ceci à la place.');
+  lines.push('// Ceci remplace tout le contenu de mes-reglages.sqf.');
   lines.push('');
   if (String(p.base || '').trim()) {
     lines.push('// Marqueur de ta base');
@@ -1559,7 +1567,48 @@ function generateParams(p) {
   lines.push('// Mode debug : "AUTO" (allumé chez toi, éteint sur serveur dédié), true ou false');
   lines.push(`hds_debug_choix = ${p.debug ? 'true' : '"AUTO"'};`);
   lines.push('');
+  // Une ligne gardée ne reprend pas la main sur un champ qu'on a rempli.
+  const gardees = String(p.extra || '').split('\n').filter((l) => {
+    const nom = l.split('=')[0].trim().toLowerCase();
+    const k = Object.keys(PARAM_VARS).find((x) => PARAM_VARS[x].toLowerCase() === nom);
+    return l && !(k && !vide(k));
+  });
+  if (gardees.length) {
+    lines.push('// Tes autres lignes, gardées telles quelles');
+    lines.push(...gardees);
+    lines.push('');
+  }
   return { code: lines.join('\n'), issues };
+}
+
+/* Le chemin inverse : remplir l'onglet Joueurs depuis un mes-reglages.sqf
+   existant. Une ligne qu'on ne comprend pas est gardée telle quelle ;
+   « reste » signale ce qui n'est pas une simple affectation. */
+function lireReglages(sqf) {
+  const params = {};
+  PARAM_FIELDS.forEach((f) => { params[f.k] = typeof f.def === 'boolean' ? false : ''; });
+  const champ = { hdsnombase: 'base', hds_administrateurs: 'admins' };
+  Object.keys(PARAM_VARS).forEach((k) => { champ[PARAM_VARS[k].toLowerCase()] = k; });
+
+  // Sans les commentaires, mais sans toucher à ce qui est entre guillemets.
+  const propre = String(sqf).replace(/^\uFEFF/, '')
+    .replace(/("(?:[^"]|"")*"|'(?:[^']|'')*')|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, chaine) => chaine || '');
+
+  const ITEM = /"[^"]*"|'[^']*'|[A-Za-z_]\w*/g;
+  const LISTE = /^\[\s*(?:(?:"[^"]*"|'[^']*'|[A-Za-z_]\w*)\s*(?:,\s*(?:"[^"]*"|'[^']*'|[A-Za-z_]\w*)\s*)*)?\]$/;
+  const gardees = [];
+  const reste = propre.replace(/([A-Za-z_]\w*)\s*=(?!=)\s*((?:"(?:[^"]|"")*"|'(?:[^']|'')*'|[^;"'{}])*);/g, (m, nom, brute) => {
+    const valeur = brute.trim();
+    const cle = nom.toLowerCase();
+    const liste = LISTE.test(valeur) ? (valeur.match(ITEM) || []).map((x) => x.replace(/^["']|["']$/g, '')) : null;
+    if (champ[cle] && liste) params[champ[cle]] = liste.join(', ');
+    else if (cle === 'hds_console_admins_seuls' && /^(true|false)$/i.test(valeur)) params.consoleAdmins = /^true$/i.test(valeur);
+    else if (cle === 'hds_debug_choix' && /^(true|"auto"|'auto')$/i.test(valeur)) params.debug = /^true$/i.test(valeur);
+    else gardees.push(`${nom} = ${valeur};`);
+    return '';
+  });
+  params.extra = gardees.join('\n');
+  return { params, reste: !!reste.trim() };
 }
 
 /* ---------- valeurs par défaut et exemples ---------- */
@@ -2010,7 +2059,7 @@ function buildPrompt(description) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { generate, generateParams, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
+  module.exports = { generate, generateParams, lireReglages, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
 }
 
 /* ====== Compréhension du texte SANS IA : description en français -> étapes ======
@@ -3929,6 +3978,101 @@ async function copyCode() {
   }
 }
 
+/* ---------- enregistrer dans la mission ---------- */
+/* Seulement quand la page est ouverte depuis ton disque dans Chrome ou
+   Edge. Un cadre, comme celui de la version en ligne, n'a pas le droit de
+   demander un dossier : les boutons n'y apparaissent pas. */
+const PEUT_ECRIRE = typeof window.showDirectoryPicker === 'function' && window.top === window.self;
+let mission = null; // le dossier ouvert
+
+const dire = (msg) => toast(msg, { label: 'OK', run: () => {} });
+
+async function lireTexte(dossier, nom) {
+  const octets = await (await (await dossier.getFileHandle(nom)).getFile()).arrayBuffer();
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(octets); }
+  catch (e) { return new TextDecoder('windows-1252').decode(octets); }
+}
+
+async function poser(dossier, nom, contenu) {
+  const flux = await (await dossier.getFileHandle(nom, { create: true })).createWritable();
+  await flux.write(contenu);
+  await flux.close();
+}
+
+/* Remplace un fichier. L'ancien est d'abord copié tel quel dans
+   sauvegardes/, sous un nom daté. Rend true s'il y a eu une copie. */
+async function ecrireDansMission(racine, chemin, texte) {
+  let dossier = racine;
+  for (const d of chemin.slice(0, -1)) dossier = await dossier.getDirectoryHandle(d);
+  const nom = chemin[chemin.length - 1];
+
+  let ancien = null;
+  try {
+    ancien = new Uint8Array(await (await (await dossier.getFileHandle(nom)).getFile()).arrayBuffer());
+  } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+
+  // Mêmes fins de ligne que le fichier qu'on remplace.
+  const fin = !ancien || ancien.includes(13) ? '\r\n' : '\n';
+  const neuf = new TextEncoder().encode(texte.replace(/\r?\n/g, fin));
+  if (ancien && ancien.length === neuf.length && ancien.every((o, i) => o === neuf[i])) return false;
+
+  if (ancien) {
+    const d = new Date();
+    const n = (x) => String(x).padStart(2, '0');
+    const date = `${d.getFullYear()}-${n(d.getMonth() + 1)}-${n(d.getDate())}_${n(d.getHours())}h${n(d.getMinutes())}m${n(d.getSeconds())}`;
+    const copies = await racine.getDirectoryHandle('sauvegardes', { create: true });
+    await poser(copies, nom.replace(/\.sqf$/, `_${date}.sqf`), ancien);
+  }
+  await poser(dossier, nom, neuf);
+  return !!ancien;
+}
+
+async function ouvrirMission() {
+  let dossier;
+  try {
+    dossier = await window.showDirectoryPicker({ id: 'hds-mission', mode: 'readwrite' });
+  } catch (e) {
+    if (e.name !== 'AbortError') dire('Ce dossier ne peut pas être ouvert');
+    return;
+  }
+  let texte;
+  try {
+    await dossier.getDirectoryHandle('hdssystem');
+    texte = await lireTexte(dossier, 'mes-reglages.sqf');
+  } catch (e) {
+    dire('Choisis le dossier de ta mission : celui qui contient mes-reglages.sqf');
+    return;
+  }
+  mission = dossier;
+  const lu = lireReglages(texte);
+  state.params = lu.params;
+  renderParams();
+  saveState();
+  $('openMission').textContent = 'Mission : ' + dossier.name;
+  $('openMission').title = 'Changer de mission';
+  $('saveMission').hidden = false;
+  $('copy').classList.add('btn-soft');
+  refresh();
+  dire(lu.reste
+    ? 'Réglages chargés. Ton fichier contient aussi du code : une copie sera gardée dans sauvegardes/'
+    : 'Réglages de ta mission chargés');
+}
+
+async function enregistrerDansMission() {
+  const reglages = state.tab === 'params';
+  const erreurs = lastIssues.filter((it) => it.level === 'error' && (reglages ? it.scope === 'param' : it.scope !== 'param')).length;
+  if (erreurs) return dire(erreurs + ' point(s) à corriger avant d’enregistrer');
+  if (!reglages && !activeSteps().length) return dire('Aucune étape : rien à enregistrer');
+
+  const chemin = reglages ? ['mes-reglages.sqf'] : ['hdssystem', 'init-scenario.sqf'];
+  try {
+    const copie = await ecrireDansMission(mission, chemin, reglages ? lastCode.params : lastCode.scenario);
+    dire('Enregistré : ' + chemin[chemin.length - 1] + (copie ? ' (ancien dans sauvegardes/)' : ''));
+  } catch (e) {
+    dire('Enregistrement impossible : ' + e.message);
+  }
+}
+
 /* ---------- décrire la mission ---------- */
 function aiStatus(msg, bad) {
   const s = $('aiStatus');
@@ -4105,6 +4249,11 @@ function bindAll() {
   $('tabCode').addEventListener('click', () => setTab('code'));
   $('tabParams').addEventListener('click', () => setTab('params'));
   $('copy').addEventListener('click', copyCode);
+  $('openMission').hidden = !PEUT_ECRIRE;
+  // La place du nom du fichier revient aux boutons : il est écrit au-dessus du code.
+  $('outFile').hidden = PEUT_ECRIRE;
+  $('openMission').addEventListener('click', ouvrirMission);
+  $('saveMission').addEventListener('click', enregistrerDansMission);
   $('copyBar').addEventListener('click', copyCode);
   $('pill').addEventListener('click', () => {
     const open = $('issues').hidden;

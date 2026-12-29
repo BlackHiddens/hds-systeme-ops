@@ -35,7 +35,7 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 
 ## Générateur
 
-`outils/generateur-hds-ops.html` : page autonome. Elle exporte ses fonctions (`module.exports`) et se teste sous Node ou Playwright.
+`generateur/generateur-hds-ops.html` : page autonome, livrée avec la mission et aussi publiée en ligne. Elle exporte ses fonctions (`module.exports`) et se teste sous Playwright. Ouverte en local (Chrome, Edge), elle écrit `mes-reglages.sqf` et `init-scenario.sqf` dans la mission, après copie de l'ancien dans `sauvegardes/`.
 
 ## Vérifier
 

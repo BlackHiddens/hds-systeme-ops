@@ -53,11 +53,17 @@ mes-reglages.sqf se remplace lui aussi en entier : efface tout et colle
 ce que donne l'onglet « Joueurs » du générateur. S'il manque une ligne,
 mes-parametres.sqf a une valeur par défaut.
 
-  outils\generateur-hds-ops.html   le générateur, une page web à ouvrir
-                                   dans un navigateur. Il écrit tout
-                                   init-scenario.sqf pour toi, à partir
-                                   de formulaires ou d'une phrase en
-                                   français, et tout mes-reglages.sqf.
+  generateur\generateur-hds-ops.html
+                                   le générateur : double-clic dessus. Il
+                                   écrit tout init-scenario.sqf pour toi,
+                                   à partir de formulaires ou d'une phrase
+                                   en français, et tout mes-reglages.sqf.
+
+Dans Chrome ou Edge, plus besoin de copier-coller : « Ouvrir ma mission »
+(choisis le dossier qui contient mes-reglages.sqf ; tes réglages actuels
+sont chargés), puis « Enregistrer » écrit le fichier de l'onglet affiché.
+L'ancien est copié dans sauvegardes\ avant d'être remplacé. Firefox :
+copier-coller.
 
 Son bouton « Guide » répond aux questions d'installation : quels
 dossiers copier, lesquels ne jamais ouvrir, les mods nécessaires, et
