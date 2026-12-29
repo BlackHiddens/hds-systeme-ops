@@ -482,6 +482,8 @@ body.wiki-on .bar { display: none !important; }
 .gw-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
 .gw-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--c); }
 
+.gw-warn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; padding: 14px 18px; border: 2px solid var(--orange); border-radius: 14px; background: color-mix(in srgb, var(--orange) 14%, var(--surface)); color: var(--ink); font-size: 14px; }
+.gw-warn .wi { width: 28px; height: 28px; color: var(--orange); }
 .gw-next { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 36px; padding: 15px; border: 0; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 700; }
 
 .gw-grid.gw-fixes { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -739,6 +741,7 @@ body.wiki-on .bar { display: none !important; }
 </div></div>
 <h3 class="gw-h">Installer</h3>
 <div class="gw-flow"><div class="gw-card c-blue"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-telecharger"/></svg></span><b>Télécharge</b><small>GitHub : <b>Code</b> puis <b>Download ZIP</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copie dans ta mission</b><small><code>mpmissions\</code><br><code>TaMission.Stratis</code></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Nomme dans l’éditeur</b><small>marqueur <code>hds_base_newhds</code><br>joueurs en <b>BLUFOR</b><br>un nom par joueur et objet</small></div></div>
+<p class="gw-warn"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg><span><b>Ta mission a déjà un de ces fichiers ?</b> Ajoute les lignes dedans, ne le remplace pas.</span></p>
 <h3 class="gw-h">Qui reçoit quoi</h3>
 <div class="gw-grid gw-four"><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-etoile"/></svg></span><b>Chef</b><span class="gw-pow">Ingénieur</span><span class="gw-pow">Médecin</span><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesmanageurs</code></span></div><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-radio"/></svg></span><b>Opérateur radio</b><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesexpertcoms</code></span></div><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-croix"/></svg></span><b>Médecin</b><span class="gw-pow">Soins</span><span class="gw-chips"><code>sontdesmedecins</code></span></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cle"/></svg></span><b>Ingénieur</b><span class="gw-pow">Réparer</span><span class="gw-pow">Déminer</span><span class="gw-chips"><code>sontdesingenieurs</code></span></div></div>
 <h3 class="gw-h">Les 4 modules</h3>
@@ -1079,14 +1082,14 @@ const STEPS = {
     group: 'Missions et ennemis',
     help: 'Des missions au hasard s’enchaînent : ennemis, civils et objectifs.',
     fields: [
-      int('rayon', 'Taille de chaque mission (m)', 500, 50),
       int('nb', 'Nombre de missions', 5, 1),
+      int('taches', 'Tâches par mission', 1, 1),
+      int('rayon', 'Taille de chaque mission (m)', 500, 50),
       locs('lieux', 'Où ça se passe', ['NameVillage', 'NameLocal']),
       bool('civils', 'Des civils sont présents', true),
       bool('alea', 'Ennemi tiré au hasard', true),
       fac('faction', 'Faction ennemie', 0),
       adv(int('diff', 'Difficulté', 1, 1, 'Plus le chiffre est grand, plus c’est dur.')),
-      adv(int('taches', 'Objectifs par mission', 1, 1)),
     ],
     off: { faction: (v) => !!v.alea },
     sum: (v) => `${v.nb} missions de ${v.rayon} m`,
@@ -1602,7 +1605,7 @@ const shown = (v) => (v.visible ? ' La zone est visible sur la carte.' : '');
 const consigne = (v) => ' Consigne affichée : ' + quoted(v.desc) + '.';
 
 const DESCR = {
-  auto: (v) => `Enchaîne ${num(v.nb)} ${plural(v.nb, 'mission automatique', 'missions automatiques')} de ${num(v.rayon)} m de rayon, dans les ${locPlain(v.lieux)}. ${v.civils ? 'Des civils sont présents.' : 'Il n’y a pas de civils.'} ${v.alea ? 'L’ennemi est tiré au hasard à chaque mission.' : 'L’ennemi est la faction ' + fname(v.faction) + '.'} Chaque mission compte ${num(v.taches)} ${plural(v.taches, 'objectif', 'objectifs')} (difficulté ${num(v.diff)}).`,
+  auto: (v) => `Enchaîne ${num(v.nb)} ${plural(v.nb, 'mission automatique', 'missions automatiques')} de ${num(v.rayon)} m de rayon, dans les ${locPlain(v.lieux)}. ${v.civils ? 'Des civils sont présents.' : 'Il n’y a pas de civils.'} ${v.alea ? 'L’ennemi est tiré au hasard à chaque mission.' : 'L’ennemi est la faction ' + fname(v.faction) + '.'} Chaque mission compte ${num(v.taches)} ${plural(v.taches, 'tâche', 'tâches')} (difficulté ${num(v.diff)}).`,
   occupation: (v) => `Des ennemis de la faction ${fname(v.faction)} (garnisons, patrouilles, véhicules) occupent une zone de ${num(v.taille)} m ${at(v.centre)}.`,
   surveillance: (v) => `La zone de ${num(v.rayon)} m ${at(v.centre)} est surveillée par la faction ${fname(v.faction)}. Quand un joueur y entre, ${num(v.min) === num(v.max) ? num(v.min) : 'de ' + num(v.min) + ' à ' + num(v.max)} ${plural(v.max, 'événement surprise', 'événements surprises')} se déclenchent (renfort, contre-attaque, hélicoptère, insertion).`,
   civils: (v) => `Des habitants et des pi\u00e9tons peuplent une zone de ${num(v.taille)} m ${around(v.centre)}.`
@@ -1917,7 +1920,7 @@ const PROMPT_EXAMPLES = [
     },
   },
   {
-    description: 'Une soirée publique : 8 missions automatiques de 600 m dans des villes et des villages, avec des civils, ennemi au hasard, 2 objectifs par mission.',
+    description: 'Une soirée publique : 8 missions automatiques de 600 m dans des villes et des villages, avec des civils, ennemi au hasard, 2 tâches par mission.',
     answer: {
       context: {},
       steps: [{ type: 'auto', values: { rayon: 600, nb: 8, lieux: ['NameVillage', 'NameCity'], civils: true, alea: true, taches: 2 } }],
@@ -2370,7 +2373,7 @@ function buildStep(type, c, g, tmp) {
       const locs = findLocs(n);
       if (locs.length) v.lieux = locs;
       if (/\b(?:sans|pas de|aucun)\s+civils?\b/.test(n)) v.civils = false; else if (/\bcivils?\b/.test(n)) v.civils = true;
-      const t = numIn(n, reNum('\\b(' + NUM + ')\\s+objectifs?\\b'));
+      const t = numIn(n, reNum('\\b(' + NUM + ')\\s+(?:objectifs?|t[aâ]ches?)\\b'));
       if (t) v.taches = String(t);
       const d = findDifficulty(n);
       if (d) v.diff = String(d);
@@ -2689,10 +2692,10 @@ const SHORT = {
   centre: 'Position', livraison: 'Livraison', otages: 'Otages', objets: 'Objets', cibles: 'Cibles', cible: 'Cible', objet: 'Objet',
   ok: 'Si réussie', ko: 'Si échouée', nom: 'Nom', desc: 'Consigne', taille: 'Rayon (m)', rayon: 'Rayon (m)', visible: 'Zone visible',
   population: 'Population', permanent: 'Permanent', apparition: 'Apparition mini',
-  faction: 'Faction', nb: 'Missions', diff: 'Difficulté', lieux: 'Lieux', civils: 'Civils', alea: 'Ennemi au hasard', taches: 'Objectifs',
+  faction: 'Faction', nb: 'Missions', diff: 'Difficulté', lieux: 'Lieux', civils: 'Civils', alea: 'Ennemi au hasard', taches: 'Tâches',
   ratio: 'Densité', min: 'Événements min', max: 'Événements max', toujours: 'Tous les lieux', inf: 'Groupes', veh: 'Véhicules',
   dist: 'Distance (m)', s: 'Durée (s)', n: 'Nombre',
-  'auto.rayon': 'Taille (m)', 'auto.taches': 'Objectifs par mission', 'securiser.nom': 'Zone', 'rejoindre.nom': 'Point', 'voler.cible': 'Véhicule',
+  'auto.rayon': 'Taille (m)', 'auto.taches': 'Tâches par mission', 'securiser.nom': 'Zone', 'rejoindre.nom': 'Point', 'voler.cible': 'Véhicule',
   'ctx.initiales': 'Tâches faites', 'ctx.remuneration': 'Récompense', 'ctx.vehicules': 'Véhicules', 'ctx.renforts': 'Renforts', 'ctx.camp': 'Camp',
   'ctx.trafic': 'Vie civile', 'param.base': 'Marqueur de base',
   'ctx.civTrafic': 'Trafic', 'ctx.civHabitants': 'Habitants',
@@ -2718,7 +2721,7 @@ const TIPS = {
   faction: 'Sans registre : les factions « mod » demandent Project OPFOR (4, 6, 7) ou RHS AFRF (5). Avec un registre importé, la liste est celle du serveur et le script retombe seul sur une faction disponible si le mod manque.',
   diff: 'Plus le chiffre est grand, plus c’est dur.',
   alea: 'La faction ennemie est tirée au hasard à chaque mission.',
-  taches: 'Nombre d’objectifs tirés au hasard dans chaque mission.',
+  taches: 'Nombre de tâches à réussir dans chaque mission, tirées au hasard.',
   nb: 'Nombre de missions qui s’enchaînent.',
   lieux: 'Types de lieux où les missions peuvent apparaître.',
   civils: 'Des civils sont présents sur place.',
