@@ -768,7 +768,7 @@ body.wiki-on .bar { display: none !important; }
 <p class="gw-small"><code>generateur\</code> et <code>outils\</code> : pour toi, inutiles sur le serveur.</p>
 </div></div>
 <h3 class="gw-h">Installer</h3>
-<div class="gw-flow"><div class="gw-card c-blue"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-telecharger"/></svg></span><b>Télécharge</b><small>GitHub : <b>Code</b> puis <b>Download ZIP</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copie dans ta mission</b><small><code>mpmissions\</code><br><code>TaMission.Stratis</code></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Nomme dans l’éditeur</b><small>marqueur <code>hds_base_newhds</code><br>joueurs en <b>BLUFOR</b><br>un nom par joueur et objet</small></div></div>
+<div class="gw-flow"><div class="gw-card c-blue"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-telecharger"/></svg></span><b>Télécharge</b><small>GitHub : <b>Code</b> puis <b>Download ZIP</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copie dans ta mission</b><small><code>mpmissions\</code><br><code>TaMission.Stratis</code></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Nomme dans l’éditeur</b><small>marqueur <code>hds_base_newhds</code><br><i>sinon créé sur le chef</i><br>joueurs en <b>BLUFOR</b><br>un nom par joueur et objet</small></div></div>
 <p class="gw-warn"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg><span><b>Ta mission a déjà un de ces fichiers ?</b> Ajoute les lignes dedans, ne le remplace pas.</span></p>
 <h3 class="gw-h">Qui reçoit quoi</h3>
 <div class="gw-grid gw-four"><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-etoile"/></svg></span><b>Chef</b><span class="gw-pow">Ingénieur</span><span class="gw-pow">Médecin</span><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesmanageurs</code></span></div><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-radio"/></svg></span><b>Opérateur radio</b><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesexpertcoms</code></span></div><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-croix"/></svg></span><b>Médecin</b><span class="gw-pow">Soins</span><span class="gw-chips"><code>sontdesmedecins</code></span></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cle"/></svg></span><b>Ingénieur</b><span class="gw-pow">Réparer</span><span class="gw-pow">Déminer</span><span class="gw-chips"><code>sontdesingenieurs</code></span></div></div>
@@ -1402,7 +1402,7 @@ const STEP_GROUPS = ['Missions et ennemis', 'Tâches', 'Tactiques', 'Autre'];
 
 /* ---------- joueurs et objets (mes-reglages.sqf) ---------- */
 const PARAM_FIELDS = [
-  { k: 'base', l: 'Marqueur de ta base', t: 'marker', def: 'hds_base_newhds', hint: 'Le nom du marqueur posé sur ta base dans l’éditeur. Celui de la mission livrée avec le dépôt s’appelle hds_base_newhds.' },
+  { k: 'base', l: 'Marqueur de ta base', t: 'marker', def: 'hds_base_newhds', hint: 'Le nom du marqueur posé sur ta base dans l’éditeur. Celui de la mission livrée avec le dépôt s’appelle hds_base_newhds. S’il manque, il est créé sur le chef.' },
   ids('arsenaux', 'Arsenaux', 'arsenal_alpha_0, arsenal_alpha_1', 'Objets de l’éditeur, séparés par des virgules.', { opt: true }),
   ids('soins', 'Lieux de soins', 'soins_alpha_0', null, { opt: true }),
   ids('postes', 'Postes de communication', 'console_alpha_0', null, { opt: true }),
@@ -2416,11 +2416,13 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
 
     const base = (lists.hdsnombase && lists.hdsnombase[0]) ? lists.hdsnombase[0].texte : 'hds_base_newhds';
     if (monde.marqueurs.includes(base)) ok.push('Marqueur de base');
-    else {
+    else if (joueurs.length) {
+      // Même choix que hds_fnc_baseMarqueur.
+      const chef = (lists.sontdesmanageurs || []).map((x) => joueurs.find((o) => o.nom.toLowerCase() === x.texte.toLowerCase())).find(Boolean);
       const proche = nomProche(base, monde.marqueurs) || monde.marqueurs.find((m) => /base/i.test(m));
-      dire('rouge', 'drapeau', `Pas de marqueur « ${base} »`,
-        proche ? `Renomme ton marqueur ${proche} en ${base}, ou écris ${proche} dans tes réglages` : `Place un marqueur sur ta base et nomme-le ${base}`,
-        'Sans lui, un otage ramené ne compte jamais.');
+      dire('orange', 'drapeau', `Pas de marqueur « ${base} » : il sera créé tout seul`,
+        proche ? `Renomme ton marqueur ${proche} en ${base}, sinon un second sera créé` : `Si ta base est ailleurs, place un marqueur nommé ${base}`,
+        chef ? `Dès le lancement, là où ${chef.nom} est placé sur la carte.` : 'Dès le lancement, là où un chef de groupe jouable est placé.');
     }
 
     const sansPc = !(lists.sontdesconsolesdemission || lists.sontdespostesdecommunications || []).length;
@@ -3827,9 +3829,9 @@ function planAdvice(vs, pts) {
      tâche ne se valide pas, et aucun message n'est écrit nulle part. */
   const base = planBase(vs);
   if (base && base.manquant) {
-    add('bad', null, 'Le marqueur de base « ' + base.nom + ' » n’existe pas dans ta mission. '
-      + 'Les tâches qui ramènent quelqu’un à la base ne pourront jamais se valider : '
-      + 'pose ce marqueur dans l’éditeur, ou corrige son nom dans « Joueurs et objets ».');
+    add('warn', null, 'Le marqueur de base « ' + base.nom + ' » n’existe pas dans ta mission. '
+      + 'Il sera créé au lancement à l’emplacement du chef. Si ta base est ailleurs, '
+      + 'pose-le dans l’éditeur, ou corrige son nom dans « Joueurs et objets ».');
   } else if (base && mains.length) {
     const d = planDist(base, mains[0]);
     if (d > 4000) {

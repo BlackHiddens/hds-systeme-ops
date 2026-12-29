@@ -57,7 +57,7 @@ Il faut **CBA_A3**, et rien d'autre. ACE3, RHS, CUP… sont facultatifs : le scr
 
 Dans l'éditeur :
 
-- posez un marqueur nommé `hds_base_newhds` sur votre base ;
+- posez un marqueur nommé `hds_base_newhds` sur votre base (s'il manque, il est créé au lancement là où le chef est placé) ;
 - mettez les joueurs en **BLUFOR** ;
 - donnez un nom de variable à vos joueurs et à vos objets (arsenal, soins, PC).
 
