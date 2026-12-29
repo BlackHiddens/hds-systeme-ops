@@ -43,4 +43,4 @@ Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans 
 
 ## Ne pas modifier sans demande
 
-`engima/` (code tiers), `hdssystem/_archive/`, `archive/`, fichiers média. `wiki/` et `docs/` décrivent l'ancienne version du projet.
+`engima/` (code tiers), `hdssystem/_archive/`, `archive/`, fichiers média. `wiki/` contient les pages du wiki GitHub, que l'auteur colle à la main : courtes, au « vous », à tenir à jour avec `me-lire.txt`.
