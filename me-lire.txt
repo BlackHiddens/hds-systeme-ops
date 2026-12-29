@@ -84,10 +84,12 @@ champ seul ne peut pas voir — une coordonnée tombée dans la mer, une
 d'exemple jamais remplacée.
 
 Importe le registre du serveur (voir OUTILS ADMIN) et c'est ta vraie
-carte qui s'affiche, trait de côte et noms de villages compris. Le
-générateur peut alors aussi VÉRIFIER ta mission : que le marqueur de
-base existe, que les otages et les caisses que tu réclames existent
-vraiment, et qu'ils sont bien là où l'étape se joue.
+carte qui s'affiche, trait de côte et noms de villages compris. En
+scénario privé, clique dessus pour poser une étape, ou glisse une
+épingle pour la déplacer. Le générateur peut alors aussi VÉRIFIER ta
+mission : que le marqueur de base existe, que les otages et les caisses
+que tu réclames existent vraiment, et qu'ils sont bien là où l'étape se
+joue.
 
 S'il manque le marqueur de base (hdsnombase), le script le crée au
 lancement là où le chef est placé : le premier de sontdesmanageurs,

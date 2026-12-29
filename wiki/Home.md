@@ -113,6 +113,8 @@ Double-cliquez sur `generateur\generateur-hds-ops.html` et ouvrez-le avec **Chro
 
 Avec un autre navigateur, ou avec la [version en ligne](https://claude.ai/artifact/BrrYeF6fkgeWMrUgdY3SXa), copiez le code et collez-le dans le fichier.
 
+**Sur la carte** (scénario privé) : importez le registre du serveur, puis cliquez pour ajouter une étape ou glissez une épingle pour la déplacer.
+
 ## Vérifier sa mission
 
 Le bouton **Diagnostic** du générateur lit le dossier de votre mission et dit ce qui manque et quoi faire : fichiers du script, joueurs, noms de variables, marqueur de base, fautes d'écriture. Rien n'est envoyé.

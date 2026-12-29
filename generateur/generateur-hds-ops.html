@@ -299,6 +299,20 @@ textarea { resize: vertical; line-height: 1.55; }
 .plan-pin .pin-h { opacity: 0; transition: opacity 0.14s var(--ease); }
 .plan-pin:hover .pin-h, .plan-pin:focus-visible .pin-h { opacity: 1; }
 .plan-pin:focus-visible { outline: none; }
+.plan-live svg { cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.plan-live .plan-pin { cursor: grab; }
+.plan-aide { margin: 3px 2px 0; font-size: 11.5px; color: var(--muted); }
+.plan-arme { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; padding: 8px 8px 8px 12px; border: 2px solid var(--accent); border-radius: 10px; background: var(--accent-soft); font-size: 13px; color: var(--ink); }
+.plan-choix { margin-top: 8px; padding: 10px 12px 12px; border: 2px solid var(--accent); border-radius: 10px; background: var(--surface); }
+.plan-choix-t { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink); }
+.plan-choix-t span { flex: 1; font: 12px var(--mono); color: var(--muted); }
+.plan-choix p { margin: 9px 0 5px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.plan-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 12.5px; color: var(--ink); cursor: pointer; }
+.plan-chip:hover, .plan-chip:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+.plan-chip .si { width: 15px; height: 15px; flex: none; }
+.lab-carte { display: inline-flex; flex: none; align-items: center; gap: 5px; margin-left: auto; padding: 3px 9px; border: 0; border-radius: 999px; background: var(--accent-soft); font-size: 12px; font-weight: 600; color: var(--accent-strong); cursor: pointer; }
+.lab-carte .si { width: 13px; height: 13px; }
 .plan-none { padding: 26px 18px; text-align: center; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 .advice { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .advice li { padding: 8px 11px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; }
@@ -813,7 +827,7 @@ body.wiki-on .bar { display: none !important; }
 <h3 class="gw-h">2 façons de jouer</h3>
 <div class="gw-grid gw-two-c"><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-globe"/></svg></span><b>Mission publique</b><small>les missions s’enchaînent seules</small></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-plume"/></svg></span><b>Scénario privé</b><small>tu choisis chaque étape</small></div></div>
 <h3 class="gw-h">Ta vraie carte dans la page</h3>
-<div class="gw-flow"><div class="gw-card c-orange"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>En jeu</b><small><b>Échap</b> puis <b>Outils admin</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copier le registre</b><small>relief, marqueurs, objets</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Coller ici</b><small>dans <b>Registre du serveur</b></small></div></div>
+<div class="gw-flow"><div class="gw-card c-orange"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>En jeu</b><small><b>Échap</b> puis <b>Outils admin</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copier le registre</b><small>relief, marqueurs, objets</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Coller ici</b><small>dans <b>Registre du serveur</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-num">4</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Cliquer, glisser</b><small>les étapes se posent sur la carte</small></div></div>
 <h3 class="gw-h">Il te prévient avant la partie</h3>
 <div class="gw-grid gw-four"><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>Point dans la mer</b></div><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Étape trop loin</b></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Zones superposées</b></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg></span><b>Position d’exemple oubliée</b></div></div>
 </div>
@@ -2495,6 +2509,8 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
 const DG_SCRIPTS = new Set(('action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
 /* Ceux-là sont écrits par le générateur : une erreur dedans se règle ici. */
 const DG_A_TOI = new Set(['mes-reglages', 'init-scenario']);
+/* Ces noms-là sont dans le trafic civil livré, mais aussi chez bien des mods. */
+const DG_FLOUS = new Set(['common', 'debug', 'functions', 'init']);
 
 /* Une règle par message réellement écrit par le script :
    [motif, qui, niveau, icône, titre, quoi faire]. $1 reprend le motif. */
@@ -2579,7 +2595,9 @@ function analyserJournal(texte) {
         const quoi = message.split(' | ')[0];
         const pile = [...((/\| pile: (.*)$/.exec(message) || [])[1] || '').matchAll(/([^:<>\s][^:<>]*?):(-?\d+)/g)];
         const aNous = pile.find((m) => DG_SCRIPTS.has(base(m[1])));
+        const flou = pile.find((m) => DG_FLOUS.has(base(m[1])));
         if (aNous) erreurScript(base(aNous[1]), aNous[2], quoi, n, 'journal');
+        else if (flou) noter('flou:' + quoi, point('info', 'info', 'oeil', 'Erreur d’origine incertaine', 'Trafic civil ou mod. Envoie ce journal si la mission se bloque', `${base(flou[1])}.sqf : ${quoi}`), n, 'journal');
         else if (pile.length) ignorees += n;
         else noter('flou:' + quoi, point('info', 'info', 'oeil', 'Erreur sans fichier connu', 'Souvent un mod. Envoie ce journal si la mission se bloque', quoi), n, 'journal');
         continue;
@@ -3460,6 +3478,9 @@ function field(prefix, scope, f, vals, owner, grp) {
     control.value = vals[f.k] == null ? '' : vals[f.k];
     control.addEventListener('input', () => { vals[f.k] = control.value; touch(); });
     node = h('div', { class: 'f' + (f.t === 'text' || f.t === 'idents' || f.t === 'uids' ? ' f-wide' : '') }, lab(id), control, err);
+    if (f.t === 'pos' && grp === 'steps' && planTerrain()) {
+      node.firstChild.append(h('button', { type: 'button', class: 'lab-carte', onclick: () => planViser(owner, f.k) }, svgIco('map'), 'Sur la carte'));
+    }
   }
   reg[id] = { control, def: f, errEl: err, vals, owner, grp };
   return node;
@@ -3693,6 +3714,146 @@ const planDist = (a, b) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (
 /* ~4,5 km/h en équipement : 75 m par minute. */
 const planMarche = (m) => Math.max(1, Math.round(m / 75));
 
+/* ---------- placer à la souris ---------- */
+/* Seulement avec la vraie carte : sans registre importé, un clic ne
+   donnerait que des coordonnées au hasard. */
+let planArme = null; // champ qui attend un clic : { id, k }
+let planPoint = null; // endroit cliqué, en attente de savoir quoi y mettre
+
+const planPosDe = (type) => STEPS[type].fields.filter((c) => c.t === 'pos');
+const planTexte = (p) => `${p.x}, ${p.y}, 0`;
+
+function planLacher() { planArme = null; planPoint = null; }
+
+function planPoser(s, k, p) {
+  s.v[k] = planTexte(p);
+  planLacher();
+  renderSteps();
+  refresh();
+}
+
+function planViser(s, k) {
+  planArme = { id: s.id, k };
+  planPoint = null;
+  setTab('clair');
+  refresh();
+  $('plan').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function planAjouter(type, p) {
+  state.steps.forEach((x) => { x.open = false; });
+  const s = newStep(state, type);
+  s.v.centre = planTexte(p);
+  if (planPosDe(type).some((c) => c.k === 'livraison')) {
+    // Ramener à la base si on la connaît, sinon juste à côté : à glisser.
+    const base = planBase(viewState());
+    const d = base && !base.manquant ? base : { x: p.x + 150, y: p.y };
+    s.v.livraison = planTexte({ x: Math.round(d.x), y: Math.round(d.y) });
+  }
+  state.steps.push(s);
+  planLacher();
+  renderSteps();
+  refresh();
+  toast(`Étape ${state.steps.length} ajoutée : ${STEPS[type].label}`,
+    { label: 'Voir', run: () => $('step-' + s.id).scrollIntoView({ block: 'center', behavior: 'smooth' }) });
+}
+
+function planBrancher(box, f) {
+  const cadre = box.querySelector('.plan-box');
+  const svg = cadre.querySelector('svg');
+  cadre.classList.add('plan-live');
+  const etape = (id) => state.steps.find((x) => x.id === id);
+  const numero = (s) => state.steps.indexOf(s) + 1;
+
+  const attend = planArme && etape(planArme.id);
+  if (!attend) planArme = null;
+  else {
+    const champ = STEPS[attend.type].fields.find((c) => c.k === planArme.k).l.replace(' (x, y, z)', '');
+    box.prepend(h('div', { class: 'plan-arme', role: 'status' },
+      h('span', {}, 'Clique sur la carte : ', h('b', { text: `étape ${numero(attend)}, ${champ.toLowerCase()}` })),
+      h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { planLacher(); refresh(); } }, 'Annuler')));
+  }
+
+  if (planPoint) {
+    const p = planPoint;
+    const puce = (texte, faire, icone) => h('button', { type: 'button', class: 'plan-chip', onclick: faire }, icone ? svgIco(icone) : null, texte);
+    const choix = h('div', { class: 'plan-choix' },
+      h('div', { class: 'plan-choix-t' }, h('b', { text: 'Que mettre ici ?' }), h('span', { text: `${p.x}, ${p.y}` }),
+        h('button', { type: 'button', class: 'ico', 'aria-label': 'Fermer', text: '×', onclick: () => { planLacher(); refresh(); } })));
+    const ouverte = state.steps.find((s) => s.open && planPosDe(s.type).length);
+    if (ouverte) {
+      choix.append(h('div', { class: 'plan-chips' }, planPosDe(ouverte.type).map((c) => puce(
+        c.k === 'livraison' ? `Livraison de l’étape ${numero(ouverte)} ici` : `Déplacer l’étape ${numero(ouverte)} ici`,
+        () => planPoser(ouverte, c.k, p), 'map'))));
+    }
+    [['Tâches', 'Nouvelle tâche'], ['Missions et ennemis', 'Ennemis et civils'], ['Tactiques', 'Renforts']].forEach(([groupe, titre]) => {
+      const types = Object.keys(STEPS).filter((k) => STEPS[k].group === groupe && planPosDe(k).length);
+      choix.append(h('p', { text: titre }), h('div', { class: 'plan-chips' }, types.map((k) => puce(STEPS[k].label, () => planAjouter(k, p), STEP_ICO[k]))));
+    });
+    cadre.after(choix);
+  }
+
+  const endroit = (x, y) => {
+    const r = svg.getBoundingClientRect();
+    const borne = (n) => Math.round(Math.min(f.w, Math.max(0, n)));
+    return { x: f.x0 + borne(((x - r.left) / r.width) * f.w), y: f.y0 + borne(((r.bottom - y) / r.height) * f.w) };
+  };
+  let prise = null; // ce que le doigt ou la souris tient
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const pin = e.target.closest('.plan-pin');
+    prise = { pin, x: e.clientX, y: e.clientY, bouge: false };
+    if (pin && !planArme) { e.preventDefault(); svg.setPointerCapture(e.pointerId); }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!prise) return;
+    const dx = e.clientX - prise.x;
+    const dy = e.clientY - prise.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) prise.bouge = true;
+    if (prise.pin && prise.bouge && !planArme) {
+      const k = 1000 / svg.getBoundingClientRect().width;
+      prise.pin.setAttribute('transform', `translate(${(dx * k).toFixed(1)},${(dy * k).toFixed(1)})`);
+    }
+  });
+  svg.addEventListener('pointercancel', () => {
+    if (prise && prise.pin) prise.pin.removeAttribute('transform');
+    prise = null;
+  });
+  svg.addEventListener('pointerup', (e) => {
+    const g = prise;
+    prise = null;
+    if (!g) return;
+    const s = g.pin && etape(Number(g.pin.dataset.step));
+    if (planArme) {
+      if (!g.bouge) {
+        const cible = etape(planArme.id);
+        const k = planArme.k;
+        planPoser(cible, k, endroit(e.clientX, e.clientY));
+        if (window.matchMedia('(max-width: 1000px)').matches) $('step-' + cible.id).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    } else if (s && g.bouge) {
+      // L'épingle bouge d'autant que le doigt, où qu'on l'ait attrapée.
+      const k = g.pin.dataset.champ;
+      const ici = parsePos(s.v[k]);
+      const r = svg.getBoundingClientRect();
+      const borne = (n) => Math.round(Math.min(f.w, Math.max(0, n)));
+      planPoser(s, k, {
+        x: borne(ici[0] + ((e.clientX - g.x) / r.width) * f.w),
+        y: borne(ici[1] - ((e.clientY - g.y) / r.height) * f.w),
+      });
+    } else if (s) {
+      planGoto(s.id);
+    } else if (!g.bouge) {
+      planPoint = endroit(e.clientX, e.clientY);
+      refresh();
+      const choix = box.querySelector('.plan-choix');
+      if (choix) choix.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  });
+  // Au doigt, faire glisser une épingle ne doit pas faire défiler la page.
+  svg.querySelectorAll('.plan-pin').forEach((el) => el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }));
+}
+
 function renderPlan(vs) {
   const box = $('plan');
   const t = planTerrain();
@@ -3700,6 +3861,7 @@ function renderPlan(vs) {
 
   /* Mode public : pas une seule coordonnée dans le formulaire. Une
      carte sans épingle n'apprendrait rien et chargerait la page. */
+  if (!t || state.mode !== 'prive') planLacher();
   if (state.mode !== 'prive' || (!t && !pts.length)) {
     box.hidden = true;
     box.textContent = '';
@@ -3813,13 +3975,20 @@ function renderPlan(vs) {
     const col = noye ? 'var(--danger)' : (p.kind === 'drop' ? 'var(--ok)' : 'var(--accent)');
     const tip = p.label + (p.kind === 'drop' ? ' · où les ramener' : '')
       + ' — ' + Math.round(p.x) + ', ' + Math.round(p.y);
-    g.push('<g class="plan-pin" data-step="' + p.id + '" tabindex="0" role="button">'
+    g.push('<g class="plan-pin" data-step="' + p.id + '" data-champ="' + (p.kind === 'drop' ? 'livraison' : 'centre') + '" tabindex="0" role="button">'
       + '<title>' + planEsc(tip) + '</title>'
       + '<circle class="pin-h" cx="' + X.toFixed(1) + '" cy="' + Y.toFixed(1) + '" r="23" fill="' + col + '" fill-opacity=".22"/>'
       + '<circle class="pin-d" cx="' + X.toFixed(1) + '" cy="' + Y.toFixed(1) + '" r="13" fill="' + col + '" stroke="var(--surface)" stroke-width="2.5"/>'
       + '<text x="' + X.toFixed(1) + '" y="' + (Y + 5.5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'
       + (p.kind === 'drop' ? '\u25BC' : p.n) + '</text></g>');
   });
+
+  // L'endroit cliqué, tant qu'on n'a pas choisi quoi y mettre
+  if (planPoint) {
+    const X = px(planPoint.x).toFixed(1); const Y = py(planPoint.y).toFixed(1);
+    g.push('<g class="plan-vise" transform="translate(' + X + ',' + Y + ')" fill="none" stroke="var(--accent)" stroke-width="3">'
+      + '<circle r="11" stroke="' + halo + '" stroke-width="6"/><circle r="11"/><path d="M0 -19v12M0 7v12M-19 0h12M7 0h12"/></g>');
+  }
 
   // Échelle
   const sw = pr(pas);
@@ -3829,15 +3998,16 @@ function renderPlan(vs) {
     + (pas >= 1000 ? pas / 1000 + ' km' : pas + ' m') + '</text></g>');
 
   const vide = !pts.length
-    ? '<p class="plan-none">Ta carte, sans étape posée. Ajoute une étape et son épingle apparaîtra ici.</p>'
+    ? '<p class="plan-none">' + (t ? 'Clique sur la carte pour poser ta première étape.' : 'Ta carte, sans étape posée. Ajoute une étape et son épingle apparaîtra ici.') + '</p>'
     : '';
   box.innerHTML = '<div class="plan-box"><svg viewBox="0 0 ' + S + ' ' + S + '" role="img" '
     + 'aria-label="Plan des étapes de la mission">' + g.join('') + '</svg></div>'
     + vide
     + '<p class="plan-cap"><span>' + (t
       ? '<b>' + planEsc(REGISTRE.carte) + '</b> · ' + String(Math.round(t.taille / 100) / 10).replace('.', ',') + ' km de côté · relief du serveur'
-      : '<b>Plan schématique</b> · <button type="button" class="plan-go" id="planGo">importe le registre du serveur</button> pour voir la vraie carte')
-    + '</span><span>' + mains.length + (mains.length > 1 ? ' étapes situées' : ' étape située') + '</span></p>';
+      : '<b>Plan schématique</b> · <button type="button" class="plan-go" id="planGo">importe le registre du serveur</button> pour voir la vraie carte et placer à la souris')
+    + '</span><span>' + mains.length + (mains.length > 1 ? ' étapes situées' : ' étape située') + '</span></p>'
+    + (t && pts.length ? '<p class="plan-aide">Clique pour ajouter une étape · glisse une épingle pour la déplacer</p>' : '');
 
   /* Une phrase qui dit quoi faire sans donner le moyen de le faire,
      c'est une impasse : le pli du registre est tout en bas de la
@@ -3854,9 +4024,10 @@ function renderPlan(vs) {
 
   box.querySelectorAll('.plan-pin').forEach((el) => {
     const go = () => planGoto(parseInt(el.getAttribute('data-step'), 10));
-    el.addEventListener('click', go);
+    if (!t) el.addEventListener('click', go);
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
+  if (t) planBrancher(box, f);
 }
 
 /* Cliquer une épingle ouvre son étape : la carte sert à repérer, le
@@ -5055,6 +5226,7 @@ function bindAll() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('wiki-on')) { const b = $($('paneDiag').hidden ? 'wikiBtn' : 'diagBtn'); montrerVue(null); b.focus(); return; }
+    if (e.key === 'Escape' && (planArme || planPoint)) { planLacher(); refresh(); return; }
     if (e.key === 'Escape') { hideTip(); if (!$('addMenu').hidden) { closeMenu(); $('addBtn').focus(); } }
   });
 }
