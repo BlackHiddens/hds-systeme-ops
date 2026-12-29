@@ -37,7 +37,7 @@ if (_Visible isEqualTo false) then {
 
 //création de l'add action pour récuperer les documents
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
-[_Piratobj,"Récupérer",_Icone,_Icone,"_this distance _target < 3","_this distance _target < 3",
+[_Piratobj,"Récupérer",_Icone,_Icone,"_this distance _target < 3 && { damage _target < 1 }","_this distance _target < 3 && { damage _target < 1 }",
 {},
 {},
 {[(_arguments select 0),'SUCCEEDED',true] call BIS_fnc_taskSetState;},
@@ -45,7 +45,12 @@ _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
 [_tache],
 60,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_Piratobj];
 
-waitUntil{[_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
+// Terminée par le piratage, ou perdue avec l'objet (détruit ou supprimé).
+waitUntil {
+    sleep 2;
+    _Piratobj call hds_fnc_objetPerdu || { [_tache] call BIS_fnc_taskCompleted }
+};
+if !([_tache] call BIS_fnc_taskCompleted) then { [_tache,'FAILED',true] call BIS_fnc_taskSetState; };
 deleteMarker _NomMarqueur;
 
   sleep 5;

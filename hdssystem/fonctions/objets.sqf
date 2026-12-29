@@ -1,0 +1,47 @@
+/*
+ * Objets à ramasser ou à pirater (serveur).
+ * ─────────────────────────────────────────────────────────────
+ * Un objet détruit ou supprimé fait échouer la tâche. Sert aux étapes du
+ * scénario et aux missions enchaînées : la règle n'est écrite qu'ici.
+ *
+ * Chargé par hdssystem\modules\missions\h-init.sqf.
+ */
+
+// Vrai si l'objet n'existe plus ou est détruit.
+// objet call hds_fnc_objetPerdu
+hds_fnc_objetPerdu = { isNull _this || { damage _this >= 1 } };
+
+// Ramassage : pose l'action « Récupérer » et attend la fin. Réussi quand
+// tout est ramassé, échec dès qu'un objet est perdu. Contexte ordonnancé.
+// [objets, tache, duree] call hds_fnc_objetsRamasser
+hds_fnc_objetsRamasser = {
+    params ["_objets", "_tache", ["_duree", 1]];
+
+    private _icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
+    {
+        [
+            _x, "Récupérer", _icone, _icone,
+            "_this distance _target < 2 && { damage _target < 1 } && { !(_target getVariable ['hds_ramasse', false]) }",
+            "_this distance _target < 2 && { damage _target < 1 }",
+            {}, {},
+            { _target setVariable ["hds_ramasse", true, true] },
+            {}, [], _duree, 0, true, false
+        ] remoteExec ["BIS_fnc_holdActionAdd", 0, _x];
+    } forEach _objets;
+
+    private _restants = +_objets;
+    private _perdu = false;
+    waitUntil {
+        sleep 1;
+        // C'est le serveur qui retire ce qui a été ramassé : ce qui
+        // disparaît autrement est donc bien perdu.
+        private _pris = _restants select { !isNull _x && { _x getVariable ["hds_ramasse", false] } };
+        _restants = _restants - _pris;
+        { deleteVehicle _x } forEach _pris;
+        _perdu = (_restants findIf { _x call hds_fnc_objetPerdu }) > -1;
+        _perdu || { _restants isEqualTo [] } || { [_tache] call BIS_fnc_taskCompleted }
+    };
+    if !([_tache] call BIS_fnc_taskCompleted) then {
+        [_tache, ["SUCCEEDED", "FAILED"] select _perdu, true] call BIS_fnc_taskSetState;
+    };
+};

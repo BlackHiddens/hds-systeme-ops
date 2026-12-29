@@ -48,7 +48,7 @@ _tacheDesc = format ["Telecharger les donnée de %1 dans la zone hostile",_veh_n
 
 //création de l'add action pour récupérer mes données
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
-[_Piratobj,"Récupérer",_Icone,_Icone,"_this distance _target < 3","_this distance _target < 3",
+[_Piratobj,"Récupérer",_Icone,_Icone,"_this distance _target < 3 && { damage _target < 1 }","_this distance _target < 3 && { damage _target < 1 }",
 
 {
   [_target,1] call BIS_fnc_dataTerminalAnimate;
@@ -65,7 +65,12 @@ _caller switchMove "";
 60,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_Piratobj];
 
 
-waitUntil {[_tache] call BIS_fnc_taskCompleted};
+// Terminée par le piratage, ou perdue avec l'objet (détruit ou supprimé).
+waitUntil {
+    sleep 2;
+    _Piratobj call hds_fnc_objetPerdu || { [_tache] call BIS_fnc_taskCompleted }
+};
+if !([_tache] call BIS_fnc_taskCompleted) then { [_tache,'FAILED',true] call BIS_fnc_taskSetState; };
 
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;

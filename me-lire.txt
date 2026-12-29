@@ -98,8 +98,8 @@ véhicule, à la position choisie. Décoché : tu les poses et les nommes
 toi-même, comme avant. Les déclencheurs d'une tâche libre restent à
 poser à la main.
 
-Collecter : la tâche réussit quand tous les objets sont ramassés. Si
-l'un d'eux est détruit (grenade, explosion), elle échoue.
+Collecter et pirater : si un objet à ramasser ou à pirater est détruit
+(grenade, explosion) ou supprimé, la tâche échoue.
 
 Capturer une cible : elle se bat tant que sa garde tient. Quand il
 reste moins de trois hommes debout dans son groupe (elle comprise, un
