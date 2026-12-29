@@ -470,7 +470,28 @@ body.wiki-on .bar { display: none !important; }
 .wk-card p { font-size: 12.8px; line-height: 1.6; color: var(--ink-2); }
 .wk-note { padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 12.2px !important; }
 
+/* les pages du wiki */
+.wk-tabs { margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.md { padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-s); font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.md > :first-child { margin-top: 0; }
+.md h3, .md h4 { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+.md h3 { margin: 30px 0 10px; font-size: 17px; }
+.md h4 { margin: 20px 0 8px; font-size: 14px; }
+.md p, .md ul, .md ol { margin: 9px 0; }
+.md ul, .md ol { padding-left: 22px; }
+.md li { margin: 3px 0; }
+.md hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+.md code { font: 500 12px/1.5 var(--mono); padding: 2px 5px; background: var(--chip); border-radius: var(--r-xs); color: var(--ink); overflow-wrap: anywhere; }
+.md pre { margin: 12px 0; padding: 13px 15px; overflow-x: auto; background: var(--chip); border-radius: var(--r-s); }
+.md pre code { padding: 0; background: none; white-space: pre; overflow-wrap: normal; }
+.md .md-t { overflow-x: auto; margin: 12px 0; }
+.md table { width: 100%; border-collapse: collapse; }
+.md th, .md td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.md th { color: var(--ink); font-weight: 600; }
+.md .link { font-size: inherit; }
+
 @media (max-width: 760px) {
+  .md { padding: 16px; }
   .wk-eq { grid-template-columns: 1fr; }
   .wk-op { justify-self: center; }
 }
@@ -488,7 +509,7 @@ body.wiki-on .bar { display: none !important; }
         <button type="button" role="tab" id="modePublic" aria-selected="true"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>Mission publique</button>
         <button type="button" role="tab" id="modePrive" aria-selected="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21s3-9 10-13c4-2.3 8-3 8-3s-.7 4-3 8C14 20 5 21 5 21z"/><path d="M3 21c3-3 5-5 9-7"/></svg>Scénario privé</button>
       </div>
-      <button type="button" class="guide-b" id="wikiBtn" aria-pressed="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="wikiT">Guide</span></button>
+      <button type="button" class="guide-b" id="wikiBtn" aria-pressed="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="wikiT">Wiki</span></button>
       <button type="button" class="guide-b theme-b" id="themeBtn" aria-label="Basculer clair ou sombre"><svg class="si" id="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="si" id="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </header>
@@ -648,7 +669,7 @@ body.wiki-on .bar { display: none !important; }
             <li>Recharge la mission dans Arma</li>
           </ol>
           <p class="howto-more">Tu ne sais pas quels fichiers copier dans ta mission&nbsp;?
-            <button type="button" class="link" id="goWiki">Lis le guide</button></p>
+            <button type="button" class="link" id="goWiki">Lis le wiki</button></p>
           <p class="code-file">hdssystem\init-scenario.sqf</p>
           <pre class="code" id="code-scenario" tabindex="0"></pre>
         </section>
@@ -674,11 +695,20 @@ body.wiki-on .bar { display: none !important; }
     </aside>
   </main>
 
-<section class="wiki" id="paneWiki" hidden aria-label="Le guide">
+<section class="wiki" id="paneWiki" hidden aria-label="Le wiki">
   <div class="wk-intro">
-    <h2><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Le guide</h2>
-    <p>Tout ce qu'il faut savoir, en une page. Si ta question n'a pas sa réponse ici, c'est qu'elle manque &mdash; dis-le.</p>
+    <h2><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Le wiki</h2>
+    <p>Comment marche le script, quoi faire quand ça coince, et comment se servir de cette page.</p>
   </div>
+
+  <div class="tabs wk-tabs" role="tablist">
+    <button type="button" role="tab" id="wkTabScript" aria-selected="true">Le script</button>
+    <button type="button" role="tab" id="wkTabDepan" aria-selected="false">Dépannage</button>
+    <button type="button" role="tab" id="wkTabGen" aria-selected="false">Le générateur</button>
+  </div>
+  <div class="md" id="wkScript"></div>
+  <div class="md" id="wkDepan" hidden></div>
+  <div id="wkGen" hidden>
 
   <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></svg> C'est quoi HDS&nbsp;?</h3>
   <div class="wk-eq">
@@ -846,12 +876,207 @@ body.wiki-on .bar { display: none !important; }
       <p>Reprends le fichier d'origine. Tout ce qui se règle se règle ici. Si tu as dû ouvrir <code>hdssystem\</code> pour obtenir un réglage, c'est HDS qui a un défaut&nbsp;: signale-le.</p>
     </div>
   </div>
+  </div>
 </section>
 </div>
 
 <div class="bar" id="bar"><button type="button" class="btn" id="copyBar"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyBarT">Copier le code</span></button></div>
 <div id="tipbox" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script type="text/markdown" id="md-script">
+# Le hiddens-système-opération (hds-ops)
+
+Ce projet est un Framework de développement ArmA3. Il permet d’éditer et de développer des missions complexes et scénarisées en un temps record. Grâce à cela, il est possible de se concentrer sur les détails du scénario et non sur la technique et les limites du possible. Passez plus de temps sur l'ambiance de mission, ce sera plus simple.
+
+De plus, les éditeurs oublient souvent quelques petits détails, comme celui de paramétrer les factions ou encore de désactiver les IA des slots. Ce Framework paramètre à votre place.
+
+hds-ops fonctionne en synergie avec les sous-projets ci-dessous appelés **modules** :
+
+- **hds-tactique** : commande les troupes d'IA et déclenche des évènements (renfort terrestre, appui aérien si la faction le permet).
+- **hds-missions** : crée des missions automatiques de toutes pièces, sans avoir besoin d'éditer votre mission.
+- **hds-occupations** : occupe une zone, du civil au personnel dangereux.
+- **hds-scenario** : permet d'écrire un scénario très détaillé, étape par étape.
+
+***
+
+# Comment ça marche
+
+Au lancement, la mission fait quatre choses, dans cet ordre :
+
+| # | Fichier | Ce qu'il fait | À vous ? |
+|:-:|---|---|:-:|
+| 1 | `initserver.sqf` | Démarre tout | non |
+| 2 | `mes-reglages.sqf` | Donne les noms de vos joueurs et de vos objets | **oui** |
+| 3 | `hdssystem` | Le système : ennemis, civils, missions, renforts | non |
+| 4 | `hdssystem\init-scenario.sqf` | Déroule votre mission, ligne par ligne | **oui** |
+
+Chaque joueur reçoit, à son arrivée et après une mort, les capacités et les menus de son rôle.
+
+Vous ne modifiez donc que **deux fichiers**, en plus de votre carte (`mission.sqm`) : avec le générateur, ou à la main.
+
+## Lire une ligne de mission
+
+Une ligne, c'est : les réglages entre crochets, puis ce que vous voulez.
+
+```sqf
+[[4506.92,5729.59,0], 1, 6, 500, false] spawn fnc_hds_occupations;
+// [où, difficulté, faction, rayon, zone visible sur la carte]
+```
+
+| Pour avoir | La ligne se termine par |
+|---|---|
+| des missions automatiques | `fnc_hds_missions` |
+| des ennemis dans une zone | `fnc_hds_occupations` |
+| un ennemi qui réagit s'il vous repère | `fnc_tactique_plannification` |
+| une contre-attaque | `fnc_tactique_contreattaque` |
+| une tâche à accomplir | `fnc_scenario_otage` (ou `_detruire`, `_collecter`, `_securiser`, `_voler`…) |
+
+# 1. Installer
+
+Il faut **CBA_A3**, et rien d'autre. ACE3, RHS, CUP… sont facultatifs : le script les détecte tout seul.
+
+1. Sur GitHub : bouton vert **Code**, puis **Download ZIP**.
+2. Copiez dans le dossier de votre mission (à côté de `mission.sqm`) :
+   - les dossiers `hdssystem`, `engima` et `generateur` ;
+   - les fichiers `description.ext`, `initserver.sqf`, `initplayerlocal.sqf`, `onplayerrespawn.sqf`, `mes-parametres.sqf` et `mes-reglages.sqf`.
+3. Si votre mission a déjà certains de ces fichiers, ajoutez leur contenu au lieu de les remplacer.
+
+Dans l'éditeur :
+
+- posez un marqueur nommé `hds_base_newhds` sur votre base ;
+- mettez les joueurs en **BLUFOR** ;
+- donnez un nom de variable à vos joueurs et à vos objets (arsenal, soins, PC).
+
+# 2. Régler : vos joueurs et vos objets
+
+Tout est dans **`mes-reglages.sqf`**, à la racine de la mission.
+
+```sqf
+// Marqueur de ta base
+hdsnombase = ["hds_base_newhds"];
+
+// Objets posés dans l'éditeur (noms de variables, sans guillemets)
+sontdesarsenales              = [arsenal_alpha_0,arsenal_alpha_1];
+sontdeslieudesoin             = [soins_alpha_0];
+sontdespostesdecommunications = [console_alpha_0];
+sontdesconsolesdemission      = [console_alpha_0];
+
+// Joueurs (entre guillemets)
+sontdesmanageurs  = ["chef_alpha_0"];
+sontdesexpertcoms = ["grenadier_alpha_0"];
+sontdesmedecins   = [];
+sontdesingenieurs = [];
+sontdespilotes    = [];
+sontdescontractor = [];
+
+// Administrateurs (UID Steam) : mettez le vôtre
+hds_administrateurs = ["76561198000000000"];
+
+// PC de mission réservé aux administrateurs ?
+hds_console_admins_seuls = false;
+
+// Mode debug : "AUTO" (allumé chez vous, éteint sur serveur dédié), true ou false
+hds_debug_choix = "AUTO";
+```
+
+| Liste | Ce que le joueur reçoit |
+|---|---|
+| `sontdesmanageurs` | Chef : ingénieur, médecin, appel de renfort |
+| `sontdesexpertcoms` | Opérateur radio : appel de renfort |
+| `sontdesmedecins` | Médecin |
+| `sontdesingenieurs` | Ingénieur et démineur |
+| `sontdespilotes`, `sontdescontractor` | Rien pour l'instant |
+
+# 3. Écrire la mission
+
+## Avec le générateur (le plus simple)
+
+Double-cliquez sur `generateur\generateur-hds-ops.html` et ouvrez-le avec **Chrome** ou **Edge**.
+
+1. **Ouvrir ma mission** : choisissez le dossier qui contient `mes-reglages.sqf`.
+2. Remplissez les formulaires (l'onglet **Joueurs** règle `mes-reglages.sqf`).
+3. **Enregistrer** : le fichier de l'onglet affiché est écrit. L'ancien est copié dans `sauvegardes\`.
+
+Avec un autre navigateur, ou avec la [version en ligne](https://claude.ai/artifact/BrrYeF6fkgeWMrUgdY3SXa), copiez le code et collez-le dans le fichier.
+
+## À la main
+
+Le scénario s'écrit dans **`hdssystem\init-scenario.sqf`**. C'est votre journal de bord : il déroule votre mission. Remplacez tout son contenu.
+
+**Exemple d'une mission publique** (5 missions à la suite, faction au hasard, civils) :
+
+```sqf
+//initialisation du contexte de mission
+[8, -1, true, 500, 500, 1200, 250] spawn fnc_hds_vie_civile;   // civils et trafic
+[3, west] call fnc_renfort_init;       // [nombre d'appels de renfort, camp]
+[0, 0, 10] call fnc_scenario_init;
+
+//[rayon, faction, nombre de missions, difficulté, types de lieux, civils, faction au hasard, nombre de tâches]
+[500, 0, 5, 1, ["NameVillage","NameLocal"], true, true, 1] spawn fnc_hds_missions;
+```
+
+**Exemple d'un scénario privé** (une zone ennemie, des otages à ramener, puis une contre-attaque) :
+
+```sqf
+//initialisation du contexte de mission
+[8, -1, true, 500, 500, 1200, 250] spawn fnc_hds_vie_civile;
+[3, west] call fnc_renfort_init;
+[0, 0, 10] call fnc_scenario_init;
+
+//la zone est surveillée, puis occupée
+[[4506.92,5729.59,0], 500, 6, 3, 5] spawn fnc_tactique_plannification;
+[[4506.92,5729.59,0], 1, 6, 500, false] spawn fnc_hds_occupations;
+
+//mission d'extraction : otage_0 et otage_1 sont posés dans l'éditeur
+[[4506.92,5729.59,0], [4847.85,4598.72,0], [otage_0,otage_1], "Pilotes de l'IDAP", "Trouver et libérer les pilotes de l'IDAP", 50, false] spawn fnc_scenario_otage;
+
+//on attend la fin de la tâche
+waituntil {tache_scenario >= 1};
+
+//contre-attaque ennemie
+[[4502.1,5681.85,0], 2, 5, 700, 6, false] spawn fnc_tactique_contreattaque;
+```
+
+Les positions de ces exemples sont sur Stratis : mettez les vôtres.
+
+**Factions :** `0` CSAT, `1` AAF, `3` FIA, `4` Boko Haram, `5` Russes, `6` Afghans, `7` État islamique (`4`, `6`, `7` demandent Project OPFOR, `5` demande RHS). Vous pouvez aussi écrire le nom d'une faction installée, par exemple `"rhs_faction_vdv"`.
+
+# En jeu : le PC de mission
+
+Sur l'objet listé dans `sontdesconsolesdemission` :
+
+| Action | Ce qu'elle fait |
+|---|---|
+| **Générer une mission** | Ouvre la carte : lieu, ennemi, rayon, difficulté, puis les tâches (4 au plus), chacune avec son emplacement si vous voulez. Jusqu'à 5 missions en même temps. |
+| **Nettoyer la mission en cours** | Débloque une mission qui ne peut plus être finie. |
+| **HDS — Outils admin** | Pour les administrateurs. |
+
+L'appel de **renfort allié** se fait sur le poste de communication, ou depuis le menu du chef de groupe et de l'opérateur radio.
+
+***
+
+Un souci ? Voir [Dépannage](Depannage).
+</script>
+<script type="text/markdown" id="md-depannage">
+# Dépannage
+
+| Ce que vous voyez | À vérifier |
+|---|---|
+| Aucune mission ne se lance | **CBA_A3** est activé, sur le serveur et chez les joueurs |
+| Un joueur n'a pas ses capacités | Son nom de variable dans l'éditeur, écrit **entre guillemets** dans `mes-reglages.sqf` |
+| Un arsenal, un lieu de soins ou le PC ne fait rien | Le nom de l'objet, écrit **sans guillemets** |
+| Un otage ramené ne valide pas la mission | Le marqueur de base porte bien le nom écrit dans `hdsnombase` |
+| Une mission ne se termine pas | Sur le PC : **Nettoyer la mission en cours** |
+| Une autre faction que celle demandée apparaît | Son mod n'est pas chargé : le script prend une faction du même camp |
+| Pas de console de debug en jeu | Mettez votre UID Steam dans `enableDebugConsole` (fichier `description.ext`) |
+
+## Voir ce qui se passe
+
+- **En jeu :** Échap → Options → Options des addons → **HDS** (mode debug, journal, civils, trafic).
+- **Copier le journal :** Échap → **HDS — Outils admin** (administrateurs).
+
+Retour à l'[accueil](Home).
+</script>
 <script>
 'use strict';
 /* ====== Logique pure du générateur hds-ops (aucun accès au DOM) ====== */
@@ -3927,8 +4152,70 @@ function showWiki(on) {
   $('flow').hidden = on;
   document.querySelector('.cols').hidden = on;
   $('wikiBtn').setAttribute('aria-pressed', String(on));
-  $('wikiT').textContent = on ? 'Retour au g\u00e9n\u00e9rateur' : 'Guide';
+  $('wikiT').textContent = on ? 'Retour au g\u00e9n\u00e9rateur' : 'Wiki';
   if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Les pages de wiki\ sont recopiées telles quelles plus haut. Ce petit
+   lecteur ne connaît que ce qu'elles emploient : titres, listes, tableaux,
+   code, gras et liens. */
+function rendreMd(source) {
+  const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const texte = (s) => echapper(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, nom, cible) => /^https?:/.test(cible)
+      ? `<a href="${cible}" target="_blank" rel="noopener">${nom}</a>`
+      : `<button type="button" class="link" data-page="${cible}">${nom}</button>`);
+  const cellules = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const PUCE = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
+  const lignes = source.replace(/\r/g, '').split('\n');
+  const html = [];
+  let i = 0;
+
+  const liste = () => {
+    const [, retrait, signe] = lignes[i].match(PUCE);
+    const balise = /\d/.test(signe) ? 'ol' : 'ul';
+    const items = [];
+    for (let m; i < lignes.length && (m = lignes[i].match(PUCE)); ) {
+      if (m[1].length < retrait.length) break;
+      if (m[1].length > retrait.length) items[items.length - 1] += liste();
+      else { items.push(texte(m[3])); i++; }
+    }
+    return `<${balise}>${items.map((x) => `<li>${x}</li>`).join('')}</${balise}>`;
+  };
+
+  while (i < lignes.length) {
+    const l = lignes[i];
+    const titre = l.match(/^(#{1,3})\s+(.*)$/);
+    if (!l.trim()) i++;
+    else if (l.startsWith('```')) {
+      const code = [];
+      for (i++; i < lignes.length && !lignes[i].startsWith('```'); i++) code.push(lignes[i]);
+      i++;
+      html.push(`<pre><code>${echapper(code.join('\n'))}</code></pre>`);
+    } else if (/^(\*\*\*|---)\s*$/.test(l)) { html.push('<hr>'); i++; }
+    else if (titre) { const n = titre[1].length === 1 ? 3 : 4; html.push(`<h${n}>${texte(titre[2])}</h${n}>`); i++; }
+    else if (l.startsWith('|')) {
+      const rangs = [];
+      for (; i < lignes.length && lignes[i].startsWith('|'); i++) rangs.push(cellules(lignes[i]));
+      const rang = (r, c) => `<tr>${r.map((x) => `<${c}>${texte(x)}</${c}>`).join('')}</tr>`;
+      html.push(`<div class="md-t"><table><thead>${rang(rangs[0], 'th')}</thead><tbody>${rangs.slice(2).map((r) => rang(r, 'td')).join('')}</tbody></table></div>`);
+    } else if (PUCE.test(l)) html.push(liste());
+    else {
+      const bloc = [l];
+      for (i++; i < lignes.length && lignes[i].trim() && !/^(#|\||```|\*\*\*)/.test(lignes[i]) && !PUCE.test(lignes[i]); i++) bloc.push(lignes[i]);
+      html.push(`<p>${texte(bloc.join(' '))}</p>`);
+    }
+  }
+  return html.join('\n');
+}
+const WK_PAGES = { script: ['wkTabScript', 'wkScript'], depan: ['wkTabDepan', 'wkDepan'], gen: ['wkTabGen', 'wkGen'] };
+function setWiki(page) {
+  for (const [nom, [onglet, vue]] of Object.entries(WK_PAGES)) {
+    $(onglet).setAttribute('aria-selected', String(nom === page));
+    $(vue).hidden = nom !== page;
+  }
 }
 
 /* ---------- mode et onglets ---------- */
@@ -4244,7 +4531,16 @@ function bindAll() {
   $('modePrive').addEventListener('click', () => { showWiki(false); setMode('prive'); });
   $('wikiBtn').addEventListener('click', () => showWiki($('paneWiki').hidden));
   $('themeBtn').addEventListener('click', basculeTheme);
-  $('goWiki').addEventListener('click', () => showWiki(true));
+  $('goWiki').addEventListener('click', () => { showWiki(true); setWiki('script'); });
+  $('wkScript').innerHTML = rendreMd($('md-script').textContent);
+  $('wkDepan').innerHTML = rendreMd($('md-depannage').textContent);
+  for (const nom of Object.keys(WK_PAGES)) $(WK_PAGES[nom][0]).addEventListener('click', () => setWiki(nom));
+  $('paneWiki').addEventListener('click', (e) => {
+    const lien = e.target.closest('[data-page]');
+    if (!lien) return;
+    setWiki(lien.dataset.page === 'Depannage' ? 'depan' : 'script');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   $('tabClair').addEventListener('click', () => setTab('clair'));
   $('tabCode').addEventListener('click', () => setTab('code'));
   $('tabParams').addEventListener('click', () => setTab('params'));

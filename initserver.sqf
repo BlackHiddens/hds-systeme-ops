@@ -52,7 +52,9 @@ civilian setFriend [independent, 1];
 [] spawn {
     private _objets = sontdesarsenales + sontdeslieudesoin + sontdespostesdecommunications
                     + (sontdesconsolesdemission - sontdespostesdecommunications)
-                    + [tableau_alpha_0];
+                    + [missionNamespace getVariable ["tableau_alpha_0", objNull]];
+    // Un nom listé mais absent de la carte est ignoré.
+    _objets = _objets select { !isNil "_x" && { !isNull _x } };
     {
         private _o = _x;
         [

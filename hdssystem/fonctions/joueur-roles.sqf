@@ -17,9 +17,9 @@ hds_fnc_joueurRoles = {
 
     private _nom = vehicleVarName player;
 
-    if (aceestactive && { _nom in sontdesmedecins }) then {
-        player setVariable ["ace_medical_medicClass", 1, true];
+    if (_nom in sontdesmedecins) then {
         player setUnitTrait ["Medic", true];
+        if (aceestactive) then { player setVariable ["ace_medical_medicClass", 1, true]; };
     };
 
     if (_nom in sontdesingenieurs) then {

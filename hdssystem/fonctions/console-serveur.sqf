@@ -92,8 +92,14 @@ hds_fnc_consoleLancer = {
     _lieux = _lieux arrayIntersect ["NameCity", "NameVillage", "NameLocal", "Name", "Strategic"];
     if (_lieux isEqualTo []) then { _lieux = ["NameCity", "NameVillage", "NameLocal"] };
 
-    if (_faction != "" && { isNil { hds_factions get _faction } }) exitWith {
-        [_joueur, "Cette faction n'existe pas sur le serveur."] call hds_fnc_consoleMessage;
+    // Seulement une faction ennemie que ce serveur possède : une alliée
+    // resterait sur la carte, le nettoyage épargne le camp des joueurs.
+    if (_faction != "" && {
+        (([""] call hds_fnc_factionsListe) findIf {
+            (_x select 0) == _faction && { (_x select 2) in ["EAST", "INDEP"] }
+        }) < 0
+    }) exitWith {
+        [_joueur, "Cette faction ennemie n'existe pas sur le serveur."] call hds_fnc_consoleMessage;
     };
 
     private _refus = "";
