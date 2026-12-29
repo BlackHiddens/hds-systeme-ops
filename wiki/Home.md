@@ -115,6 +115,8 @@ Avec un autre navigateur, ou avec la [version en ligne](https://claude.ai/artifa
 
 **Sur la carte** (scénario privé) : importez le registre du serveur, puis cliquez pour ajouter une étape ou glissez une épingle pour la déplacer.
 
+**Créer pour moi** (par étape, ou « Tout créer pour moi ») : le script crée les otages, les caisses, l'ordinateur, la cible et ses gardes, ou le véhicule. Rien à poser dans l'éditeur. Sinon, posez-les et nommez-les vous-même, comme avant.
+
 ## Vérifier sa mission
 
 Le bouton **Diagnostic** du générateur lit le dossier de votre mission et dit ce qui manque et quoi faire : fichiers du script, joueurs, noms de variables, marqueur de base, fautes d'écriture. Rien n'est envoyé.
