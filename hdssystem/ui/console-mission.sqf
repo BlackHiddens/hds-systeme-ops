@@ -246,7 +246,7 @@ hds_fnc_consoleAfficher = {
 
     // L'ordre compte : hds_fnc_consoleValider les relit dans cet ordre.
     ["Ennemi", [["Au hasard", ""]] + _factions, 0] call _fnReglage;
-    private _comboRayon = ["Rayon", [["300 m", 300], ["500 m", 500], ["700 m", 700], ["1000 m", 1000], ["1500 m", 1500]], 2] call _fnReglage;
+    private _comboRayon = ["Rayon", [["100 m", 100], ["200 m", 200], ["300 m", 300], ["500 m", 500], ["700 m", 700], ["1000 m", 1000], ["1500 m", 1500]], 4] call _fnReglage;
     ["Difficulté", [["Faible", 1], ["Normale", 2], ["Forte", 3], ["Très forte", 4]], 1] call _fnReglage;
     private _comboObjectif = ["Objectif", [
         ["Au hasard", ""],

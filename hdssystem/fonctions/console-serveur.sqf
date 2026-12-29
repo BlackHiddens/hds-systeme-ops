@@ -85,7 +85,7 @@ hds_fnc_consoleLancer = {
         [_joueur, "Une mission du PC est déjà en cours. Nettoie-la d'abord."] call hds_fnc_consoleMessage;
     };
 
-    _rayon      = (_rayon max 200) min 2000;
+    _rayon      = (_rayon max 100) min 2000;
     _difficulte = (_difficulte max 1) min 4;
     _nbTaches   = ((round _nbTaches) max 1) min 4;
     _nbMissions = ((round _nbMissions) max 1) min 10;

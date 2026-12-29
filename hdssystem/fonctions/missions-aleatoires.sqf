@@ -139,7 +139,7 @@ while { _restantes > 0 } do {
     if (_renforts) then {
         for "_i" from 1 to ((round random (_difficulte + 1)) max 1) do {
             (_mission get "scripts") pushBack (
-                [_lieu, _rayon * 2, _ennemi, _mission get "declencheurs"] spawn fnc_tactique_init
+                [_lieu, (_rayon * 2) max 600, _ennemi, _mission get "declencheurs"] spawn fnc_tactique_init
             );
         };
     };
@@ -236,7 +236,7 @@ while { _restantes > 0 } do {
                 sleep 5;
                 time >= _fin
                 || { _mission get "debloquer" }
-                || { allPlayers findIf { (_x distance2D _lieu) < _rayon } < 0 }
+                || { allPlayers findIf { (_x distance2D _lieu) < (_rayon max 500) } < 0 }
             };
         };
     };

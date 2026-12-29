@@ -10,15 +10,17 @@ private _suivi = _this param [5, createHashMapFromArray [["taches", []], ["objet
 // loin du bâtiment à tenir, et la tâche ne pouvait pas réussir.
 // Choisi sur le PC : le bâtiment le plus proche du clic.
 private _choix = _suivi getOrDefault ["zone", []];
+// Au hasard : dans le cercle de la mission, à 200 m au plus d'abord.
+private _portee = _this param [6, 200];
 _maison = if (_choix isEqualTo []) then {
-  [(_this select 0), (_this select 2)] call hds_fnc_maisonAuHasard
+  [(_this select 0), _portee min 200] call hds_fnc_maisonAuHasard
 } else {
   _choix call hds_fnc_maisonProche
 };
-// Rien à 200 m : on cherche plus loin. Toujours rien : c'est un camp
-// qu'il faudra tenir.
+// Sinon dans tout le cercle. Toujours rien : c'est un camp qu'il faudra
+// tenir.
 if (isNull _maison && { _choix isEqualTo [] }) then {
-  _maison = [(_this select 0), 600] call hds_fnc_maisonAuHasard;
+  _maison = [(_this select 0), _portee] call hds_fnc_maisonAuHasard;
 };
 _aTenir = if (isNull _maison) then {
   private _point = if (_choix isEqualTo []) then { _this select 0 } else { _choix select 0 };
