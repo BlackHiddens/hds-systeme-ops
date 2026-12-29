@@ -30,7 +30,7 @@ params [["_UnObjet", objNull], ["_Message", "Appeler un renfort allié"]];
 
 if (isNull _UnObjet) exitWith { false };
 
-private _icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_call_ca.paa";
+private _icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_connect_ca.paa";
 
 [
     _UnObjet,
