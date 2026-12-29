@@ -1,24 +1,136 @@
-Bienvenue dans ai_hds_systeme, l'aide au développement de missions
+HDS — système d'opérations pour Arma 3
+Mission principale : NewHDS.Stratis
 
-Liste de ce que fait le script
---Comportement automatique
----Désactive les IA à la connexion
----Force la première réapparition sans prendre en compte les marqueurs de réapparition
----Crée un respawn automatiquement en calculant la meilleure position pour cela
----Crée un marqueur BLUFOR sur la première zone d'apparition
----Détecte et active les addons potentiellement utilisables par le script
+Ce dépôt contenait la version « ai_hds_systeme ». Elle est remplacée par
+la réécriture ci-dessous, qui devient le projet principal. L'ancienne
+version reste dans l'historique git.
 
---Comportement activable
----Établit une liste d'objets soignants automatiquement
----Établit une liste d'objets servant d'arsenal complet
----Choisit si le lieu médical est un objet ou un véhicule (détails)
 
-Liste des variables
----sontdesarsenales <tableau>
----sontdespostesdecommunications <tableau>
----sontdeslieuxdesoin <tableau>
----sontdesmanageurs <tableau>
----sontdesexpertcoms <tableau>
----sontdesingenieurs <tableau>
----sontdespilotes <tableau>
----sontdescontractor <tableau>
+PRÉREQUIS
+---------
+CBA_A3, et rien d'autre. ACE3 n'est plus une dépendance : tout ce qui
+en dépendait a été réécrit en vanilla. Sans CBA, le système se charge
+mais ne lance pas la mission, et dit pourquoi dans le journal : une
+variable CBA indéfinie avorte le script SQF entier, et le serveur
+partait en cascade d'erreurs dont aucune ne nommait la cause. Les autres mods (RHS, CUP…) sont
+détectés à chaud — le registre de factions s'adapte à ce qui est chargé.
+
+
+COMMENT ÇA DÉMARRE
+------------------
+  initserver.sqf        → hdssystem\init-systeme.sqf   (serveur)
+  initplayerlocal.sqf                                  (client)
+  mes-parametres.sqf    → journal, compatibilité, réglages CBA
+
+init-systeme.sqf charge les cinq modules, puis lance
+hdssystem\init-scenario.sqf — le seul fichier à remplacer pour écrire
+une mission. Il est volontairement presque vide : le système vit
+ailleurs, et on peut y coller du code généré sans rien casser.
+
+
+TA MISSION T'APPARTIENT
+-----------------------
+Deux fichiers sont à toi, et à toi seul :
+
+  mission.sqm                   ta carte, tes unités, tes marqueurs
+  hdssystem\init-scenario.sqf   le déroulé de ta partie
+
+mission.sqm n'est pas suivi par git, exprès : une mise à jour du
+système ne doit jamais écraser le travail que tu as fait dans
+l'éditeur. Un clone de ce dépôt n'est donc PAS une mission jouable
+telle quelle — il faut y déposer ton propre mission.sqm.
+
+init-scenario.sqf, lui, est fait pour être remplacé en entier. Tout ce
+qui règle une mission s'écrit là : nombre de missions, factions,
+objectifs, renforts, densité de la vie civile… Rien ne demande d'ouvrir
+hdssystem\. Si tu dois modifier le système pour obtenir un réglage,
+c'est le système qui a un défaut.
+
+  outils\generateur-hds-ops.html   le générateur, une page web à ouvrir
+                                   dans un navigateur. Il écrit tout
+                                   init-scenario.sqf pour toi, à partir
+                                   de formulaires ou d'une phrase en
+                                   français.
+
+Son bouton « Guide » répond aux questions d'installation : quels
+dossiers copier, lesquels ne jamais ouvrir, les mods nécessaires, et
+quoi faire quand ça ne démarre pas. À lire en premier.
+
+En mode « Scénario privé », l'onglet « En clair » dessine la carte de
+tes étapes : une épingle numérotée par position, son rayon, le trajet
+entre deux étapes et sa distance. Dessous, il prévient de ce qu'un
+champ seul ne peut pas voir — une coordonnée tombée dans la mer, une
+étape à 4 km de la suivante, deux occupations superposées, la position
+d'exemple jamais remplacée.
+
+Importe le registre du serveur (voir OUTILS ADMIN) et c'est ta vraie
+carte qui s'affiche, trait de côte et noms de villages compris. Le
+générateur peut alors aussi VÉRIFIER ta mission : que le marqueur de
+base existe, que les otages et les caisses que tu réclames existent
+vraiment, et qu'ils sont bien là où l'étape se joue.
+
+Ces pannes-là sont muettes en jeu. hdsnombase qui ne désigne rien,
+c'est getMarkerPos "" donc [0,0,0] : les otages à ramener n'arrivent
+jamais, la tâche ne se valide pas, et rien ne l'écrit nulle part.
+
+
+LES MODULES
+-----------
+  factions     registre construit à chaud depuis CfgGroups, CfgVehicles
+               et CfgFactionClasses. Donne groupes, véhicules et hommes
+               d'une faction par intention (GARNISON, PATROUILLE…),
+               avec repli garanti si un mod manque.
+  occupations  peuple un secteur : garnisons dans les bâtiments,
+               patrouilles à pied, patrouilles en véhicule sur routes,
+               tours de guet obligatoirement tenues, population civile.
+  missions     les objectifs (otage, HVT, piratage, cache d'armes…).
+  tactiques    réactions des groupes au contact.
+  scenario     l'enchaînement d'une partie.
+  journal      hds_fnc_log : traces filtrables dans le RPT et tampon
+               copiable en jeu, pour coller un rapport au lieu de le
+               décrire. Voir outils\extraire-log.ps1.
+
+
+RÉGLAGES EN JEU
+---------------
+Échap → Options → Options des addons → catégorie HDS :
+mode debug, niveau du journal, scan des factions, faction forcée,
+population civile, densité et portée du trafic civil. Tout prend effet
+immédiatement.
+
+Ce menu n'est pas la configuration de la mission — celle-ci est dans
+init-scenario.sqf. C'est un tableau de bord d'administrateur : couper
+la vie civile sur un serveur qui rame, monter le journal pour
+comprendre un bug, rattraper une circulation trop maigre sans relancer
+la partie. Les deux curseurs de trafic ne font que corriger ce que le
+scénario a demandé : tant que personne n'y touche, c'est le scénario
+qui décide.
+
+Le mode debug vaut « AUTO » par défaut : allumé quand tu héberges la
+mission toi-même, éteint sur un serveur dédié. Rien à désactiver avant
+une mise en ligne.
+
+
+OUTILS ADMIN
+------------
+Échap → « HDS — Outils admin » : copie du journal, des erreurs, et du
+registre de factions en JSON. Réservé aux UID listés dans
+hds_administrateurs.
+
+Le registre emporte aussi le relief de la carte, tes marqueurs et le
+nom des objets posés dans l'éditeur. Le relief est une grille de
+96 x 96 hauteurs, un caractère par point, 9 Ko. C'est ce qui permet au
+générateur de dessiner ta carte. Aucune commande SQF ne sait extraire
+l'image satellite d'une carte, et l'embarquer coûterait des centaines
+de kilo-octets ; le relief, lui, marche sur toutes les cartes, moddées
+comprises.
+
+
+CE QUI N'EST PLUS LÀ
+--------------------
+  archive\commandant-ia.zip   tentative de laisser une IA piloter la
+                              stratégie des forces ennemies, via un
+                              pont Python vers l'API Claude. Le résultat
+                              n'était pas concluant : abandonné.
+  hdssystem\_archive\         code mis de côté lors du nettoyage, gardé
+                              le temps de vérifier qu'il ne manque rien.
