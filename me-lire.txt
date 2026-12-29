@@ -89,9 +89,10 @@ générateur peut alors aussi VÉRIFIER ta mission : que le marqueur de
 base existe, que les otages et les caisses que tu réclames existent
 vraiment, et qu'ils sont bien là où l'étape se joue.
 
-Ces pannes-là sont muettes en jeu. hdsnombase qui ne désigne rien,
-c'est getMarkerPos "" donc [0,0,0] : les otages à ramener n'arrivent
-jamais, la tâche ne se valide pas, et rien ne l'écrit nulle part.
+S'il manque le marqueur de base (hdsnombase), le script le crée au
+lancement là où le chef est placé : le premier de sontdesmanageurs,
+sinon un chef de groupe jouable. Place-le toi-même si ta base est
+ailleurs.
 
 
 PC DE MISSION

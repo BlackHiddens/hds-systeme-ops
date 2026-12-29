@@ -72,12 +72,10 @@ civilian setFriend [independent, 1];
     ["INFO", "BASE", format ["%1 objet(s) de base reposes au sol", count _objets]] call hds_fnc_log;
 };
 
-// ─── Point de respawn ───
+// ─── Base : point de respawn, et marqueur s'il manque ───
 [] spawn {
-    waitUntil { count allPlayers > 0 };
-    private _joueur = selectRandom allPlayers;
-    waitUntil { (getPos _joueur) distance [0,0,0] > 5 };
-    private _posBase = getPos _joueur;
+    private _chef = call hds_fnc_baseMarqueur;
+    private _posBase = getPos _chef;
     [west, _posBase, (hdsnombase select 0)] call BIS_fnc_addRespawnPosition;
     diag_log format ["[HDS] Respawn créé en [%1,%2]", round (_posBase select 0), round (_posBase select 1)];
 };

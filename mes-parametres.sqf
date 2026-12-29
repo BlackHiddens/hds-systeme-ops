@@ -165,6 +165,9 @@ call compile preprocessFileLineNumbers "hdssystem\ui\console-mission.sqf";
 // Capacités et actions selon le rôle, à la connexion et à la réapparition.
 call compile preprocessFileLineNumbers "hdssystem\fonctions\joueur-roles.sqf";
 
+// Marqueur de base créé sur le chef quand mission.sqm n'en a pas.
+hds_fnc_baseMarqueur           = compile preprocessFile "hdssystem\fonctions\base-marqueur.sqf";
+
 // Circuit de patrouille sur les routes d'une zone, pour les
 // equipes embarquees. Rend faux si la zone est sans route.
 hds_fnc_circuitRoutier         = compile preprocessFile "hdssystem\fonctions\circuit-routier.sqf";

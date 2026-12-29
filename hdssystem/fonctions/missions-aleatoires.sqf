@@ -67,7 +67,8 @@ private _localisations = nearestLocations [
     worldSize
 ];
 
-// Pas de mission sur la base.
+// Pas de mission sur la base. Son marqueur doit exister avant ce calcul.
+if !((hdsnombase select 0) in allMapMarkers) then { call hds_fnc_baseMarqueur };
 private _base = getMarkerPos (hdsnombase select 0);
 private _loinDeLaBase = _localisations select {
     (locationPosition _x) distance2D _base > (_rayon + 300)
