@@ -20,7 +20,8 @@ COMMENT ÇA DÉMARRE
 ------------------
   initserver.sqf        → hdssystem\init-systeme.sqf   (serveur)
   initplayerlocal.sqf                                  (client)
-  mes-parametres.sqf    → journal, compatibilité, réglages CBA
+  mes-parametres.sqf    → tes réglages (mes-reglages.sqf), journal,
+                          compatibilité, réglages CBA
 
 init-systeme.sqf charge les cinq modules, puis lance
 hdssystem\init-scenario.sqf — le seul fichier à remplacer pour écrire
@@ -30,10 +31,12 @@ ailleurs, et on peut y coller du code généré sans rien casser.
 
 TA MISSION T'APPARTIENT
 -----------------------
-Deux fichiers sont à toi, et à toi seul :
+Trois fichiers sont à toi, et à toi seul :
 
   mission.sqm                   ta carte, tes unités, tes marqueurs
   hdssystem\init-scenario.sqf   le déroulé de ta partie
+  mes-reglages.sqf              les noms de tes objets et de tes joueurs,
+                                les administrateurs
 
 mission.sqm n'est pas suivi par git, exprès : une mise à jour du
 système ne doit jamais écraser le travail que tu as fait dans
@@ -46,11 +49,21 @@ objectifs, renforts, densité de la vie civile… Rien ne demande d'ouvrir
 hdssystem\. Si tu dois modifier le système pour obtenir un réglage,
 c'est le système qui a un défaut.
 
-  outils\generateur-hds-ops.html   le générateur, une page web à ouvrir
-                                   dans un navigateur. Il écrit tout
-                                   init-scenario.sqf pour toi, à partir
-                                   de formulaires ou d'une phrase en
-                                   français.
+mes-reglages.sqf se remplace lui aussi en entier : efface tout et colle
+ce que donne l'onglet « Joueurs » du générateur. S'il manque une ligne,
+mes-parametres.sqf a une valeur par défaut.
+
+  generateur\generateur-hds-ops.html
+                                   le générateur : double-clic dessus. Il
+                                   écrit tout init-scenario.sqf pour toi,
+                                   à partir de formulaires ou d'une phrase
+                                   en français, et tout mes-reglages.sqf.
+
+Dans Chrome ou Edge, plus besoin de copier-coller : « Ouvrir ma mission »
+(choisis le dossier qui contient mes-reglages.sqf ; tes réglages actuels
+sont chargés), puis « Enregistrer » écrit le fichier de l'onglet affiché.
+L'ancien est copié dans sauvegardes\ avant d'être remplacé. Firefox :
+copier-coller.
 
 Son bouton « Guide » répond aux questions d'installation : quels
 dossiers copier, lesquels ne jamais ouvrir, les mods nécessaires, et
@@ -72,6 +85,55 @@ vraiment, et qu'ils sont bien là où l'étape se joue.
 Ces pannes-là sont muettes en jeu. hdsnombase qui ne désigne rien,
 c'est getMarkerPos "" donc [0,0,0] : les otages à ramener n'arrivent
 jamais, la tâche ne se valide pas, et rien ne l'écrit nulle part.
+
+
+PC DE MISSION
+-------------
+Sur l'objet listé dans sontdesconsolesdemission (par défaut le poste de
+communication), quatre actions :
+
+  Générer une mission             ouvre une carte : on clique le lieu (ou
+                                  on laisse au hasard), on choisit
+                                  l'ennemi, le rayon, la difficulté…
+                                  puis les tâches : « Ajouter une tâche »
+                                  (4 au plus), et pour chacune son
+                                  objectif. Selon l'objectif, « Placer le
+                                  document / l'otage / l'antenne… » désigne
+                                  une zone de 50 m. Sans clic : au hasard.
+                                  Chaque « Lancer » crée UNE mission ; on
+                                  recommence pour en avoir d'autres (5 au
+                                  plus en même temps).
+  Nettoyer la mission en cours    (maintenir) débloque une mission qui ne
+                                  peut plus être finie : ses tâches sont
+                                  supprimées et le secteur nettoyé. S'il y
+                                  en a plusieurs, la fenêtre s'ouvre : on
+                                  choisit « Mission 1 », « Mission 2 »…
+                                  puis « Nettoyer ».
+  Appeler un renfort allié        (maintenir) clic sur la carte. Posée sur
+                                  le poste de communication
+                                  (sontdespostesdecommunications) ; le chef
+                                  de groupe et l'opérateur radio
+                                  (sontdesexpertcoms) l'ont aussi dans leur
+                                  menu, et le retrouvent après une mort.
+  HDS — Outils admin              pour les administrateurs.
+
+Les missions du PC s'ajoutent aux missions automatiques, sans se
+chevaucher. Pour le réserver : hds_console_admins_seuls = true.
+
+
+MISSIONS AUTOMATIQUES
+---------------------
+Une mission attend ses tâches sans limite de temps. Le nettoyage qui
+suit n'enlève que ce que la mission a créé : tes objets, tes unités, les
+joueurs et les civils de la vie civile ne sont pas concernés.
+
+Au hasard ne veut pas dire n'importe où : otage et cibles dos au mur
+dans un bâtiment, document sur une table, terminal et caisse contre un
+mur, antenne près d'un bâtiment, camion au bord d'une route. Sans
+bâtiment alentour, un petit camp (une tente) est monté à côté.
+
+Le PC de mission ne nettoie que les missions automatiques et les siennes,
+pas les étapes d'un scénario écrit dans init-scenario.sqf.
 
 
 LES MODULES

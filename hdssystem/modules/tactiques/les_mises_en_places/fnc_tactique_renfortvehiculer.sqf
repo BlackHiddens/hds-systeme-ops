@@ -35,6 +35,8 @@ private _vehicule = [
     _vehiculeTT,
     _camps
 ] call bis_fnc_spawnvehicle;
+[_vehicule select 0, _centre] call hds_fnc_marquerZone;
+[_vehicule select 2, _centre] call hds_fnc_marquerZone;
 
 //le groupe de combat
 private _liste_groupes = [];
@@ -45,6 +47,7 @@ for "_i" from 1 to _nombredegroupe do {
         _camps,
         _nomclassgroupe
     ] call bis_fnc_spawngroup;
+    [_groupedecombat, _centre] call hds_fnc_marquerZone;
     _liste_groupes append [_groupedecombat];
     // monter dans le vehicule
     {_x moveInCargo (_vehicule select 0)} foreach units _groupedecombat;

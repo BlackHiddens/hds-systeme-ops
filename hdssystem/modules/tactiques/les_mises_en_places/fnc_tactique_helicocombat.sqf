@@ -22,6 +22,8 @@ _levehicule = [
   (_this select 1),
   (_this select 3)
 ] call bis_fnc_spawnvehicle;
+[_levehicule select 0, _this select 0] call hds_fnc_marquerZone;
+[_levehicule select 2, _this select 0] call hds_fnc_marquerZone;
 
 //Mission donnée au pilote de l'hélico d'attaque deplacement dans la zone + patrouille
 [(_levehicule select 2),(_this select 0)] call BIS_fnc_taskAttack;

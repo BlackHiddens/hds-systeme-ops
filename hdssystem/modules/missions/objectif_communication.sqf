@@ -1,9 +1,11 @@
 params ["_centre","_NomCible","_Taille"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
+private _suivi = _this param [3, createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]]];
 
 _marqueurzonedecombat = [(_this select 0),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
 _marqueurdemission = [((_marqueurzonedecombat call bis_fnc_randomPosTrigger)),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
+(_suivi get "marqueurs") append [_marqueurzonedecombat, _marqueurdemission];
 
 _marqueurzonedecombat setMarkerAlpha 0;
 _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
@@ -15,7 +17,12 @@ _TourSelect = selectRandom _TourTable;
 
 //[_marqueurdemission,2,(_this select 2),1,0,20,0] call BIS_fnc_findSafePos
 //création de l'homme à abattre
-_Tour = _TourSelect createVehicle ([_marqueurdemission] call BIS_fnc_randomPosTrigger);  //Cible
+// Sur un terrain plat et dégagé, près d'un bâtiment s'il y en a un.
+(([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) call hds_fnc_presDunBatiment) params ["_zc", "_zr"];
+_Tour = createVehicle [_TourSelect, [_zc, _zr, 8] call hds_fnc_placeDehors, [], 0, "CAN_COLLIDE"];  //Cible
+[_Tour, _suivi] call hds_fnc_campSiIsole;
+_marqueurdemission setMarkerPos (_Tour getPos [random ((_this select 2) * 0.4), random 360]);
+(_suivi get "objets") pushBack _Tour;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_TourSelect) >> "displayName");
 _nomvariable = format ["Tour%1",_rnum];
 _Tour setdammage 0.50;
@@ -30,7 +37,8 @@ _tacheDesc = format ["%1 doit être détruit",_NomCible];
 // qui pose le repere quand le mode debug est allume, et qui le
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"destroy"] call BIS_fnc_taskCreate;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+(_suivi get "taches") pushBack _tache;
+[_tache, getPosATL _Tour] call hds_fnc_debugTache;
 //_Connexion = ("Identifiant_" + _rnum);
 //Connexion setVehicleVarName _Connexion;
 //[_tache,_Tour] call fnc_piratage;
@@ -51,5 +59,4 @@ While {alive _Tour} do {
   deleteMarker _marqueurdemission;
   deleteMarker _marqueurzonedecombat;
 
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
   true

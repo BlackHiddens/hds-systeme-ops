@@ -222,16 +222,31 @@ private _fnLoin = {
     !_proche
 };
 
+// Vrai si cet homme ne doit jamais être supprimé par la vie civile :
+// il n'est pas à elle (joueur, otage, prisonnier, cible de mission), ou
+// il a rejoint le groupe d'un joueur.
+private _fnPasAElle = {
+    params ["_h"];
+    !(_h getVariable ["hds_civil_ambiance", false])
+    || { (units (group _h)) findIf { isPlayer _x } >= 0 }
+};
+
 // Supprime un civil et, s'il conduit, son véhicule avec l'équipage.
 private _fnSupprimer = {
     params ["_objet"];
     private _v = if (_objet isKindOf "Man") then { vehicle _objet } else { _objet };
 
-    if (!(_v isEqualTo _objet) || { !(_v isKindOf "Man") }) then {
-        { deleteVehicle _x } forEach (crew _v);
-        deleteVehicle _v;
+    if (_v isKindOf "Man") then {
+        if !([_v] call _fnPasAElle) then { deleteVehicle _v };
     } else {
-        deleteVehicle _objet;
+        // Quelqu'un d'autre à bord : la voiture n'est plus à la vie
+        // civile, on la lâche pour de bon au lieu de la supprimer.
+        if ((crew _v) findIf { [_x] call _fnPasAElle } >= 0) then {
+            _v setVariable ["hds_civil_ambiance", false, true];
+        } else {
+            { _v deleteVehicleCrew _x } forEach (crew _v);
+            deleteVehicle _v;
+        };
     };
 };
 
@@ -323,6 +338,14 @@ while {true} do {
         };
 
     } else {
+
+        // Une voiture civile empruntée par un joueur n'est plus à la vie
+        // civile : sans ça, garée puis laissée loin, elle disparaissait.
+        {
+            if (!(_x isKindOf "Man") && { (crew _x) findIf { [_x] call _fnPasAElle } >= 0 }) then {
+                _x setVariable ["hds_civil_ambiance", false, true];
+            };
+        } forEach (call _fnAmbiance);
 
         {
             if ([_x, _joueurs, _distanceOubli] call _fnLoin) then {

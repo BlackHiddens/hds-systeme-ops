@@ -87,6 +87,7 @@ if (_type_occupation in [0, 1]) then {
                 _camps,
                 _cfg
             ] call BIS_fnc_spawnGroup;
+            [_equipe, _position] call hds_fnc_marquerZone;
 
             private _postes = 0;
 
@@ -139,6 +140,8 @@ if (_type_occupation isEqualTo 2) then {
             private _cls = selectRandom _classes;
             private _vehicule = [_depart, 180, _cls, _camps] call BIS_fnc_spawnVehicle;
             private _equipe = _vehicule select 2;
+            [_vehicule select 0, _position] call hds_fnc_marquerZone;
+            [_equipe, _position] call hds_fnc_marquerZone;
 
             // Un véhicule n'a rien à faire dans un bois : on lui trace
             // un circuit sur les routes de la zone. Repli sur la

@@ -51,6 +51,7 @@ civilian setFriend [independent, 1];
 // mission.sqm ne doit pas emporter tout initserver.
 [] spawn {
     private _objets = sontdesarsenales + sontdeslieudesoin + sontdespostesdecommunications
+                    + (sontdesconsolesdemission - sontdespostesdecommunications)
                     + [tableau_alpha_0];
     {
         private _o = _x;

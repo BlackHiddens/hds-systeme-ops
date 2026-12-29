@@ -30,6 +30,10 @@ _Declencheur_independant setTriggerArea [_distanceproche,_distanceproche, 0,fals
 _Declencheur_independant setTriggerActivation ["WEST", "GUER D",false];
 _Declencheur_independant setTriggerStatements [_Condition,_QuandActiver,""];
 
+// Une mission passe un 4e élément pour pouvoir supprimer ces
+// déclencheurs si elle s'arrête avant qu'ils aient servi.
+if (count _this > 3) then { (_this select 3) append [_Declencheur, _Declencheur_independant] };
+
 waitUntil {triggerActivated _Declencheur or triggerActivated _Declencheur_independant};
 
 //Si l'un des joueurs (Choisi aléatoirement) arrive dans le zone d'opération alors attendre entre 100 et 700 secondes

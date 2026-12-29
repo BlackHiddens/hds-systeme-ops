@@ -1,9 +1,11 @@
 Private ["_pos_mission","_nom_box","_Taille"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
+private _suivi = _this param [3, createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]]];
 
 _marqueurzonedecombat = [(_this select 0),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
 _marqueurdemission = [((_marqueurzonedecombat call bis_fnc_randomPosTrigger)),(_this select 2),"colorOPFOR"] call fnc_objectif_creermarqueur;
+(_suivi get "marqueurs") append [_marqueurzonedecombat, _marqueurdemission];
 
 _marqueurzonedecombat setMarkerAlpha 0;
 _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
@@ -17,32 +19,18 @@ _ObjetPiratable = selectRandom _pirateTable;
 
 
 //création du terminal
-_Piratobj = createVehicle [_ObjetPiratable,_marqueurdemission call BIS_fnc_randomPosTrigger, [], 0, "CAN_COLLIDE"];
+_Piratobj = createVehicle [_ObjetPiratable, (_this select 0), [], 0, "CAN_COLLIDE"];
+(_suivi get "objets") pushBack _Piratobj;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_ObjetPiratable) >> "displayName");
 _nomvariable = ("hiddens_pirate" + _rnum);
 _Piratobj setVehicleVarName _nomvariable;
 missionNamespace setVariable [_nomvariable,_Piratobj];
 publicVariable _nomvariable;
 
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-_TousObjetsTrouve = [(_this select 2),getpos _Piratobj,['house']] call fnc_objectif_liste_batimentsetplaces;
-if(count _TousObjetsTrouve isequalto 0)exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
-  deleteMarker _marqueurzonedecombat;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-_Un_Batiment_occupable = selectrandom (_TousObjetsTrouve select 0);
-if(isnil "_Un_Batiment_occupable")exitWith{
-  tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
-  deleteMarker _marqueurdemission;
-  deleteMarker _marqueurzonedecombat;
-  if(hdssysteme)then{[format["%1 : L'une des tâche n'a pas pu être créée",hdsversion]] remoteexeccall ['systemChat',0]};
-};
-//----------Fin----------------------------
-_Poste_dans_batiment = selectrandom ([_Un_Batiment_occupable] call BIS_fnc_buildingPositions);                       //Selectionne une coordonnées parmis la liste récupéré
-_Piratobj setPos _Poste_dans_batiment;                                                                              //Place l'objet au coordonnées selectionné
+// Contre un mur, dans un bâtiment.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+[_Piratobj, _zc, _zr, -1, _suivi] call hds_fnc_poserAbrite;
+_marqueurdemission setMarkerPos (_Piratobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache
 _tache = "Tache_pirate" + _rnum;
@@ -54,7 +42,8 @@ _tacheDesc = format ["Telecharger les donnée de %1 dans la zone hostile",_veh_n
 // qui pose le repere quand le mode debug est allume, et qui le
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"download"] call BIS_fnc_taskCreate;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+(_suivi get "taches") pushBack _tache;
+[_tache, getPosATL _Piratobj] call hds_fnc_debugTache;
 
 
 //création de l'add action pour récupérer mes données
@@ -81,5 +70,4 @@ waitUntil {[_tache] call BIS_fnc_taskCompleted};
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;
 
-tache_effectuee = tache_effectuee + 1;publicVariable "tache_effectuee";
 true

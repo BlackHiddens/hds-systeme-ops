@@ -1,31 +1,11 @@
 #include "mes-parametres.sqf"
 
-// ─── Configuration médicale ACE ───
-if (aceestactive) then {
-    {
-        if (vehicleVarName player isEqualTo _x) then {
-            player setVariable ["ace_medical_medicClass", 1, true];
-            player setUnitTrait ["Medic", true];
-        };
-    } forEach sontdesmedecins;
+// ─── Rôle du joueur : capacités et appel de renfort ───
+// Repris à chaque réapparition par onplayerrespawn.sqf.
+[] spawn {
+    waitUntil { !isNull player && { player == player } };
+    call hds_fnc_joueurRoles;
 };
-
-// ─── Traits ingénieurs ───
-{
-    if (vehicleVarName player isEqualTo _x) then {
-        player setUnitTrait ["engineer", true];
-        player setUnitTrait ["explosiveSpecialist", true];
-    };
-} forEach sontdesingenieurs;
-
-// ─── Traits managers ───
-{
-    if (vehicleVarName player isEqualTo _x) then {
-        player setUnitTrait ["engineer", true];
-        player setUnitTrait ["Medic", true];
-        if (aceestactive) then { player setVariable ["ace_medical_medicClass", 1, true]; };
-    };
-} forEach sontdesmanageurs;
 
 // ─── Debug carte (marqueurs ennemis locaux + positions en chat) ───
 [] execVM "hdssystem\debug-carte.sqf";
@@ -36,29 +16,18 @@ if (aceestactive) then {
 // ─── Postes de communication (action ajoutée localement) ───
 [sontdespostesdecommunications] spawn fnc_hds_poste_de_communication;
 
-// ─── Appel de renfort allié ───
-// Personne n'appelait fnc_EstUnTerminalRenfort : l'action n'existait
-// nulle part, et la fonctionnalité était donc inatteignable. On la pose
-// sur deux porteurs.
-//
-// Sur le poste de communication, pour qui veut jouer le passage par la
-// radio. Et sur le chef de groupe lui-même, parce que c'est de lui
-// qu'on attend l'appel et qu'il ne doit pas avoir à rentrer à la base
-// pour le passer.
+// ─── PC de mission (générer / nettoyer une mission) ───
+[sontdesconsolesdemission] spawn hds_fnc_consoleInstaller;
+
+// ─── Appel de renfort allié depuis le PC ───
+// L'action posée sur un objet reste après une mort. Celle du chef et de
+// l'opérateur radio est dans hds_fnc_joueurRoles. L'arsenal n'en a pas.
 [] spawn {
     waitUntil { !isNull player && { player == player } };
 
     {
         [_x, "Appeler un renfort allié"] call fnc_EstUnTerminalRenfort;
     } forEach (sontdespostesdecommunications select { _x isEqualType objNull && { !isNull _x } });
-
-    player addAction [
-        "<t color='#00aaff'>Appeler un renfort allié</t>",
-        { call fnc_renfort_allie },
-        nil, 1.6, false, true, "",
-        "player == leader group player && {!isNil ""NbRenfortDispo""} && {NbRenfortDispo > 0}",
-        10
-    ];
 };
 
 // ─── Outils admin : fenêtre de copie du journal et du registre ───

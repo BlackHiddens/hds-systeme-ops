@@ -10,7 +10,7 @@
 params ["_centre","_taille","_couleur"];
 
 _secteur = [
-(format ["hds_marqueur_%1",round random 900]),
+(format ["hds_marqueur_%1", call hds_fnc_numeroUnique]),
 (_this select 0),
 var_mission_forme_marqueur,
 [(_this select 1),(_this select 1)],
