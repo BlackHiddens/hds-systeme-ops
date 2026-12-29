@@ -80,22 +80,6 @@ civilian setFriend [independent, 1];
     diag_log format ["[HDS] Respawn créé en [%1,%2]", round (_posBase select 0), round (_posBase select 1)];
 };
 
-// ─── Zeus ───
-[] spawn {
-    waitUntil { sleep 1; count allPlayers > 0 };
-    sleep 3;
-    {
-        if (getPlayerUID _x in hds_administrateurs) then {
-            private _zeus = (createGroup sideLogic) createUnit ["ModuleCurator_F", [0,0,0], [], 0, "NONE"];
-            _zeus setVariable ["BIS_fnc_initModules_disableAutoActivation", false, true];
-            _zeus setVariable ["Owner", getPlayerUID _x, true];
-            _zeus synchronizeObjectsAdd [_x];
-            _x assignCurator _zeus;
-            [format ["[HDS] Zeus assigné à %1", name _x]] remoteExecCall ["systemChat", 0];
-        };
-    } forEach allPlayers;
-};
-
 // ═══════════════════════════════════════════════════════════
 // SYSTÈME PUIS SCÉNARIO
 // ═══════════════════════════════════════════════════════════
