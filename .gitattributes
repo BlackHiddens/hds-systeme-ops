@@ -12,3 +12,13 @@
 # Plutôt que d'énumérer les cas, on dit à Git de laisser les fichiers
 # exactement tels qu'ils sont, dans les deux sens.
 * -text
+
+# Reste sur GitHub, mais n'est pas dans le téléchargement (Code > Download ZIP) :
+# rien de tout ça ne sert à faire tourner la mission.
+.gitattributes        export-ignore
+.gitignore            export-ignore
+CLAUDE.md             export-ignore
+architecture.md       export-ignore
+/wiki                 export-ignore
+/archive              export-ignore
+/hdssystem/_archive   export-ignore

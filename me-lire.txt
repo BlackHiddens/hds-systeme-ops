@@ -53,6 +53,10 @@ mes-reglages.sqf se remplace lui aussi en entier : efface tout et colle
 ce que donne l'onglet « Joueurs » du générateur. S'il manque une ligne,
 mes-parametres.sqf a une valeur par défaut.
 
+Mettre à jour : « Download ZIP » sur GitHub donne les fichiers utiles,
+rien à nettoyer. Il contient un init-scenario.sqf et un
+mes-reglages.sqf d'origine : garde les tiens, ne les écrase pas.
+
   generateur\generateur-hds-ops.html
                                    le générateur : double-clic dessus. Il
                                    écrit tout init-scenario.sqf pour toi,
@@ -222,6 +226,8 @@ comprises.
 
 CE QUI N'EST PLUS LÀ
 --------------------
+(Sur GitHub seulement : ce n'est pas dans le téléchargement.)
+
   archive\commandant-ia.zip   tentative de laisser une IA piloter la
                               stratégie des forces ennemies, via un
                               pont Python vers l'API Claude. Le résultat
