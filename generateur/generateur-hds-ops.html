@@ -29,6 +29,9 @@
   --warn-soft: #fff8dd;
   --ok: #17c653;
   --ok-soft: #eafff1;
+  --violet: #7239ea;
+  --teal: #0d8a7f;
+  --orange: #fb7c14;
   --code-bg: #f9f9f9;
   --c-comment: #78829d;
   --c-string: #c7691a;
@@ -51,7 +54,7 @@
     --muted: #868a9b; --line: #22242c; --line-strong: #2d2f39; --chip: #22242c;
     --accent: #1b84ff; --accent-strong: #4fa3ff; --accent-ink: #ffffff; --accent-soft: #15243a; --ring: rgba(27, 132, 255, 0.3);
     --danger: #ff6b8c; --danger-soft: #2c1620; --warn: #f6b100; --warn-soft: #2e2512;
-    --ok: #35d46f; --ok-soft: #10281a; --code-bg: #101216;
+    --ok: #35d46f; --ok-soft: #10281a; --violet: #9d6bff; --teal: #14a89a; --orange: #ff9a3d; --code-bg: #101216;
     --c-comment: #7c8192; --c-string: #e5a263; --c-func: #68a8ff; --c-kw: #bd93f0; --c-num: #58d184;
     --shadow-s: none; --shadow-m: 0 4px 14px rgba(0, 0, 0, 0.45); --shadow-l: 0 14px 36px rgba(0, 0, 0, 0.55);
     color-scheme: dark;
@@ -62,7 +65,7 @@
   --muted: #868a9b; --line: #22242c; --line-strong: #2d2f39; --chip: #22242c;
   --accent: #1b84ff; --accent-strong: #4fa3ff; --accent-ink: #ffffff; --accent-soft: #15243a; --ring: rgba(27, 132, 255, 0.3);
   --danger: #ff6b8c; --danger-soft: #2c1620; --warn: #f6b100; --warn-soft: #2e2512;
-  --ok: #35d46f; --ok-soft: #10281a; --code-bg: #101216;
+  --ok: #35d46f; --ok-soft: #10281a; --violet: #9d6bff; --teal: #14a89a; --orange: #ff9a3d; --code-bg: #101216;
   --c-comment: #7c8192; --c-string: #e5a263; --c-func: #68a8ff; --c-kw: #bd93f0; --c-num: #58d184;
   --shadow-s: none; --shadow-m: 0 4px 14px rgba(0, 0, 0, 0.45); --shadow-l: 0 14px 36px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
@@ -408,92 +411,103 @@ body.wiki-on .bar { display: none !important; }
 .theme-b[data-mode="dark"] #icoSun { display: block; }
 .theme-b[data-mode="light"] #icoMoon { display: block; }
 
-/* ---------- le guide ---------- */
-.wiki { max-width: 940px; margin: 0 auto; }
-.wk-intro { margin-bottom: 26px; }
-.wk-intro h2 { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
-.wk-intro h2 .si { width: 22px; height: 22px; color: var(--accent); }
-.wk-intro p { margin-top: 7px; font-size: 14px; color: var(--muted); }
-.wk-h { margin: 34px 0 14px; font-size: 15px; font-weight: 600; }
-.wk-h .si { width: 17px; height: 17px; color: var(--accent); }
+/* ---------- le wiki : des images d'abord, peu de mots ---------- */
+.wiki { max-width: 980px; margin: 0 auto; }
+.c-blue { --c: var(--accent); --on: #fff; }
+.c-green { --c: var(--ok); --on: #04210d; }
+.c-orange { --c: var(--orange); --on: #2b1200; }
+.c-red { --c: var(--danger); --on: #fff; }
+.c-violet { --c: var(--violet); --on: #fff; }
+.c-teal { --c: var(--teal); --on: #fff; }
+.c-gray { --c: var(--muted); --on: #fff; }
+.wi { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* l'equation : ta mission + le systeme = ta partie */
-.wk-eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; }
-.wk-eq-i { display: flex; flex-direction: column; gap: 7px; padding: 17px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-s); }
-.wk-eq-i strong { font-size: 14px; font-weight: 600; }
-.wk-eq-i em { font-style: normal; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
-.wk-op { align-self: center; font-size: 18px; font-weight: 500; color: var(--muted); }
-.wk-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-s); }
-.wk-ic .si { width: 18px; height: 18px; }
-.wk-ic.blue { background: var(--accent-soft); color: var(--accent-strong); }
-.wk-ic.violet { background: color-mix(in srgb, #7239ea 12%, transparent); color: #7239ea; }
-.wk-ic.green { background: var(--ok-soft); color: var(--ok); }
-.wk-ic.red { background: var(--danger-soft); color: var(--danger); }
-.wk-ic.warn { background: var(--warn-soft); color: var(--warn); }
-.wk-rule { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 13px 16px; background: var(--ok-soft); border-radius: var(--r-s); font-size: 13.5px; color: var(--ink); }
-.wk-rule .si { color: var(--ok); }
+.gw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.gw-head h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.gw-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.gw-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.gw-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-/* la question, et sa reponse */
-.wk-qa { padding: 18px 20px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: var(--r); }
-.wk-qa-a { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
-.wk-qa p + p { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
-.wk-qa u { text-underline-offset: 3px; }
+.gw-h { display: flex; align-items: center; gap: 14px; margin: 42px 0 16px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+.gw-h::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--line-strong); opacity: 0.6; }
 
-/* qui touche a quoi */
-.wk-files { display: grid; gap: 12px; margin-top: 14px; }
-.wk-fg { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--line-strong); border-radius: var(--r); box-shadow: var(--shadow-s); }
-.wk-fg.green { border-left-color: var(--ok); }
-.wk-fg.gray { border-left-color: var(--muted); }
-.wk-fg.dark { border-left-color: var(--line-strong); }
-.wk-fg-t { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; }
-.wk-fg.green .wk-fg-t .si { color: var(--ok); }
-.wk-fg.gray .wk-fg-t .si { color: var(--muted); }
-.wk-fg.dark { opacity: 0.85; }
-.wk-fg.dark .wk-fg-t .si { color: var(--muted); }
-.wk-fg ul { list-style: none; margin: 11px 0 0; padding: 0; display: grid; gap: 9px; }
-.wk-fg li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
-.wk-fg code { font: 500 12px/1.5 var(--mono); padding: 3px 7px; background: var(--chip); border-radius: var(--r-xs); color: var(--ink); }
-.wk-fg li span { flex: 1 1 240px; min-width: 0; font-size: 12.5px; color: var(--muted); }
+.gw-card { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; padding: 18px 14px; text-align: center; background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--c) 34%, transparent); border-radius: 16px; }
+.gw-card > b { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.gw-card small { font-size: 12.8px; line-height: 1.6; color: var(--ink-2); }
+.gw-ic { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--c); color: var(--on); }
+.gw-ic .wi { width: 28px; height: 28px; }
+.gw-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.gw-chips code, .wiki small code, .gw-small code, .gw-fix code { font: 600 11.5px/1.5 var(--mono); padding: 3px 7px; border-radius: 7px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); overflow-wrap: anywhere; }
+.gw-tag { padding: 5px 10px; border-radius: 999px; background: var(--c); color: var(--on); font-size: 11px; font-weight: 700; letter-spacing: 0.07em; line-height: 1; text-transform: uppercase; }
+.gw-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c); color: var(--ink); font-size: 14px; font-weight: 700; }
+.gw-pow { padding: 4px 12px; border-radius: 999px; background: var(--c); color: var(--on); font-size: 12.5px; font-weight: 700; }
 
-/* installer */
-.wk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.wk-steps li { display: flex; gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-s); }
-.wk-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 600 12.5px/1 var(--font); }
-.wk-steps strong { display: block; font-size: 13.5px; font-weight: 600; }
-.wk-steps p { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
-.wk-steps code, .wk-card code, .wk-grid code { font: 500 12px/1.5 var(--mono); padding: 2px 6px; background: var(--chip); border-radius: var(--r-xs); }
+.gw-flow { display: flex; align-items: stretch; gap: 8px; }
+.gw-flow > .gw-card { flex: 1 1 0; }
+.gw-arrow, .gw-op { align-self: center; color: var(--muted); }
+.gw-op { font-size: 30px; font-weight: 700; }
+.gw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.gw-grid.gw-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gw-grid.gw-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* cartes */
-.wk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.wk-card { display: flex; flex-direction: column; gap: 8px; padding: 17px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-s); }
-.wk-card strong { font-size: 13.5px; font-weight: 600; }
-.wk-card p { font-size: 12.8px; line-height: 1.6; color: var(--ink-2); }
-.wk-note { padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 12.2px !important; }
+.gw-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.gw-stat { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); border-left: 6px solid var(--c); }
+.gw-stat strong { font-size: 42px; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--c) 80%, var(--ink)); }
+.gw-stat span { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.gw-stat b { font-size: 13.5px; color: var(--ink); }
 
-/* les pages du wiki */
-.wk-tabs { margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-.md { padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-s); font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
-.md > :first-child { margin-top: 0; }
-.md h3, .md h4 { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
-.md h3 { margin: 30px 0 10px; font-size: 17px; }
-.md h4 { margin: 20px 0 8px; font-size: 14px; }
-.md p, .md ul, .md ol { margin: 9px 0; }
-.md ul, .md ol { padding-left: 22px; }
-.md li { margin: 3px 0; }
-.md hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
-.md code { font: 500 12px/1.5 var(--mono); padding: 2px 5px; background: var(--chip); border-radius: var(--r-xs); color: var(--ink); overflow-wrap: anywhere; }
-.md pre { margin: 12px 0; padding: 13px 15px; overflow-x: auto; background: var(--chip); border-radius: var(--r-s); }
-.md pre code { padding: 0; background: none; white-space: pre; overflow-wrap: normal; }
-.md .md-t { overflow-x: auto; margin: 12px 0; }
-.md table { width: 100%; border-collapse: collapse; }
-.md th, .md td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.md th { color: var(--ink); font-weight: 600; }
-.md .link { font-size: inherit; }
+.gw-two { display: grid; gap: 12px; }
+.gw-panel { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px; text-align: center; background: var(--surface); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 18px; }
+.gw-panel > .gw-grid { align-self: stretch; }
+.gw-panel.c-gray { border-style: dashed; }
+.gw-panel-t { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: color-mix(in srgb, var(--c) 72%, var(--ink)); }
+.gw-small { font-size: 12.8px; line-height: 1.7; color: var(--ink-2); }
+.gw-center { margin-top: 12px; text-align: center; }
+.gw-bad { padding: 2px 8px; border-radius: 6px; background: var(--danger); color: #fff; font-size: 11.5px; }
 
+.gw-line { display: flex; flex-wrap: wrap; gap: 8px; }
+.gw-line > div { display: flex; flex-direction: column; flex: 1 1 auto; overflow: hidden; border: 2px solid var(--c); border-radius: 12px; background: var(--surface); text-align: center; }
+.gw-line code { padding: 13px 12px; font: 600 13.5px/1.4 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.gw-line span { padding: 6px 10px; background: var(--c); color: var(--on); font-size: 12.5px; font-weight: 700; }
+
+.gw-path { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.gw-path li { flex: 1 1 110px; padding: 11px 8px 11px 20px; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: center; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.gw-path li:last-child { background: var(--ok); color: #04210d; }
+.gw-path small { font-weight: 500; opacity: 0.75; }
+
+.gw-factions { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; }
+.gw-factions > div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 16px; background: color-mix(in srgb, var(--c) 12%, var(--surface)); text-align: center; }
+.gw-factions strong { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--c); color: var(--on); font-size: 20px; font-weight: 800; }
+.gw-factions span { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.gw-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+.gw-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--c); }
+
+.gw-next { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 36px; padding: 15px; border: 0; border-radius: 16px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 700; }
+
+.gw-grid.gw-fixes { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.gw-fix { display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 16px; background: var(--surface); }
+.gw-fix-q { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: color-mix(in srgb, var(--c) 13%, var(--surface)); }
+.gw-fix-q .gw-ic { width: 42px; height: 42px; border-radius: 12px; }
+.gw-fix-q .wi { width: 23px; height: 23px; }
+.gw-fix-q b { font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.gw-fix-a { display: flex; flex: 1; align-items: center; gap: 10px; padding: 13px 14px; font-size: 13.2px; line-height: 1.6; color: var(--ink-2); }
+.gw-fix-a > .wi { color: var(--ok); stroke-width: 2.6; }
+
+.gw-keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.gw-keys kbd { padding: 9px 14px; border: 1px solid var(--line-strong); border-bottom-width: 4px; border-radius: 10px; background: var(--surface); color: var(--ink); font: 700 13px/1.3 var(--font); }
+.gw-keys i { display: flex; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .gw-grid.gw-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .md { padding: 16px; }
-  .wk-eq { grid-template-columns: 1fr; }
-  .wk-op { justify-self: center; }
+  .gw-flow { flex-direction: column; }
+  .gw-flow > .gw-card { flex: none; }
+  .gw-arrow { transform: rotate(90deg); }
+  .gw-stats, .gw-grid.gw-three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .gw-grid.gw-four { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 
@@ -696,387 +710,76 @@ body.wiki-on .bar { display: none !important; }
   </main>
 
 <section class="wiki" id="paneWiki" hidden aria-label="Le wiki">
-  <div class="wk-intro">
-    <h2><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Le wiki</h2>
-    <p>Comment marche le script, quoi faire quand ça coince, et comment se servir de cette page.</p>
-  </div>
-
-  <div class="tabs wk-tabs" role="tablist">
-    <button type="button" role="tab" id="wkTabScript" aria-selected="true">Le script</button>
-    <button type="button" role="tab" id="wkTabDepan" aria-selected="false">Dépannage</button>
-    <button type="button" role="tab" id="wkTabGen" aria-selected="false">Le générateur</button>
-  </div>
-  <div class="md" id="wkScript"></div>
-  <div class="md" id="wkDepan" hidden></div>
-  <div id="wkGen" hidden>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></svg> C'est quoi HDS&nbsp;?</h3>
-  <div class="wk-eq">
-    <div class="wk-eq-i">
-      <span class="wk-ic blue"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/></svg></span>
-      <strong>Ta mission</strong>
-      <em>Ce que tu poses dans l'éditeur Arma&nbsp;: ta base, tes joueurs, ton arsenal, tes véhicules.</em>
-    </div>
-    <span class="wk-op" aria-hidden="true">+</span>
-    <div class="wk-eq-i">
-      <span class="wk-ic violet"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/></svg></span>
-      <strong>HDS</strong>
-      <em>Le système. Il ajoute les ennemis, les civils, les objectifs et les renforts, tout seul.</em>
-    </div>
-    <span class="wk-op" aria-hidden="true">=</span>
-    <div class="wk-eq-i">
-      <span class="wk-ic green"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></svg></span>
-      <strong>Ta partie</strong>
-      <em>Une opération différente à chaque lancement, sur ta carte à toi.</em>
-    </div>
-  </div>
-  <p class="wk-rule"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg> <span><b>HDS ne remplace jamais ce que tu as posé.</b> Il s'ajoute par-dessus.</span></p>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4"/><path d="M12 17h.01"/></svg> &laquo;&nbsp;Dois-je utiliser les autres dossiers&nbsp;?&nbsp;&raquo;</h3>
-  <div class="wk-qa">
-    <p class="wk-qa-a"><b>Oui, tu copies tout.</b> Mais tu n'en <u>ouvres</u> qu'un seul.</p>
-    <p>Les autres font tourner le système&nbsp;: enlèves-en un, plus rien ne démarre. Tu n'as simplement jamais besoin de les lire, ni de les modifier.</p>
-  </div>
-
-  <div class="wk-files">
-    <div class="wk-fg green">
-      <p class="wk-fg-t"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Tu écris ici &mdash; et nulle part ailleurs</p>
-      <ul>
-        <li><code>mission.sqm</code><span>Ta carte. Tu la fais dans l'éditeur Arma, pas dans un fichier texte.</span></li>
-        <li><code>hdssystem\init-scenario.sqf</code><span>Ton scénario. Le générateur l'écrit en entier&nbsp;: onglet <b>Code</b>.</span></li>
-        <li><code>mes-reglages.sqf</code><span>Les noms que tu as donnés à tes objets dans l'éditeur. Le générateur l'écrit en entier&nbsp;: onglet <b>Joueurs</b>.</span></li>
-      </ul>
-    </div>
-    <div class="wk-fg gray">
-      <p class="wk-fg-t"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/></svg> Tu copies, tu n'ouvres pas</p>
-      <ul>
-        <li><code>hdssystem\</code><span>Le système lui-même. Tout, sauf <code>init-scenario.sqf</code>.</span></li>
-        <li><code>engima\</code><span>Le trafic civil sur les routes.</span></li>
-        <li><code>mes-parametres.sqf</code><span>Le chargement des réglages et des fonctions.</span></li>
-        <li><code>initserver.sqf</code><span>Le démarrage côté serveur.</span></li>
-        <li><code>initplayerlocal.sqf</code><span>Le démarrage côté joueur.</span></li>
-        <li><code>onplayerrespawn.sqf</code><span>Ce qui se passe quand un joueur réapparaît.</span></li>
-        <li><code>description.ext</code><span>Respawn, menus, sons.</span></li>
-      </ul>
-    </div>
-    <div class="wk-fg dark">
-      <p class="wk-fg-t"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></svg> À laisser de côté</p>
-      <ul>
-        <li><code>generateur\</code><span>Cette page. Ouverte depuis ce dossier dans Chrome ou Edge, elle enregistre directement dans ta mission&nbsp;: <b>Ouvrir ma mission</b>, puis <b>Enregistrer</b>. Inutile sur le serveur.</span></li>
-        <li><code>outils\</code><span>Le lecteur de journal. Inutile sur le serveur.</span></li>
-        <li><code>archive\</code><span>Vieux essais mis de côté. Supprimable.</span></li>
-        <li><code>logs\</code><span>Journaux extraits. Supprimable.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg> Installer, en quatre temps</h3>
-  <ol class="wk-steps">
-    <li><span class="wk-n">1</span><div>
-      <strong>Mets le dossier au bon endroit</strong>
-      <p>Dans <code>Documents\Arma 3\mpmissions\</code>. Renomme-le <code>TaMission.Stratis</code>&nbsp;: ce qui suit le point est le nom de la carte, et il doit être exact.</p>
-    </div></li>
-    <li><span class="wk-n">2</span><div>
-      <strong>Fais ta mission dans l'éditeur Arma</strong>
-      <p>Pose ta base, tes joueurs, ton arsenal, ton poste médical, et les ennemis que tu veux voir. Enregistre&nbsp;: tu viens d'écrire <code>mission.sqm</code>.</p>
-    </div></li>
-    <li><span class="wk-n">3</span><div>
-      <strong>Dis à HDS comment s'appellent tes objets</strong>
-      <p>Onglet <b>Joueurs</b> ici &rarr; <b>Copier le code</b> &rarr; remplace <u>tout</u> le contenu de <code>mes-reglages.sqf</code>.</p>
-    </div></li>
-    <li><span class="wk-n">4</span><div>
-      <strong>Écris ton scénario</strong>
-      <p>Décris ta mission ici &rarr; onglet <b>Code</b> &rarr; <b>Copier le code</b> &rarr; remplace <u>tout</u> le contenu de <code>hdssystem\init-scenario.sqf</code>. Ce fichier ne contient jamais de système&nbsp;: tu peux l'écraser sans risque.</p>
-    </div></li>
-  </ol>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5a2.5 2.5 0 0 1 5 0V5H17a1 1 0 0 1 1 1v2.5h.5a2.5 2.5 0 0 1 0 5H18V17a1 1 0 0 1-1 1h-2.5v.5a2.5 2.5 0 0 1-5 0V18H7a1 1 0 0 1-1-1v-2.5h-.5a2.5 2.5 0 0 1 0-5H6V7a1 1 0 0 1 1-1h2.5z"/></svg> Les mods</h3>
-  <div class="wk-grid">
-    <div class="wk-card">
-      <span class="wk-ic green"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg></span>
-      <strong>CBA_A3</strong>
-      <p>Le seul obligatoire, côté serveur comme côté joueur.</p>
-    </div>
-    <div class="wk-card">
-      <span class="wk-ic violet"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5a2.5 2.5 0 0 1 5 0V5H17a1 1 0 0 1 1 1v2.5h.5a2.5 2.5 0 0 1 0 5H18V17a1 1 0 0 1-1 1h-2.5v.5a2.5 2.5 0 0 1-5 0V18H7a1 1 0 0 1-1-1v-2.5h-.5a2.5 2.5 0 0 1 0-5H6V7a1 1 0 0 1 1-1h2.5z"/></svg></span>
-      <strong>RHS, CUP, et les autres</strong>
-      <p>Facultatifs. Au démarrage, HDS lit ce que ton serveur a réellement chargé et s'y adapte&nbsp;: s'ils sont là, il s'en sert&nbsp;; sinon il prend du vanilla. Rien à déclarer.</p>
-    </div>
-    <div class="wk-card">
-      <span class="wk-ic red"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></svg></span>
-      <strong>ACE3</strong>
-      <p>Pas nécessaire. Ce qui en dépendait a été réécrit&nbsp;: il n'y a plus aucune dépendance.</p>
-    </div>
-  </div>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8h9a5 5 0 0 1 0 10c-2 0-2.3-1-4.5-1s-2.5 1-4.5 1a5 5 0 0 1 0-10z"/><path d="M9 11.5v2.5M7.75 12.75h2.5M15.5 12h.01M17.5 13.8h.01"/></svg> Une fois en jeu</h3>
-  <div class="wk-grid">
-    <div class="wk-card">
-      <span class="wk-ic blue"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span>
-      <strong>Échap &rarr; Options &rarr; Options des addons &rarr; HDS</strong>
-      <p>Mode debug, niveau du journal, population civile, densité et portée du trafic. Effet immédiat, sans relancer la partie.</p>
-      <p class="wk-note">Ce menu ne configure pas ta mission &mdash; ça, c'est le générateur. Il sert à rattraper une partie en cours.</p>
-    </div>
-    <div class="wk-card">
-      <span class="wk-ic violet"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 10 2.4 2.4L7 14.8M12.8 15H17"/></svg></span>
-      <strong>Échap &rarr; HDS &mdash; Outils admin</strong>
-      <p>Copie le journal, les erreurs, ou le registre des factions du serveur, pour les coller ailleurs. Réservé aux UID listés dans <code>hds_administrateurs</code>.</p>
-      <p class="wk-note">Ce registre, collé dans &laquo;&nbsp;Registre du serveur&nbsp;&raquo; ici, fait apparaître tes vraies factions dans les listes &mdash; <b>et dessine ta carte</b> dans l'onglet &laquo;&nbsp;En clair&nbsp;&raquo;.</p>
-    </div>
-  </div>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5z"/><path d="M9 4v13M15 6.5v13"/></svg> Voir ta mission sur la carte</h3>
-  <div class="wk-grid">
-    <div class="wk-card">
-      <span class="wk-ic blue"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-      <strong>Un scénario privé, c'est de la géographie</strong>
-      <p>Chaque étape située apparaît comme une épingle numérotée dans l'onglet
-        &laquo;&nbsp;En clair&nbsp;&raquo;, avec son rayon, le trajet entre les étapes et sa distance.
-        Clique une épingle&nbsp;: son formulaire s'ouvre à gauche.</p>
-      <p class="wk-note">Le point vert, c'est là où ramener quelqu'un. Le trait pointillé va de la
-        récupération à la livraison.</p>
-    </div>
-    <div class="wk-card">
-      <span class="wk-ic violet"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5z"/><path d="M9 4v13M15 6.5v13"/></svg></span>
-      <strong>Pour la vraie carte&nbsp;: importe le registre</strong>
-      <p>En jeu, <b>Échap &rarr; HDS &mdash; Outils admin &rarr; Copier le registre</b>, puis colle-le dans
-        &laquo;&nbsp;Registre du serveur&nbsp;&raquo;. Partent avec lui&nbsp;: le relief de ta carte, tes
-        marqueurs, et le nom des objets que tu as posés dans l'éditeur.</p>
-      <p>La carte se dessine alors pour de vrai &mdash; et surtout, le générateur peut <b>vérifier</b>&nbsp;:
-        que ton marqueur de base existe, que tes otages et tes caisses existent, et qu'ils sont bien
-        là où l'étape se joue.</p>
-      <p class="wk-note">Sans ça, tu as un plan schématique et aucune vérification. Ça marche aussi,
-        c'est juste que personne ne te prévient.</p>
-    </div>
-    <div class="wk-card">
-      <span class="wk-ic green"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg></span>
-      <strong>Il te prévient avant la partie</strong>
-      <p>Sous la carte&nbsp;: une coordonnée tombée dans la mer, une étape à 4&nbsp;km de la suivante
-        (avec le temps de marche), deux occupations superposées, la position d'exemple jamais remplacée.</p>
-      <p class="wk-note">Quand il n'y a rien à redire, il le dit aussi. Pas de ligne verte&nbsp;? Lis les autres.</p>
-    </div>
-  </div>
-
-  <h3 class="wk-h"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg> Ça ne marche pas</h3>
-  <div class="wk-grid">
-    <div class="wk-card">
-      <strong>Rien ne se passe au lancement</strong>
-      <p>Échap &rarr; <b>HDS &mdash; Outils admin</b> &rarr; <b>Copier le journal</b>. La première ligne <b>ALERTE</b> ou <b>ERREUR</b> dit ce qui manque.</p>
-    </div>
-    <div class="wk-card">
-      <strong>Les ennemis ne sont pas de la bonne faction</strong>
-      <p>Par défaut, HDS déduit la faction de ce que <b>tu</b> as posé dans l'éditeur. Pose un groupe de la faction voulue, ou choisis-la explicitement à l'étape.</p>
-    </div>
-    <div class="wk-card">
-      <strong>Je ne croise aucun civil</strong>
-      <p>Ils n'apparaissent qu'autour des joueurs, et seulement là où il y a des maisons. En rase campagne, c'est normal. Monte la densité dans <b>Réglages de départ</b>.</p>
-    </div>
-    <div class="wk-card">
-      <strong>J'ai modifié un fichier du système et j'ai cassé quelque chose</strong>
-      <p>Reprends le fichier d'origine. Tout ce qui se règle se règle ici. Si tu as dû ouvrir <code>hdssystem\</code> pour obtenir un réglage, c'est HDS qui a un défaut&nbsp;: signale-le.</p>
-    </div>
-  </div>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gw-map" viewBox="0 0 24 24"><path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="gw-puce" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/></symbol><symbol id="gw-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></symbol><symbol id="gw-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol><symbol id="gw-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol><symbol id="gw-fichier" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol><symbol id="gw-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="gw-crayon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="gw-telecharger" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M4 20h16"/></symbol><symbol id="gw-copier" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="gw-etoile" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></symbol><symbol id="gw-radio" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V3M10 13h4M10 17h4"/></symbol><symbol id="gw-croix" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol><symbol id="gw-cle" viewBox="0 0 24 24"><path d="M15 6a4.5 4.5 0 0 0-5.7 5.7L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8A4.5 4.5 0 0 0 18 9l-3 3-3-3z"/></symbol><symbol id="gw-groupe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol><symbol id="gw-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol><symbol id="gw-oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="gw-trajet" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></symbol><symbol id="gw-balai" viewBox="0 0 24 24"><path d="m14 10 6-7M9 9l6 6-3 6-9-9z"/><path d="m7 13 4 4"/></symbol><symbol id="gw-parachute" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0z"/><path d="m3 11 9 10 9-10M12 11v10"/></symbol><symbol id="gw-bouclier" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></symbol><symbol id="gw-alerte" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol><symbol id="gw-maison" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol><symbol id="gw-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="gw-dossier" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="gw-disque" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v5h7M7 21v-7h10v7"/></symbol><symbol id="gw-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="gw-plume" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-14 14l-2 2M6 18c8 0 13-5 14-14M9 13h6"/></symbol><symbol id="gw-drapeau" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol><symbol id="gw-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol></defs></svg>
+<div class="gw-head">
+<h2>Le wiki</h2>
+<div class="gw-tabs" role="tablist">
+<button type="button" role="tab" id="wkTabScript" aria-selected="true"><svg class="wi" aria-hidden="true"><use href="#gw-puce"/></svg> Le script</button>
+<button type="button" role="tab" id="wkTabDepan" aria-selected="false"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg> Dépannage</button>
+<button type="button" role="tab" id="wkTabGen" aria-selected="false"><svg class="wi" aria-hidden="true"><use href="#gw-crayon"/></svg> Le générateur</button>
+</div></div>
+<div id="wkScript">
+<div class="gw-hero">
+<div class="gw-flow"><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Ta carte</b><small>base, joueurs, véhicules</small></div><span class="gw-op">+</span><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-puce"/></svg></span><b>HDS</b><small>ennemis, civils, objectifs</small></div><span class="gw-op">=</span><div class="gw-card c-green"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-play"/></svg></span><b>Ta partie</b><small>différente à chaque fois</small></div></div>
+<div class="gw-stats">
+<div class="gw-stat c-red"><strong>1</strong><span>seul mod obligatoire<br><b>CBA_A3</b></span></div>
+<div class="gw-stat c-green"><strong>2</strong><span>fichiers à écrire<br><b>le générateur le fait</b></span></div>
+<div class="gw-stat c-blue"><strong>0</strong><span>ligne de système<br><b>à modifier</b></span></div>
+</div></div>
+<h3 class="gw-h">Au lancement</h3>
+<div class="gw-flow"><div class="gw-card c-gray"><span class="gw-tag c-gray">auto</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-power"/></svg></span><b>Démarrer</b><span class="gw-chips"><code>initserver.sqf</code></span></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-tag c-green">à toi</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Tes noms</b><span class="gw-chips"><code>mes-reglages.sqf</code></span></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-gray"><span class="gw-tag c-gray">auto</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-puce"/></svg></span><b>Le système</b><span class="gw-chips"><code>hdssystem</code></span></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-tag c-green">à toi</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Ta mission</b><span class="gw-chips"><code>init-scenario.sqf</code></span></div></div>
+<h3 class="gw-h">Tu touches à quoi ?</h3>
+<div class="gw-two">
+<div class="gw-panel c-green"><p class="gw-panel-t"><svg class="wi" aria-hidden="true"><use href="#gw-crayon"/></svg> Tu modifies</p>
+<div class="gw-grid gw-three"><div class="gw-card c-green"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Ta carte</b><span class="gw-chips"><code>mission.sqm</code></span><small>dans l’éditeur Arma</small></div><div class="gw-card c-green"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Tes noms</b><span class="gw-chips"><code>mes-reglages.sqf</code></span><small>joueurs et objets</small></div><div class="gw-card c-green"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Ton histoire</b><span class="gw-chips"><code>hdssystem\init-scenario.sqf</code></span><small>le déroulé</small></div></div>
+</div>
+<div class="gw-panel c-gray"><p class="gw-panel-t"><svg class="wi" aria-hidden="true"><use href="#gw-cadenas"/></svg> Tu copies, sans ouvrir</p>
+<span class="gw-chips"><code>hdssystem\</code><code>engima\</code><code>initserver.sqf</code><code>initplayerlocal.sqf</code><code>onplayerrespawn.sqf</code><code>mes-parametres.sqf</code><code>description.ext</code></span>
+<p class="gw-small"><code>generateur\</code> et <code>outils\</code> : pour toi, inutiles sur le serveur.</p>
+</div></div>
+<h3 class="gw-h">Installer</h3>
+<div class="gw-flow"><div class="gw-card c-blue"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-telecharger"/></svg></span><b>Télécharge</b><small>GitHub : <b>Code</b> puis <b>Download ZIP</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copie dans ta mission</b><small><code>mpmissions\</code><br><code>TaMission.Stratis</code></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-blue"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-tag"/></svg></span><b>Nomme dans l’éditeur</b><small>marqueur <code>hds_base_newhds</code><br>joueurs en <b>BLUFOR</b><br>un nom par joueur et objet</small></div></div>
+<h3 class="gw-h">Qui reçoit quoi</h3>
+<div class="gw-grid gw-four"><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-etoile"/></svg></span><b>Chef</b><span class="gw-pow">Ingénieur</span><span class="gw-pow">Médecin</span><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesmanageurs</code></span></div><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-radio"/></svg></span><b>Opérateur radio</b><span class="gw-pow">Renfort</span><span class="gw-chips"><code>sontdesexpertcoms</code></span></div><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-croix"/></svg></span><b>Médecin</b><span class="gw-pow">Soins</span><span class="gw-chips"><code>sontdesmedecins</code></span></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cle"/></svg></span><b>Ingénieur</b><span class="gw-pow">Réparer</span><span class="gw-pow">Déminer</span><span class="gw-chips"><code>sontdesingenieurs</code></span></div></div>
+<h3 class="gw-h">Les 4 modules</h3>
+<div class="gw-grid gw-four"><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-groupe"/></svg></span><b>Occupations</b><small>des ennemis et des civils dans une zone</small><span class="gw-chips"><code>fnc_hds_occupations</code></span></div><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Missions</b><small>des missions qui se créent seules</small><span class="gw-chips"><code>fnc_hds_missions</code></span></div><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-oeil"/></svg></span><b>Tactiques</b><small>l’ennemi réagit quand il te voit</small><span class="gw-chips"><code>fnc_tactique_plannification</code><code>fnc_tactique_contreattaque</code></span></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Scénario</b><small>tes tâches, étape par étape</small><span class="gw-chips"><code>fnc_scenario_otage</code><code>…_detruire</code><code>…_securiser</code></span></div></div>
+<h3 class="gw-h">Lire une ligne de mission</h3>
+<div class="gw-line">
+<div class="c-blue"><code>[[4506,5729,0],</code><span>Où</span></div><div class="c-orange"><code>1,</code><span>Difficulté</span></div><div class="c-red"><code>6,</code><span>Faction</span></div><div class="c-violet"><code>500,</code><span>Rayon (m)</span></div><div class="c-gray"><code>false]</code><span>Zone visible</span></div><div class="c-green"><code>spawn fnc_hds_occupations;</code><span>Ce que tu veux</span></div>
+</div>
+<h3 class="gw-h">En jeu, sur le PC de mission</h3>
+<ol class="gw-path"><li>Lieu</li><li>Ennemi</li><li>Rayon</li><li>Difficulté</li><li>Tâches <small>4 max</small></li><li>Lancer</li></ol>
+<div class="gw-grid gw-four"><div class="gw-card c-green"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-play"/></svg></span><b>Générer une mission</b><small>jusqu’à 5 en même temps</small></div><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-balai"/></svg></span><b>Nettoyer la mission</b><small>quand elle est bloquée</small></div><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-parachute"/></svg></span><b>Renfort allié</b><small>PC, chef ou radio</small></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>Outils admin</b><small>journal et factions</small></div></div>
+<h3 class="gw-h">Les factions</h3>
+<div class="gw-factions"><div class="c-blue"><strong>0</strong><span>CSAT</span></div><div class="c-blue"><strong>1</strong><span>AAF</span></div><div class="c-blue"><strong>3</strong><span>FIA</span></div><div class="c-orange"><strong>5</strong><span>Russes</span></div><div class="c-violet"><strong>4</strong><span>Boko Haram</span></div><div class="c-violet"><strong>6</strong><span>Afghans</span></div><div class="c-violet"><strong>7</strong><span>État islamique</span></div></div>
+<p class="gw-legend"><span class="c-blue">inclus dans le jeu</span><span class="c-orange">mod RHS</span><span class="c-violet">mod Project OPFOR</span></p>
+<button type="button" class="gw-next" data-page="depan"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg> Un souci ? Dépannage <svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></button>
+</div>
+<div id="wkDepan" hidden>
+<h3 class="gw-h">D’abord, regarde le journal</h3>
+<div class="gw-panel c-blue"><span class="gw-keys"><kbd>Échap</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>HDS — Outils admin</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Copier le journal</kbd></span><p class="gw-small">La première ligne <b class="gw-bad">ALERTE</b> ou <b class="gw-bad">ERREUR</b> dit ce qui manque.</p></div>
+<h3 class="gw-h">Ce qui coince</h3>
+<div class="gw-grid gw-fixes"><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-power"/></svg></span><b>Rien ne se lance</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Active <b>CBA_A3</b>, serveur et joueurs</span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-groupe"/></svg></span><b>Un joueur n’a pas ses capacités</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>avec</b> guillemets : <code>"chef_alpha_0"</code></span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-fichier"/></svg></span><b>Un arsenal ou le PC ne fait rien</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>sans</b> guillemets : <code>arsenal_alpha_0</code></span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-drapeau"/></svg></span><b>L’otage ramené ne compte pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Marqueur de base = le nom dans <code>hdsnombase</code></span></div></div><div class="gw-fix c-blue"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-balai"/></svg></span><b>Une mission ne finit pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Sur le PC : <b>Nettoyer la mission</b></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Pas la bonne faction</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son mod est absent : une faction du même camp la remplace</span></div></div><div class="gw-fix c-teal"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-maison"/></svg></span><b>Aucun civil</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Normal loin des maisons. Ils naissent près des joueurs</span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>Pas de console de debug</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Ton UID Steam dans <code>description.ext</code></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>J’ai cassé un fichier système</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Reprends le fichier d’origine</span></div></div></div>
+<h3 class="gw-h">Régler en pleine partie</h3>
+<div class="gw-panel c-violet"><span class="gw-keys"><kbd>Échap</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Options</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Options des addons</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>HDS</kbd></span><span class="gw-chips"><code>mode debug</code><code>journal</code><code>civils</code><code>trafic</code></span></div>
+</div>
+<div id="wkGen" hidden>
+<h3 class="gw-h">3 gestes</h3>
+<div class="gw-flow"><div class="gw-card c-blue"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-dossier"/></svg></span><b>Ouvrir ma mission</b><small>le dossier avec <code>mes-reglages.sqf</code></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-violet"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-crayon"/></svg></span><b>Remplir</b><small>les formulaires ou une phrase</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-green"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-disque"/></svg></span><b>Enregistrer</b><small>l’ancien va dans <code>sauvegardes\</code></small></div></div>
+<p class="gw-small gw-center">Page ouverte depuis ton disque, avec <b>Chrome</b> ou <b>Edge</b>. Ailleurs : <b>Copier le code</b>, puis colle dans le fichier.</p>
+<h3 class="gw-h">2 façons de jouer</h3>
+<div class="gw-grid gw-two-c"><div class="gw-card c-blue"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-globe"/></svg></span><b>Mission publique</b><small>les missions s’enchaînent seules</small></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-plume"/></svg></span><b>Scénario privé</b><small>tu choisis chaque étape</small></div></div>
+<h3 class="gw-h">Ta vraie carte dans la page</h3>
+<div class="gw-flow"><div class="gw-card c-orange"><span class="gw-num">1</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>En jeu</b><small><b>Échap</b> puis <b>Outils admin</b></small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">2</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Copier le registre</b><small>relief, marqueurs, objets</small></div><span class="gw-arrow"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></span><div class="gw-card c-orange"><span class="gw-num">3</span><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-map"/></svg></span><b>Coller ici</b><small>dans <b>Registre du serveur</b></small></div></div>
+<h3 class="gw-h">Il te prévient avant la partie</h3>
+<div class="gw-grid gw-four"><div class="gw-card c-red"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>Point dans la mer</b></div><div class="gw-card c-orange"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-trajet"/></svg></span><b>Étape trop loin</b></div><div class="gw-card c-violet"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-copier"/></svg></span><b>Zones superposées</b></div><div class="gw-card c-teal"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg></span><b>Position d’exemple oubliée</b></div></div>
+</div>
 </section>
 </div>
 
 <div class="bar" id="bar"><button type="button" class="btn" id="copyBar"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyBarT">Copier le code</span></button></div>
 <div id="tipbox" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="text/markdown" id="md-script">
-# Le hiddens-système-opération (hds-ops)
-
-Ce projet est un Framework de développement ArmA3. Il permet d’éditer et de développer des missions complexes et scénarisées en un temps record. Grâce à cela, il est possible de se concentrer sur les détails du scénario et non sur la technique et les limites du possible. Passez plus de temps sur l'ambiance de mission, ce sera plus simple.
-
-De plus, les éditeurs oublient souvent quelques petits détails, comme celui de paramétrer les factions ou encore de désactiver les IA des slots. Ce Framework paramètre à votre place.
-
-hds-ops fonctionne en synergie avec les sous-projets ci-dessous appelés **modules** :
-
-- **hds-tactique** : commande les troupes d'IA et déclenche des évènements (renfort terrestre, appui aérien si la faction le permet).
-- **hds-missions** : crée des missions automatiques de toutes pièces, sans avoir besoin d'éditer votre mission.
-- **hds-occupations** : occupe une zone, du civil au personnel dangereux.
-- **hds-scenario** : permet d'écrire un scénario très détaillé, étape par étape.
-
-***
-
-# Comment ça marche
-
-Au lancement, la mission fait quatre choses, dans cet ordre :
-
-| # | Fichier | Ce qu'il fait | À vous ? |
-|:-:|---|---|:-:|
-| 1 | `initserver.sqf` | Démarre tout | non |
-| 2 | `mes-reglages.sqf` | Donne les noms de vos joueurs et de vos objets | **oui** |
-| 3 | `hdssystem` | Le système : ennemis, civils, missions, renforts | non |
-| 4 | `hdssystem\init-scenario.sqf` | Déroule votre mission, ligne par ligne | **oui** |
-
-Chaque joueur reçoit, à son arrivée et après une mort, les capacités et les menus de son rôle.
-
-Vous ne modifiez donc que **deux fichiers**, en plus de votre carte (`mission.sqm`) : avec le générateur, ou à la main.
-
-## Lire une ligne de mission
-
-Une ligne, c'est : les réglages entre crochets, puis ce que vous voulez.
-
-```sqf
-[[4506.92,5729.59,0], 1, 6, 500, false] spawn fnc_hds_occupations;
-// [où, difficulté, faction, rayon, zone visible sur la carte]
-```
-
-| Pour avoir | La ligne se termine par |
-|---|---|
-| des missions automatiques | `fnc_hds_missions` |
-| des ennemis dans une zone | `fnc_hds_occupations` |
-| un ennemi qui réagit s'il vous repère | `fnc_tactique_plannification` |
-| une contre-attaque | `fnc_tactique_contreattaque` |
-| une tâche à accomplir | `fnc_scenario_otage` (ou `_detruire`, `_collecter`, `_securiser`, `_voler`…) |
-
-# 1. Installer
-
-Il faut **CBA_A3**, et rien d'autre. ACE3, RHS, CUP… sont facultatifs : le script les détecte tout seul.
-
-1. Sur GitHub : bouton vert **Code**, puis **Download ZIP**.
-2. Copiez dans le dossier de votre mission (à côté de `mission.sqm`) :
-   - les dossiers `hdssystem`, `engima` et `generateur` ;
-   - les fichiers `description.ext`, `initserver.sqf`, `initplayerlocal.sqf`, `onplayerrespawn.sqf`, `mes-parametres.sqf` et `mes-reglages.sqf`.
-3. Si votre mission a déjà certains de ces fichiers, ajoutez leur contenu au lieu de les remplacer.
-
-Dans l'éditeur :
-
-- posez un marqueur nommé `hds_base_newhds` sur votre base ;
-- mettez les joueurs en **BLUFOR** ;
-- donnez un nom de variable à vos joueurs et à vos objets (arsenal, soins, PC).
-
-# 2. Régler : vos joueurs et vos objets
-
-Tout est dans **`mes-reglages.sqf`**, à la racine de la mission.
-
-```sqf
-// Marqueur de ta base
-hdsnombase = ["hds_base_newhds"];
-
-// Objets posés dans l'éditeur (noms de variables, sans guillemets)
-sontdesarsenales              = [arsenal_alpha_0,arsenal_alpha_1];
-sontdeslieudesoin             = [soins_alpha_0];
-sontdespostesdecommunications = [console_alpha_0];
-sontdesconsolesdemission      = [console_alpha_0];
-
-// Joueurs (entre guillemets)
-sontdesmanageurs  = ["chef_alpha_0"];
-sontdesexpertcoms = ["grenadier_alpha_0"];
-sontdesmedecins   = [];
-sontdesingenieurs = [];
-sontdespilotes    = [];
-sontdescontractor = [];
-
-// Administrateurs (UID Steam) : mettez le vôtre
-hds_administrateurs = ["76561198000000000"];
-
-// PC de mission réservé aux administrateurs ?
-hds_console_admins_seuls = false;
-
-// Mode debug : "AUTO" (allumé chez vous, éteint sur serveur dédié), true ou false
-hds_debug_choix = "AUTO";
-```
-
-| Liste | Ce que le joueur reçoit |
-|---|---|
-| `sontdesmanageurs` | Chef : ingénieur, médecin, appel de renfort |
-| `sontdesexpertcoms` | Opérateur radio : appel de renfort |
-| `sontdesmedecins` | Médecin |
-| `sontdesingenieurs` | Ingénieur et démineur |
-| `sontdespilotes`, `sontdescontractor` | Rien pour l'instant |
-
-# 3. Écrire la mission
-
-## Avec le générateur (le plus simple)
-
-Double-cliquez sur `generateur\generateur-hds-ops.html` et ouvrez-le avec **Chrome** ou **Edge**.
-
-1. **Ouvrir ma mission** : choisissez le dossier qui contient `mes-reglages.sqf`.
-2. Remplissez les formulaires (l'onglet **Joueurs** règle `mes-reglages.sqf`).
-3. **Enregistrer** : le fichier de l'onglet affiché est écrit. L'ancien est copié dans `sauvegardes\`.
-
-Avec un autre navigateur, ou avec la [version en ligne](https://claude.ai/artifact/BrrYeF6fkgeWMrUgdY3SXa), copiez le code et collez-le dans le fichier.
-
-## À la main
-
-Le scénario s'écrit dans **`hdssystem\init-scenario.sqf`**. C'est votre journal de bord : il déroule votre mission. Remplacez tout son contenu.
-
-**Exemple d'une mission publique** (5 missions à la suite, faction au hasard, civils) :
-
-```sqf
-//initialisation du contexte de mission
-[8, -1, true, 500, 500, 1200, 250] spawn fnc_hds_vie_civile;   // civils et trafic
-[3, west] call fnc_renfort_init;       // [nombre d'appels de renfort, camp]
-[0, 0, 10] call fnc_scenario_init;
-
-//[rayon, faction, nombre de missions, difficulté, types de lieux, civils, faction au hasard, nombre de tâches]
-[500, 0, 5, 1, ["NameVillage","NameLocal"], true, true, 1] spawn fnc_hds_missions;
-```
-
-**Exemple d'un scénario privé** (une zone ennemie, des otages à ramener, puis une contre-attaque) :
-
-```sqf
-//initialisation du contexte de mission
-[8, -1, true, 500, 500, 1200, 250] spawn fnc_hds_vie_civile;
-[3, west] call fnc_renfort_init;
-[0, 0, 10] call fnc_scenario_init;
-
-//la zone est surveillée, puis occupée
-[[4506.92,5729.59,0], 500, 6, 3, 5] spawn fnc_tactique_plannification;
-[[4506.92,5729.59,0], 1, 6, 500, false] spawn fnc_hds_occupations;
-
-//mission d'extraction : otage_0 et otage_1 sont posés dans l'éditeur
-[[4506.92,5729.59,0], [4847.85,4598.72,0], [otage_0,otage_1], "Pilotes de l'IDAP", "Trouver et libérer les pilotes de l'IDAP", 50, false] spawn fnc_scenario_otage;
-
-//on attend la fin de la tâche
-waituntil {tache_scenario >= 1};
-
-//contre-attaque ennemie
-[[4502.1,5681.85,0], 2, 5, 700, 6, false] spawn fnc_tactique_contreattaque;
-```
-
-Les positions de ces exemples sont sur Stratis : mettez les vôtres.
-
-**Factions :** `0` CSAT, `1` AAF, `3` FIA, `4` Boko Haram, `5` Russes, `6` Afghans, `7` État islamique (`4`, `6`, `7` demandent Project OPFOR, `5` demande RHS). Vous pouvez aussi écrire le nom d'une faction installée, par exemple `"rhs_faction_vdv"`.
-
-# En jeu : le PC de mission
-
-Sur l'objet listé dans `sontdesconsolesdemission` :
-
-| Action | Ce qu'elle fait |
-|---|---|
-| **Générer une mission** | Ouvre la carte : lieu, ennemi, rayon, difficulté, puis les tâches (4 au plus), chacune avec son emplacement si vous voulez. Jusqu'à 5 missions en même temps. |
-| **Nettoyer la mission en cours** | Débloque une mission qui ne peut plus être finie. |
-| **HDS — Outils admin** | Pour les administrateurs. |
-
-L'appel de **renfort allié** se fait sur le poste de communication, ou depuis le menu du chef de groupe et de l'opérateur radio.
-
-***
-
-Un souci ? Voir [Dépannage](Depannage).
-</script>
-<script type="text/markdown" id="md-depannage">
-# Dépannage
-
-| Ce que vous voyez | À vérifier |
-|---|---|
-| Aucune mission ne se lance | **CBA_A3** est activé, sur le serveur et chez les joueurs |
-| Un joueur n'a pas ses capacités | Son nom de variable dans l'éditeur, écrit **entre guillemets** dans `mes-reglages.sqf` |
-| Un arsenal, un lieu de soins ou le PC ne fait rien | Le nom de l'objet, écrit **sans guillemets** |
-| Un otage ramené ne valide pas la mission | Le marqueur de base porte bien le nom écrit dans `hdsnombase` |
-| Une mission ne se termine pas | Sur le PC : **Nettoyer la mission en cours** |
-| Une autre faction que celle demandée apparaît | Son mod n'est pas chargé : le script prend une faction du même camp |
-| Pas de console de debug en jeu | Mettez votre UID Steam dans `enableDebugConsole` (fichier `description.ext`) |
-
-## Voir ce qui se passe
-
-- **En jeu :** Échap → Options → Options des addons → **HDS** (mode debug, journal, civils, trafic).
-- **Copier le journal :** Échap → **HDS — Outils admin** (administrateurs).
-
-Retour à l'[accueil](Home).
-</script>
 <script>
 'use strict';
 /* ====== Logique pure du générateur hds-ops (aucun accès au DOM) ====== */
@@ -4156,60 +3859,6 @@ function showWiki(on) {
   if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* Les pages de wiki\ sont recopiées telles quelles plus haut. Ce petit
-   lecteur ne connaît que ce qu'elles emploient : titres, listes, tableaux,
-   code, gras et liens. */
-function rendreMd(source) {
-  const echapper = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const texte = (s) => echapper(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, nom, cible) => /^https?:/.test(cible)
-      ? `<a href="${cible}" target="_blank" rel="noopener">${nom}</a>`
-      : `<button type="button" class="link" data-page="${cible}">${nom}</button>`);
-  const cellules = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
-  const PUCE = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
-  const lignes = source.replace(/\r/g, '').split('\n');
-  const html = [];
-  let i = 0;
-
-  const liste = () => {
-    const [, retrait, signe] = lignes[i].match(PUCE);
-    const balise = /\d/.test(signe) ? 'ol' : 'ul';
-    const items = [];
-    for (let m; i < lignes.length && (m = lignes[i].match(PUCE)); ) {
-      if (m[1].length < retrait.length) break;
-      if (m[1].length > retrait.length) items[items.length - 1] += liste();
-      else { items.push(texte(m[3])); i++; }
-    }
-    return `<${balise}>${items.map((x) => `<li>${x}</li>`).join('')}</${balise}>`;
-  };
-
-  while (i < lignes.length) {
-    const l = lignes[i];
-    const titre = l.match(/^(#{1,3})\s+(.*)$/);
-    if (!l.trim()) i++;
-    else if (l.startsWith('```')) {
-      const code = [];
-      for (i++; i < lignes.length && !lignes[i].startsWith('```'); i++) code.push(lignes[i]);
-      i++;
-      html.push(`<pre><code>${echapper(code.join('\n'))}</code></pre>`);
-    } else if (/^(\*\*\*|---)\s*$/.test(l)) { html.push('<hr>'); i++; }
-    else if (titre) { const n = titre[1].length === 1 ? 3 : 4; html.push(`<h${n}>${texte(titre[2])}</h${n}>`); i++; }
-    else if (l.startsWith('|')) {
-      const rangs = [];
-      for (; i < lignes.length && lignes[i].startsWith('|'); i++) rangs.push(cellules(lignes[i]));
-      const rang = (r, c) => `<tr>${r.map((x) => `<${c}>${texte(x)}</${c}>`).join('')}</tr>`;
-      html.push(`<div class="md-t"><table><thead>${rang(rangs[0], 'th')}</thead><tbody>${rangs.slice(2).map((r) => rang(r, 'td')).join('')}</tbody></table></div>`);
-    } else if (PUCE.test(l)) html.push(liste());
-    else {
-      const bloc = [l];
-      for (i++; i < lignes.length && lignes[i].trim() && !/^(#|\||```|\*\*\*)/.test(lignes[i]) && !PUCE.test(lignes[i]); i++) bloc.push(lignes[i]);
-      html.push(`<p>${texte(bloc.join(' '))}</p>`);
-    }
-  }
-  return html.join('\n');
-}
 const WK_PAGES = { script: ['wkTabScript', 'wkScript'], depan: ['wkTabDepan', 'wkDepan'], gen: ['wkTabGen', 'wkGen'] };
 function setWiki(page) {
   for (const [nom, [onglet, vue]] of Object.entries(WK_PAGES)) {
@@ -4532,13 +4181,11 @@ function bindAll() {
   $('wikiBtn').addEventListener('click', () => showWiki($('paneWiki').hidden));
   $('themeBtn').addEventListener('click', basculeTheme);
   $('goWiki').addEventListener('click', () => { showWiki(true); setWiki('script'); });
-  $('wkScript').innerHTML = rendreMd($('md-script').textContent);
-  $('wkDepan').innerHTML = rendreMd($('md-depannage').textContent);
   for (const nom of Object.keys(WK_PAGES)) $(WK_PAGES[nom][0]).addEventListener('click', () => setWiki(nom));
   $('paneWiki').addEventListener('click', (e) => {
     const lien = e.target.closest('[data-page]');
     if (!lien) return;
-    setWiki(lien.dataset.page === 'Depannage' ? 'depan' : 'script');
+    setWiki(lien.dataset.page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('tabClair').addEventListener('click', () => setTab('clair'));
