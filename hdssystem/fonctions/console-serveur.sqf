@@ -5,6 +5,9 @@
  * Chargé par hdssystem\modules\missions\h-init.sqf.
  */
 
+// Missions lancées depuis le PC pouvant tourner en même temps.
+hds_console_missions_max = 5;
+
 hds_fnc_consoleMessage = {
     params ["_joueur", "_texte"];
     [_texte] remoteExec ["hint", _joueur];
@@ -48,9 +51,10 @@ hds_fnc_consoleDonnees = {
     private _enCours = hds_missions_actives apply {
         [
             format [
-                "%1, case %2",
-                ["Auto", "PC"] select ((_x get "origine") == "console"),
-                mapGridPosition (_x get "pos")
+                "Mission %1, case %2%3",
+                _x get "rang",
+                mapGridPosition (_x get "pos"),
+                [" (auto)", ""] select ((_x get "origine") == "console")
             ],
             _x get "numero"
         ]
@@ -71,24 +75,19 @@ hds_fnc_consoleLancer = {
         ["_faction",    "",    [""]],
         ["_rayon",      700,   [0]],
         ["_difficulte", 2,     [0]],
-        ["_objectif",   "",    [""]],
-        ["_nbTaches",   1,     [0]],
         ["_civils",     true,  [true]],
         ["_renforts",   true,  [true]],
-        ["_nbMissions", 1,     [0]],
         ["_lieux",      [],    [[]]],
-        ["_zoneObjet",  [],    [[]]]
+        ["_taches",     [],    [[]]]
     ];
 
-    // Une seule série lancée depuis le PC à la fois.
-    if (!isNil "hds_console_script" && { !scriptDone hds_console_script }) exitWith {
-        [_joueur, "Une mission du PC est déjà en cours. Nettoie-la d'abord."] call hds_fnc_consoleMessage;
+    if ({ (_x get "origine") == "console" } count hds_missions_actives >= hds_console_missions_max) exitWith {
+        [_joueur, format ["%1 missions du PC tournent déjà. Nettoies-en une.", hds_console_missions_max]]
+            call hds_fnc_consoleMessage;
     };
 
     _rayon      = (_rayon max 100) min 2000;
     _difficulte = (_difficulte max 1) min 4;
-    _nbTaches   = ((round _nbTaches) max 1) min 4;
-    _nbMissions = ((round _nbMissions) max 1) min 10;
 
     _lieux = _lieux arrayIntersect ["NameCity", "NameVillage", "NameLocal", "Name", "Strategic"];
     if (_lieux isEqualTo []) then { _lieux = ["NameCity", "NameVillage", "NameLocal"] };
@@ -107,32 +106,42 @@ hds_fnc_consoleLancer = {
         if (_position distance2D (getMarkerPos (hdsnombase select 0)) < (_rayon + 300)) then {
             _refus = "Trop près de la base.";
         };
-        if (hds_missions_actives findIf { _position distance2D (_x get "pos") < (_rayon * 2) } >= 0) then {
+        // Deux cercles ne se chevauchent pas.
+        if (hds_missions_actives findIf { _position distance2D (_x get "pos") < (_rayon + (_x get "rayon")) } >= 0) then {
             _refus = "Trop près d'une mission en cours.";
         };
     };
-    if (_refus == "" && { !(_zoneObjet isEqualTo []) }) then {
-        if (
-            _position isEqualTo []
-            || { !(_objectif in hds_console_placables) }
-            || { _zoneObjet distance2D _position > _rayon }
-            || { surfaceIsWater _zoneObjet }
-        ) then { _refus = "L'emplacement doit être dans le cercle de la mission, sur la terre ferme." };
-    };
+    // Chaque tâche : [type, emplacement]. On ne garde que ce qu'on connaît.
+    private _types = hds_console_objectifs apply { _x select 1 };
+    private _liste = [];
+    {
+        _x params [["_type", "", [""]], ["_ou", [], [[]]]];
+        if !(_type in _types) then { _type = "" };
+        if (_refus == "" && { !(_ou isEqualTo []) }) then {
+            if (
+                _position isEqualTo []
+                || { !(_type in hds_console_placables) }
+                || { _ou distance2D _position > _rayon }
+                || { surfaceIsWater _ou }
+            ) then { _refus = "Un emplacement doit être dans le cercle de la mission, sur la terre ferme." };
+        };
+        _liste pushBack [_type, _ou];
+    } forEach (_taches select [0, hds_console_taches_max]);
+    if (_liste isEqualTo []) then { _liste = [["", []]] };
     if (_refus != "") exitWith { [_joueur, _refus] call hds_fnc_consoleMessage };
 
     private _ennemi = if (_faction isEqualTo "") then { east } else { _faction };
 
-    hds_console_script = [
-        _rayon, _ennemi, _nbMissions, _difficulte, _lieux, _civils, _faction isEqualTo "",
-        _nbTaches, _position, _objectif, _renforts, "console", _zoneObjet
+    [
+        _rayon, _ennemi, 1, _difficulte, _lieux, _civils, _faction isEqualTo "",
+        count _liste, _position, _liste, _renforts, "console"
     ] spawn fnc_hds_missions;
 
     [format ["%1 : %2 lance une mission", hdsversion, name _joueur]] remoteExecCall ["systemChat", 0];
 };
 
-// Déblocage manuel : supprime les tâches, nettoie le secteur et passe à
-// la mission suivante s'il y en a une.
+// Déblocage manuel : supprime les tâches et nettoie le secteur. Une
+// chaîne automatique passe alors à la mission suivante.
 // _numero : la mission choisie dans la fenêtre ; -1 depuis l'action de
 // l'objet, qui n'agit que s'il n'y a aucun doute sur la mission visée.
 hds_fnc_consoleNettoyer = {
@@ -154,6 +163,8 @@ hds_fnc_consoleNettoyer = {
         [_joueur, "Cette mission est déjà terminée."] call hds_fnc_consoleMessage;
     };
 
-    (hds_missions_actives select _i) set ["debloquer", true];
-    [format ["%1 : mission nettoyée par %2", hdsversion, name _joueur]] remoteExecCall ["systemChat", 0];
+    private _mission = hds_missions_actives select _i;
+    _mission set ["debloquer", true];
+    [format ["%1 : mission %2 nettoyée par %3", hdsversion, _mission get "rang", name _joueur]]
+        remoteExecCall ["systemChat", 0];
 };

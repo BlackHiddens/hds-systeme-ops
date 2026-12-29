@@ -31,7 +31,7 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 
 ## PC de mission
 
-`ui/console-mission.sqf` (client, contrôles créés par `ctrlCreate`) envoie au serveur (`fonctions/console-serveur.sqf`), qui revérifie tout.
+`ui/console-mission.sqf` (client, contrôles créés par `ctrlCreate`) envoie au serveur (`fonctions/console-serveur.sqf`), qui revérifie tout. Un « Lancer » crée une seule mission, décrite par sa liste de tâches `[type, emplacement]` ; plusieurs missions du PC peuvent tourner en même temps.
 
 ## Générateur
 

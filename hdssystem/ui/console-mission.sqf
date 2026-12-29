@@ -20,6 +20,23 @@ hds_console_placables = createHashMapFromArray [
 // Rayon de la zone où tombe l'élément placé (m).
 hds_rayon_objet = 50;
 
+// Les objectifs proposés : [libellé, type].
+hds_console_objectifs = [
+    ["Au hasard", ""],
+    ["Libérer un otage", "otage"],
+    ["Éliminer une cible", "hvt"],
+    ["Détruire une cache d'armes", "cache"],
+    ["Détruire la logistique", "logistique"],
+    ["Couper les communications", "communication"],
+    ["Récupérer des renseignements", "renseignements"],
+    ["Pirater un terminal", "piratage"],
+    ["Arrêter une cible", "arrestation"],
+    ["Capturer et tenir", "tenir"],
+    ["Sécuriser la zone", "securiser"]
+];
+// Nombre de tâches qu'une mission du PC peut porter.
+hds_console_taches_max = 4;
+
 hds_fnc_consoleInstaller = {
     params [["_objets", []]];
     if !(hasInterface) exitWith {};
@@ -63,6 +80,102 @@ hds_fnc_consoleValeur = {
     (_c getVariable "hds_valeurs") select (lbCurSel _c)
 };
 
+// La fenêtre garde ses tâches dans "hds_taches" : une [type, emplacement]
+// par tâche, [] pour « au hasard ». "hds_courante" est la ligne choisie.
+hds_fnc_consoleTache = {
+    params ["_d"];
+    (_d getVariable "hds_taches") select (_d getVariable "hds_courante")
+};
+
+// Un cercle jaune numéroté par tâche placée.
+hds_fnc_consoleMarqueurs = {
+    params ["_d"];
+    private _taches = _d getVariable ["hds_taches", []];
+    for "_i" from 0 to (hds_console_taches_max - 1) do {
+        private _cercle = format ["hds_console_objet_%1", _i];
+        private _numero = _cercle + "_num";
+        deleteMarkerLocal _cercle;
+        deleteMarkerLocal _numero;
+
+        private _pos = (_taches param [_i, ["", []]]) select 1;
+        if !(_pos isEqualTo []) then {
+            createMarkerLocal [_cercle, _pos];
+            _cercle setMarkerShapeLocal "ELLIPSE";
+            _cercle setMarkerSizeLocal [hds_rayon_objet, hds_rayon_objet];
+            _cercle setMarkerColorLocal "ColorYellow";
+            _cercle setMarkerAlphaLocal 0.9;
+
+            createMarkerLocal [_numero, _pos];
+            _numero setMarkerTypeLocal "mil_dot";
+            _numero setMarkerColorLocal "ColorBlack";
+            _numero setMarkerTextLocal format ["Tâche %1", _i + 1];
+        };
+    };
+};
+
+// Accorde la liste de choix et le bouton « Placer » à la tâche choisie.
+hds_fnc_consoleChoix = {
+    params ["_d"];
+    ([_d] call hds_fnc_consoleTache) params ["_type", "_pos"];
+    (_d getVariable "hds_type") lbSetCurSel (hds_console_objectifs findIf { (_x select 1) == _type });
+
+    // Le libellé du bouton dit ce qu'on place.
+    private _bouton = _d getVariable "hds_placer";
+    private _nom = hds_console_placables getOrDefault [_type, ""];
+    _bouton ctrlShow (_nom != "");
+    _bouton ctrlSetText (switch (true) do {
+        case (_d getVariable ["hds_placement", false]): { "Annuler" };
+        case !(_pos isEqualTo []): { "Remettre au hasard" };
+        default { format ["Placer %1", _nom] };
+    });
+};
+
+// Redessine la liste des tâches et tout ce qui en dépend.
+hds_fnc_consoleRafraichir = {
+    params ["_d"];
+    private _liste = _d getVariable "hds_liste_taches";
+    lbClear _liste;
+    {
+        _x params ["_type", "_pos"];
+        private _nom = (hds_console_objectifs select (hds_console_objectifs findIf { (_x select 1) == _type })) select 0;
+        _liste lbAdd format ["%1. %2%3", _forEachIndex + 1, _nom, ["  (placée)", ""] select (_pos isEqualTo [])];
+    } forEach (_d getVariable "hds_taches");
+    _liste lbSetCurSel (_d getVariable "hds_courante");
+
+    [_d] call hds_fnc_consoleChoix;
+    [_d] call hds_fnc_consoleMarqueurs;
+};
+
+// Une autre tâche devient la tâche courante.
+hds_fnc_consoleAller = {
+    params ["_d", "_i"];
+    _d setVariable ["hds_courante", _i];
+    _d setVariable ["hds_placement", false];
+    [_d] call hds_fnc_consoleRafraichir;
+};
+
+hds_fnc_consoleAjouter = {
+    params ["_d"];
+    private _taches = _d getVariable "hds_taches";
+    if (count _taches >= hds_console_taches_max) exitWith {
+        (_d getVariable "hds_etat") ctrlSetText format ["%1 tâches au maximum.", hds_console_taches_max];
+    };
+    _taches pushBack ["", []];
+    [_d, count _taches - 1] call hds_fnc_consoleAller;
+    (_d getVariable "hds_etat") ctrlSetText format ["Tâche %1 : choisis son objectif.", count _taches];
+};
+
+hds_fnc_consoleRetirer = {
+    params ["_d"];
+    private _taches = _d getVariable "hds_taches";
+    if (count _taches < 2) exitWith {
+        (_d getVariable "hds_etat") ctrlSetText "Il faut au moins une tâche.";
+    };
+    private _i = _d getVariable "hds_courante";
+    _taches deleteAt _i;
+    [_d, _i min (count _taches - 1)] call hds_fnc_consoleAller;
+};
+
 // Pose (ou retire) le lieu de la mission. [] : lieu au hasard.
 hds_fnc_consoleLieu = {
     params ["_d", "_pos"];
@@ -70,11 +183,15 @@ hds_fnc_consoleLieu = {
     _d setVariable ["hds_position", _pos];
     private _rayon = [_d, 1] call hds_fnc_consoleValeur;
 
-    // L'élément placé n'a de sens que dans le cercle.
-    private _objet = _d getVariable ["hds_objet", []];
-    if (_pos isEqualTo [] || { !(_objet isEqualTo []) && { _objet distance2D _pos > _rayon } }) then {
-        [_d, []] call hds_fnc_consoleObjet;
-    };
+    // Un élément placé n'a de sens que dans le cercle.
+    {
+        private _ou = _x select 1;
+        if (!(_ou isEqualTo []) && { _pos isEqualTo [] || { _ou distance2D _pos > _rayon } }) then {
+            _x set [1, []];
+        };
+    } forEach (_d getVariable "hds_taches");
+    if (_pos isEqualTo []) then { _d setVariable ["hds_placement", false] };
+    [_d] call hds_fnc_consoleRafraichir;
 
     private _etat = _d getVariable "hds_etat";
     if (_pos isEqualTo []) exitWith {
@@ -90,43 +207,16 @@ hds_fnc_consoleLieu = {
     _etat ctrlSetText format ["Lieu choisi : %1", mapGridPosition _pos];
 };
 
-// Pose (ou retire) l'élément de l'objectif. [] : au hasard.
-hds_fnc_consoleObjet = {
-    params ["_d", "_pos"];
-    deleteMarkerLocal "hds_console_objet";
-    _d setVariable ["hds_objet", _pos];
-    _d setVariable ["hds_placement", false];
-
-    if !(_pos isEqualTo []) then {
-        private _m = createMarkerLocal ["hds_console_objet", _pos];
-        _m setMarkerShapeLocal "ELLIPSE";
-        _m setMarkerSizeLocal [hds_rayon_objet, hds_rayon_objet];
-        _m setMarkerColorLocal "ColorYellow";
-        _m setMarkerAlphaLocal 0.9;
-    };
-    [_d] call hds_fnc_consoleBouton;
-};
-
-// Le bouton suit l'objectif : son libellé dit ce qu'on place.
-hds_fnc_consoleBouton = {
-    params ["_d"];
-    private _bouton = _d getVariable "hds_placer";
-    private _nom = hds_console_placables getOrDefault [[_d, 3] call hds_fnc_consoleValeur, ""];
-    _bouton ctrlShow (_nom != "");
-    _bouton ctrlSetText (switch (true) do {
-        case (_d getVariable ["hds_placement", false]): { "Annuler" };
-        case !((_d getVariable ["hds_objet", []]) isEqualTo []): { "Remettre au hasard" };
-        default { format ["Placer %1", _nom] };
-    });
-};
-
-// Clic sur le bouton « Placer… ».
+// Clic sur le bouton « Placer… », pour la tâche courante.
 hds_fnc_consolePlacer = {
     params ["_d"];
     private _etat = _d getVariable "hds_etat";
+    private _tache = [_d] call hds_fnc_consoleTache;
 
-    if (_d getVariable ["hds_placement", false] || { !((_d getVariable ["hds_objet", []]) isEqualTo []) }) exitWith {
-        [_d, []] call hds_fnc_consoleObjet;
+    if (_d getVariable ["hds_placement", false] || { !((_tache select 1) isEqualTo []) }) exitWith {
+        _tache set [1, []];
+        _d setVariable ["hds_placement", false];
+        [_d] call hds_fnc_consoleRafraichir;
         _etat ctrlSetText "Placement au hasard.";
     };
 
@@ -136,7 +226,7 @@ hds_fnc_consolePlacer = {
     };
 
     _d setVariable ["hds_placement", true];
-    [_d] call hds_fnc_consoleBouton;
+    [_d] call hds_fnc_consoleChoix;
     _etat ctrlSetText "Clique dans le cercle rouge (molette pour zoomer).";
 
     // On zoome sur la mission : 50 m ne se voient pas de loin.
@@ -157,10 +247,13 @@ hds_fnc_consoleClic = {
     };
     if (surfaceIsWater _pos) exitWith { _etat ctrlSetText "C'est dans l'eau." };
 
-    [_d, _pos] call hds_fnc_consoleObjet;
+    private _tache = [_d] call hds_fnc_consoleTache;
+    _tache set [1, _pos];
+    _d setVariable ["hds_placement", false];
+    [_d] call hds_fnc_consoleRafraichir;
 
     // Dire tout de suite s'il y a un bâtiment pour l'accueillir.
-    private _dehors = ([_d, 3] call hds_fnc_consoleValeur) in ["communication", "logistique"];
+    private _dehors = (_tache select 0) in ["communication", "logistique"];
     private _batiment = (nearestObjects [_pos, ["House"], hds_rayon_objet])
         findIf { !((_x buildingPos -1) isEqualTo []) } >= 0;
     _etat ctrlSetText (
@@ -173,12 +266,12 @@ hds_fnc_consoleValider = {
     private _v = (_d getVariable "hds_combos") apply {
         (_x getVariable "hds_valeurs") select (lbCurSel _x)
     };
-    _v params ["_faction", "_rayon", "_difficulte", "_objectif", "_nbTaches", "_civils", "_renforts", "_nbMissions", "_lieux"];
+    _v params ["_faction", "_rayon", "_difficulte", "_civils", "_renforts", "_lieux"];
 
     [player, [
         _d getVariable ["hds_position", []],
-        _faction, _rayon, _difficulte, _objectif, _nbTaches, _civils, _renforts, _nbMissions, _lieux,
-        _d getVariable ["hds_objet", []]
+        _faction, _rayon, _difficulte, _civils, _renforts, _lieux,
+        _d getVariable "hds_taches"
     ]] remoteExecCall ["hds_fnc_consoleLancer", 2];
 
     _d closeDisplay 1;
@@ -192,7 +285,7 @@ hds_fnc_consoleAfficher = {
     if (isNull _d) exitWith {};
 
     private _w = safeZoneW * 0.72;
-    private _h = safeZoneH * 0.66;
+    private _h = safeZoneH * 0.74;
     private _x0 = safeZoneX + (safeZoneW - _w) / 2;
     private _y0 = safeZoneY + (safeZoneH - _h) / 2;
     private _ligne = safeZoneH * 0.032;
@@ -248,29 +341,8 @@ hds_fnc_consoleAfficher = {
     ["Ennemi", [["Au hasard", ""]] + _factions, 0] call _fnReglage;
     private _comboRayon = ["Rayon", [["100 m", 100], ["200 m", 200], ["300 m", 300], ["500 m", 500], ["700 m", 700], ["1000 m", 1000], ["1500 m", 1500]], 4] call _fnReglage;
     ["Difficulté", [["Faible", 1], ["Normale", 2], ["Forte", 3], ["Très forte", 4]], 1] call _fnReglage;
-    private _comboObjectif = ["Objectif", [
-        ["Au hasard", ""],
-        ["Libérer un otage", "otage"],
-        ["Éliminer une cible", "hvt"],
-        ["Détruire une cache d'armes", "cache"],
-        ["Détruire la logistique", "logistique"],
-        ["Couper les communications", "communication"],
-        ["Récupérer des renseignements", "renseignements"],
-        ["Pirater un terminal", "piratage"],
-        ["Arrêter une cible", "arrestation"],
-        ["Capturer et tenir", "tenir"],
-        ["Sécuriser la zone", "securiser"]
-    ], 0] call _fnReglage;
-
-    // « Placer… » : visible seulement si l'objectif a quelque chose à placer.
-    private _placer = ["RscButton", [_px + _wPanneau * 0.42, _py, _wPanneau * 0.55, _ligne], "Placer"] call _fnCtrl;
-    _d setVariable ["hds_placer", _placer];
-    _py = _py + _ligne * 1.3;
-
-    ["Nb d'objectifs", [["1", 1], ["2", 2], ["3", 3], ["4", 4]], 0] call _fnReglage;
     ["Civils", [["Oui", true], ["Non", false]], 0] call _fnReglage;
     ["Renforts ennemis", [["Oui", true], ["Non", false]], 0] call _fnReglage;
-    ["Missions à la suite", [["1", 1], ["2", 2], ["3", 3], ["5", 5], ["10", 10]], 0] call _fnReglage;
     ["Lieux au hasard", [
         ["Villes et villages", ["NameCity", "NameVillage"]],
         ["Villes, villages, lieux-dits", ["NameCity", "NameVillage", "NameLocal"]],
@@ -280,17 +352,45 @@ hds_fnc_consoleAfficher = {
 
     _d setVariable ["hds_combos", _combos];
 
+    // ─── Les tâches de la mission ───
+    private _wp = _wPanneau * 0.97;
+    private _wDemi = (_wp - _marge) / 2;
+
+    ["RscText", [_px, _py, _wp, _ligne], "Tâches"] call _fnCtrl;
+    _py = _py + _ligne * 1.1;
+
+    private _listeTaches = ["RscListbox", [_px, _py, _wp, _ligne * 3.8]] call _fnCtrl;
+    _listeTaches ctrlSetBackgroundColor [0, 0, 0, 0.5];
+    _py = _py + _ligne * 4.1;
+
+    // Objectif de la tâche sélectionnée.
+    private _comboType = ["RscCombo", [_px, _py, _wp, _ligne]] call _fnCtrl;
+    { _comboType lbAdd (_x select 0) } forEach hds_console_objectifs;
+    _py = _py + _ligne * 1.3;
+
+    private _ajouter = ["RscButton", [_px, _py, _wDemi, _ligne], "Ajouter une tâche"] call _fnCtrl;
+    private _retirer = ["RscButton", [_px + _wDemi + _marge, _py, _wDemi, _ligne], "Retirer"] call _fnCtrl;
+    _py = _py + _ligne * 1.3;
+
+    // « Placer… » : visible seulement si l'objectif a quelque chose à placer.
+    private _placer = ["RscButton", [_px, _py, _wp, _ligne], "Placer"] call _fnCtrl;
+    _py = _py + _ligne * 1.6;
+
+    _d setVariable ["hds_liste_taches", _listeTaches];
+    _d setVariable ["hds_type", _comboType];
+    _d setVariable ["hds_placer", _placer];
+    _d setVariable ["hds_taches", [["", []]]];
+    _d setVariable ["hds_courante", 0];
+
     // ─── Missions en cours : on choisit laquelle nettoyer ───
     if !(_enCours isEqualTo []) then {
-        ["RscText", [_px, _py, _wPanneau * 0.42, _ligne], "En cours"] call _fnCtrl;
-        private _liste = ["RscCombo", [_px + _wPanneau * 0.42, _py, _wPanneau * 0.55, _ligne]] call _fnCtrl;
+        private _liste = ["RscCombo", [_px, _py, _wp * 0.64, _ligne]] call _fnCtrl;
         { _liste lbAdd (_x select 0) } forEach _enCours;
         _liste setVariable ["hds_valeurs", _enCours apply { _x select 1 }];
         _liste lbSetCurSel 0;
         _d setVariable ["hds_liste", _liste];
-        _py = _py + _ligne * 1.3;
 
-        private _nettoyer = ["RscButton", [_px + _wPanneau * 0.42, _py, _wPanneau * 0.55, _ligne], "Nettoyer"] call _fnCtrl;
+        private _nettoyer = ["RscButton", [_px + _wp * 0.64 + _marge, _py, _wp * 0.36 - _marge, _ligne], "Nettoyer"] call _fnCtrl;
         _nettoyer ctrlAddEventHandler ["ButtonClick", {
             private _d = ctrlParent (_this select 0);
             private _liste = _d getVariable "hds_liste";
@@ -332,15 +432,37 @@ hds_fnc_consoleAfficher = {
     }];
 
     _placer ctrlAddEventHandler ["ButtonClick", { [ctrlParent (_this select 0)] call hds_fnc_consolePlacer }];
+    _ajouter ctrlAddEventHandler ["ButtonClick", { [ctrlParent (_this select 0)] call hds_fnc_consoleAjouter }];
+    _retirer ctrlAddEventHandler ["ButtonClick", { [ctrlParent (_this select 0)] call hds_fnc_consoleRetirer }];
 
-    // Changer d'objectif annule ce qu'on avait placé.
-    _comboObjectif ctrlAddEventHandler ["LBSelChanged", {
-        [ctrlParent (_this select 0), []] call hds_fnc_consoleObjet;
+    // Redessiner la liste relance ces évènements : sans changement réel,
+    // ils ne font rien.
+    _listeTaches ctrlAddEventHandler ["LBSelChanged", {
+        params ["_ctrl", "_i"];
+        private _d = ctrlParent _ctrl;
+        if (_i < 0 || { _i == (_d getVariable "hds_courante") }) exitWith {};
+        [_d, _i] call hds_fnc_consoleAller;
+    }];
+    _comboType ctrlAddEventHandler ["LBSelChanged", {
+        params ["_ctrl", "_i"];
+        private _d = ctrlParent _ctrl;
+        if (_i < 0) exitWith {};
+        private _type = (hds_console_objectifs select _i) select 1;
+        private _tache = [_d] call hds_fnc_consoleTache;
+        if (_type == (_tache select 0)) exitWith {};
+        // Un autre objectif : l'emplacement ne vaut plus.
+        _tache set [0, _type];
+        _tache set [1, []];
+        _d setVariable ["hds_placement", false];
+        [_d] call hds_fnc_consoleRafraichir;
     }];
 
     _d displayAddEventHandler ["Unload", {
         deleteMarkerLocal "hds_console_choix";
-        deleteMarkerLocal "hds_console_objet";
+        for "_i" from 0 to (hds_console_taches_max - 1) do {
+            deleteMarkerLocal (format ["hds_console_objet_%1", _i]);
+            deleteMarkerLocal (format ["hds_console_objet_%1_num", _i]);
+        };
     }];
 
     [_d, []] call hds_fnc_consoleLieu;

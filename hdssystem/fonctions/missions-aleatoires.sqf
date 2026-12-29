@@ -20,11 +20,11 @@
  * 7 : <NUMBER>             nombre de tâches par mission
  * --- facultatifs, utilisés par le PC de mission ---
  * 8 : <ARRAY>              position de la première mission ([] : au hasard)
- * 9 : <STRING>             type d'objectif ("" : au hasard)
+ * 9 : <ARRAY>              tâches décrites : [[type, emplacement], ...]
+ *                          type "" et emplacement [] : au hasard. Liste
+ *                          vide : <7> tâches au hasard
  * 10: <BOOL>               renforts ennemis ?
  * 11: <STRING>             origine : "auto" ou "console"
- * 12: <ARRAY>              emplacement choisi pour le tout premier
- *                          objectif ([] : au hasard)
  *
  * À lancer avec spawn :
  *   [700, 0, 2, 1, ["NameCity","NameLocal","NameVillage"], true, false, 3]
@@ -43,10 +43,9 @@ params [
     ["_factionAleatoire", false],
     ["_nbTaches",         1],
     ["_positionChoisie",  []],
-    ["_typeObjectif",     ""],
+    ["_taches",           []],
     ["_renforts",         true],
-    ["_origine",          "auto"],
-    ["_zoneObjet",        []]
+    ["_origine",          "auto"]
 ];
 
 if (!canSuspend) exitWith {
@@ -56,6 +55,10 @@ if (!canSuspend) exitWith {
 // pointdevehicule est normalement posé par fnc_scenario_init, mais une
 // mission écrite à la main peut s'en passer.
 if (isNil "pointdevehicule") then { pointdevehicule = 0; publicVariable "pointdevehicule"; };
+
+if (_taches isEqualTo []) then {
+    for "_i" from 1 to _nbTaches do { _taches pushBack ["", []] };
+};
 
 // ─── Lieux candidats ───
 private _localisations = nearestLocations [
@@ -80,7 +83,7 @@ if (_localisations isEqualTo [] && { _positionChoisie isEqualTo [] }) exitWith {
 
 ["INFO", "MISSIONS", format [
     "%1 mission(s) a enchainer, %2 tache(s) chacune, rayon %3 m, %4 lieu(x) candidat(s)",
-    _nbMissions, _nbTaches, _rayon, count _localisations
+    _nbMissions, count _taches, _rayon, count _localisations
 ]] call hds_fnc_log;
 
 private _restantes = _nbMissions;
@@ -88,8 +91,12 @@ private _premiere  = true;
 
 while { _restantes > 0 } do {
 
-    waitUntil { sleep 1; !(allPlayers isEqualTo []) };
-    sleep 10;
+    // Au démarrage, on laisse la partie s'installer. Depuis le PC, un
+    // joueur attend : la mission est inscrite tout de suite.
+    if (_origine != "console") then {
+        waitUntil { sleep 1; !(allPlayers isEqualTo []) };
+        sleep 10;
+    };
 
     // La position choisie sert à la première mission ; les suivantes
     // tirent un lieu, sauf s'il n'y en a aucun du type demandé.
@@ -97,10 +104,16 @@ while { _restantes > 0 } do {
     if (!(_positionChoisie isEqualTo []) && { _premiere || { _localisations isEqualTo [] } }) then {
         _lieu = [_positionChoisie select 0, _positionChoisie select 1, 0];
     } else {
-        _lieu = locationPosition (selectRandom _localisations);
+        // De préférence à l'écart des missions déjà en cours.
+        private _libres = _localisations select {
+            private _p = locationPosition _x;
+            hds_missions_actives findIf { _p distance2D (_x get "pos") < (_rayon + (_x get "rayon")) } < 0
+        };
+        if (_libres isEqualTo []) then { _libres = _localisations };
+        _lieu = locationPosition (selectRandom _libres);
     };
-    // Comme le lieu, l'emplacement choisi ne sert qu'à la première.
-    private _zoneIci = [[], _zoneObjet] select _premiere;
+    // Comme le lieu, les emplacements choisis ne servent qu'à la première.
+    private _placer = _premiere;
     _premiere = false;
 
     private _ennemi = _faction;
@@ -108,9 +121,12 @@ while { _restantes > 0 } do {
 
     // La fiche de CETTE mission. Plusieurs peuvent tourner en même
     // temps sans se marcher dessus.
+    // « Mission 1, 2, 3… » : pour s'y retrouver au moment de nettoyer.
+    hds_mission_rang = (missionNamespace getVariable ["hds_mission_rang", 0]) + 1;
     private _mission = createHashMapFromArray [
         ["numero",         call hds_fnc_numeroUnique],
         ["origine",        _origine],
+        ["rang",           hds_mission_rang],
         ["pos",            _lieu],
         ["rayon",          _rayon],
         ["debloquer",      false],
@@ -157,18 +173,19 @@ while { _restantes > 0 } do {
     };
 
     // ─── Tâches ───
-    for "_i" from 1 to _nbTaches do {
+    {
+        _x params [["_type", ""], ["_ou", []]];
         if (_mission get "debloquer") exitWith {};
         sleep 5;
 
         private _suivi = createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]];
-        if (_i == 1 && { !(_zoneIci isEqualTo []) }) then {
-            _suivi set ["zone", [[_zoneIci select 0, _zoneIci select 1, 0], hds_rayon_objet]];
+        if (_placer && { !(_ou isEqualTo []) }) then {
+            _suivi set ["zone", [[_ou select 0, _ou select 1, 0], hds_rayon_objet]];
         };
 
-        // Si le premier objectif n'a pas pu créer sa tâche, on retombe
-        // sur « sécuriser », qui ne dépend de rien. Un objectif sans
-        // tâche ne doit jamais compter comme réussi.
+        // Si l'objectif n'a pas pu créer sa tâche, on retombe sur
+        // « sécuriser », qui ne dépend de rien. Un objectif sans tâche ne
+        // doit jamais compter comme réussi.
         {
             private _script = [_lieu, _rayon / 1.5, _ennemi, _x, _suivi] call fnc_objectif_aleatoire;
             _suivi set ["script", _script];
@@ -177,8 +194,8 @@ while { _restantes > 0 } do {
                 (_mission get "objectifs") pushBack _suivi;
             };
             ["ALERTE", "MISSIONS", format ["objectif '%1' sans tache - remplace", _x]] call hds_fnc_log;
-        } forEach [_typeObjectif, "securiser"];
-    };
+        } forEach [_type, "securiser"];
+    } forEach _taches;
 
     // ─── Simulation dynamique sur ce qui vient d'être posé ───
     {

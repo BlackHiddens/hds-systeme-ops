@@ -88,16 +88,21 @@ communication), quatre actions :
 
   Générer une mission             ouvre une carte : on clique le lieu (ou
                                   on laisse au hasard), on choisit
-                                  l'ennemi, le rayon, la difficulté,
-                                  l'objectif, le nombre de missions…
-                                  Selon l'objectif, un bouton « Placer le
-                                  document / l'otage / l'antenne… » permet
-                                  de désigner une zone de 50 m dans la
-                                  mission. Sans clic : au hasard.
+                                  l'ennemi, le rayon, la difficulté…
+                                  puis les tâches : « Ajouter une tâche »
+                                  (4 au plus), et pour chacune son
+                                  objectif. Selon l'objectif, « Placer le
+                                  document / l'otage / l'antenne… » désigne
+                                  une zone de 50 m. Sans clic : au hasard.
+                                  Chaque « Lancer » crée UNE mission ; on
+                                  recommence pour en avoir d'autres (5 au
+                                  plus en même temps).
   Nettoyer la mission en cours    (maintenir) débloque une mission qui ne
                                   peut plus être finie : ses tâches sont
-                                  supprimées, le secteur nettoyé, et la
-                                  suivante démarre s'il y en a une.
+                                  supprimées et le secteur nettoyé. S'il y
+                                  en a plusieurs, la fenêtre s'ouvre : on
+                                  choisit « Mission 1 », « Mission 2 »…
+                                  puis « Nettoyer ».
   Appeler un renfort allié        (maintenir) clic sur la carte. Posée sur
                                   le poste de communication
                                   (sontdespostesdecommunications) ; le chef
@@ -106,9 +111,8 @@ communication), quatre actions :
                                   menu, et le retrouvent après une mort.
   HDS — Outils admin              pour les administrateurs.
 
-Une seule mission lancée depuis le PC à la fois, en plus des missions
-automatiques. Quand plusieurs tournent, le PC demande laquelle nettoyer.
-Pour le réserver : hds_console_admins_seuls = true.
+Les missions du PC s'ajoutent aux missions automatiques, sans se
+chevaucher. Pour le réserver : hds_console_admins_seuls = true.
 
 
 MISSIONS AUTOMATIQUES

@@ -25,6 +25,9 @@ hds_fnc_maisonProche = {
     _maisons param [0, objNull]
 };
 
+// Ce qui a déjà été posé : deux tâches ne prennent pas la même place.
+hds_objets_poses = [];
+
 // Premier obstacle entre deux points (ASL) : [point, normale, …] ou [].
 hds_fnc_toucher = {
     params ["_de", "_vers"];
@@ -89,6 +92,7 @@ hds_fnc_placeDedans = {
             if (
                 !(([_p vectorAdd [0, 0, 0.3], _p vectorAdd [0, 0, 6]] call hds_fnc_toucher) isEqualTo [])
                 && { (nearestObjects [ASLToAGL _p, ["CAManBase", "ReammoBox_F"], 1]) isEqualTo [] }
+                && { hds_objets_poses findIf { !isNull _x && { _x distance (ASLToAGL _p) < 1.5 } } < 0 }
             ) then {
                 private _mur = [_p] call hds_fnc_murProche;
                 if (_mur isEqualTo []) then {
@@ -160,6 +164,7 @@ hds_fnc_campSiIsole = {
 // [objet, centre, rayon, distance au mur, suivi] call hds_fnc_poserAbrite
 hds_fnc_poserAbrite = {
     params ["_objet", "_centre", "_rayon", ["_ecart", -1], "_suivi"];
+    hds_objets_poses pushBack _objet;
 
     if (_ecart < 0) then {
         private _boite = boundingBoxReal _objet;
