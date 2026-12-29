@@ -101,6 +101,7 @@ hds_debug_choix = "AUTO";
 | `sontdesmedecins` | Médecin |
 | `sontdesingenieurs` | Ingénieur et démineur |
 | `sontdespilotes`, `sontdescontractor` | Rien pour l'instant |
+| `hds_administrateurs` | Outils admin et Zeus, rendu après une mort |
 
 # 3. Écrire la mission
 

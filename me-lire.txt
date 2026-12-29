@@ -211,6 +211,8 @@ OUTILS ADMIN
 registre de factions en JSON. Réservé aux UID listés dans
 hds_administrateurs.
 
+Ces mêmes administrateurs ont Zeus, rendu après chaque mort.
+
 Colle le journal dans le générateur (bouton Diagnostic) : il sépare ce
 qui se règle chez toi de ce qui vient du script, et laisse de côté les
 erreurs des mods.
