@@ -26,7 +26,7 @@ _GroupeCible = [(_this select 0),independent,5] call bis_fnc_spawnGroup;
 _GroupeCible = (_Cible select 2);
 // La cible dos au mur, ses gardes aux autres places du bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-[_Cible select 0, _zc, _zr, 0.6] call hds_fnc_poserAbrite;
+[_Cible select 0, _zc, _zr, 0.6, _suivi] call hds_fnc_poserAbrite;
 [(units _GroupeCible) - [_Cible select 0], _Cible select 0] call hds_fnc_poserAutour;
 { _x forceSpeed 0 } forEach (units _GroupeCible);
 _marqueurlieuderecuperation setMarkerPos ((_Cible select 0) getPos [random ((_this select 2) * 0.4), random 360]);

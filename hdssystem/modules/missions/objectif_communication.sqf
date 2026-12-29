@@ -17,9 +17,10 @@ _TourSelect = selectRandom _TourTable;
 
 //[_marqueurdemission,2,(_this select 2),1,0,20,0] call BIS_fnc_findSafePos
 //création de l'homme à abattre
-// Sur un terrain plat et dégagé.
-([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+// Sur un terrain plat et dégagé, près d'un bâtiment s'il y en a un.
+(([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) call hds_fnc_presDunBatiment) params ["_zc", "_zr"];
 _Tour = createVehicle [_TourSelect, [_zc, _zr, 8] call hds_fnc_placeDehors, [], 0, "CAN_COLLIDE"];  //Cible
+[_Tour, _suivi] call hds_fnc_campSiIsole;
 _marqueurdemission setMarkerPos (_Tour getPos [random ((_this select 2) * 0.4), random 360]);
 (_suivi get "objets") pushBack _Tour;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_TourSelect) >> "displayName");

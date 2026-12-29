@@ -22,7 +22,7 @@ _Cache = createVehicle [_CacheSelectionner, (_this select 0), [], 0, "CAN_COLLID
 
 // Contre un mur, dans un bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-[_Cache, _zc, _zr] call hds_fnc_poserAbrite;
+[_Cache, _zc, _zr, -1, _suivi] call hds_fnc_poserAbrite;
 _marqueurdemission setMarkerPos (_Cache getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache

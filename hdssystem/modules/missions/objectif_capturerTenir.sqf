@@ -15,8 +15,15 @@ _maison = if (_choix isEqualTo []) then {
 } else {
   _choix call hds_fnc_maisonProche
 };
+// Rien à 200 m : on cherche plus loin. Toujours rien : c'est un camp
+// qu'il faudra tenir.
+if (isNull _maison && { _choix isEqualTo [] }) then {
+  _maison = [(_this select 0), 600] call hds_fnc_maisonAuHasard;
+};
 _aTenir = if (isNull _maison) then {
-  if (_choix isEqualTo []) then { _this select 0 } else { _choix select 0 }
+  private _point = if (_choix isEqualTo []) then { _this select 0 } else { _choix select 0 };
+  [_point, _suivi] call hds_fnc_campement;
+  _point
 } else { getpos _maison };
 
 //--------------------------Création de marqueur----------------------------------

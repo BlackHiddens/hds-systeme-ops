@@ -28,7 +28,7 @@ _HommeOtage switchmove "Acts_AidlPsitMstpSsurWnonDnon01";
 
 // Assis dos au mur, dans un bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-[_HommeOtage, _zc, _zr, 0.45] call hds_fnc_poserAbrite;
+[_HommeOtage, _zc, _zr, 0.45, _suivi] call hds_fnc_poserAbrite;
 _marqueurdemission setMarkerPos (_HommeOtage getPos [random ((_this select 2) * 0.4), random 360]);
 
 //Ajout de l'addAction à l'otage

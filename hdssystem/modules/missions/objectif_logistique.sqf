@@ -17,7 +17,7 @@ _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
 _VehiculeTable = ["O_Truck_03_device_F","O_Truck_03_repair_F","O_Truck_03_ammo_F","O_Truck_03_fuel_F"];
 _VehiculeSelect = selectRandom _VehiculeTable;
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-_Vehicule = [_VehiculeSelect, _zc, _zr] call hds_fnc_poserVehicule;  //Cible
+_Vehicule = [_VehiculeSelect, _zc, _zr, _suivi] call hds_fnc_poserVehicule;  //Cible
 _marqueurdemission setMarkerPos (_Vehicule getPos [random ((_this select 2) * 0.4), random 360]);
 (_suivi get "objets") pushBack _Vehicule;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_VehiculeSelect) >> "displayName");

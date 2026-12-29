@@ -31,7 +31,7 @@ publicVariable _nomvariable;
 
 // Dos au mur, face à la pièce.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-[_HommeCible, _zc, _zr, 0.6] call hds_fnc_poserAbrite;
+[_HommeCible, _zc, _zr, 0.6, _suivi] call hds_fnc_poserAbrite;
 _marqueurdemission setMarkerPos (_HommeCible getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache

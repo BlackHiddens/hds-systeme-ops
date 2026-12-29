@@ -164,7 +164,7 @@ hds_fnc_consoleClic = {
     private _batiment = (nearestObjects [_pos, ["House"], hds_rayon_objet])
         findIf { !((_x buildingPos -1) isEqualTo []) } >= 0;
     _etat ctrlSetText (
-        ["Aucun bâtiment ici : ce sera dehors.", "Emplacement choisi."] select (_dehors || _batiment)
+        ["Aucun bâtiment ici : ce sera dans un petit camp.", "Emplacement choisi."] select (_dehors || _batiment)
     );
 };
 

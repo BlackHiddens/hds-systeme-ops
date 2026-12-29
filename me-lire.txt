@@ -119,7 +119,8 @@ joueurs et les civils de la vie civile ne sont pas concernés.
 
 Au hasard ne veut pas dire n'importe où : otage et cibles dos au mur
 dans un bâtiment, document sur une table, terminal et caisse contre un
-mur, antenne sur terrain plat, camion au bord d'une route.
+mur, antenne près d'un bâtiment, camion au bord d'une route. Sans
+bâtiment alentour, un petit camp (une tente) est monté à côté.
 
 Le PC de mission ne nettoie que les missions automatiques et les siennes,
 pas les étapes d'un scénario écrit dans init-scenario.sqf.

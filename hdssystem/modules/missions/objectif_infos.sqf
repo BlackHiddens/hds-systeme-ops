@@ -30,7 +30,7 @@ publicVariable _nomvariable;
 
 // Sur une table, contre un mur.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-(_suivi get "objets") pushBack ([_intelobj, _zc, _zr] call hds_fnc_poserSurTable);
+(_suivi get "objets") pushBack ([_intelobj, _zc, _zr, _suivi] call hds_fnc_poserSurTable);
 _marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 

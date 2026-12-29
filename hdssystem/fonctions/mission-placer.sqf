@@ -1,10 +1,11 @@
 /*
  * Où poser ce qu'une mission demande (serveur).
  * ─────────────────────────────────────────────────────────────
- * Au hasard, oui, mais cohérent : un otage est assis dos au mur dans un
- * bâtiment, un document est sur une table, une antenne sur un terrain
- * plat, un camion au bord d'une route. La zone vient du PC de mission
- * quand on l'y a choisie, sinon c'est celle de la mission.
+ * Au hasard, oui, mais jamais au milieu de nulle part : un otage est
+ * dans un bâtiment, un document sur une table, un camion au bord d'une
+ * route. Sans bâtiment, on monte un petit camp autour de l'élément. La
+ * zone vient du PC de mission quand on l'y a choisie, sinon c'est celle
+ * de la mission.
  *
  * Chargé par hdssystem\modules\missions\h-init.sqf.
  */
@@ -120,11 +121,45 @@ hds_fnc_placeDehors = {
     _pos
 };
 
-// Une personne ou un objet : dos au mur dans un bâtiment, sinon dehors.
-// Sans distance au mur, elle se déduit de l'encombrement de l'objet.
-// [objet, centre, rayon, distance au mur] call hds_fnc_poserAbrite
+// Une tente, notée dans la mission pour partir avec elle.
+// [position, suivi] call hds_fnc_campement  →  tente
+hds_fnc_campement = {
+    params ["_pos", "_suivi"];
+    private _classes = ["Land_TentDome_F", "Land_TentA_F"]
+        select { isClass (configFile >> "CfgVehicles" >> _x) };
+    private _tente = createVehicle [_classes select 0, [_pos select 0, _pos select 1, 0], [], 0, "CAN_COLLIDE"];
+    (_suivi get "objets") pushBack _tente;
+    _tente
+};
+
+// Pour ce qui reste dehors : autour d'un bâtiment s'il y en a un, plutôt
+// qu'en plein champ.  →  [centre, rayon]
+hds_fnc_presDunBatiment = {
+    params ["_centre", "_rayon"];
+    // Une zone choisie sur le PC est déjà petite : on n'en sort pas.
+    if (_rayon <= hds_rayon_objet) exitWith { [_centre, _rayon] };
+    private _maison = [_centre, _rayon] call hds_fnc_maisonAuHasard;
+    if (isNull _maison) exitWith { [_centre, _rayon] };
+    [getPos _maison, 40]
+};
+
+// Ce qui est resté dehors sans bâtiment alentour : un camp à côté.
+// [objet, suivi] call hds_fnc_campSiIsole
+hds_fnc_campSiIsole = {
+    params ["_objet", "_suivi"];
+    private _voisins = (nearestObjects [_objet, ["House"], 60]) select {
+        _x != _objet && { !((_x buildingPos -1) isEqualTo []) }
+    };
+    if (_voisins isEqualTo []) then {
+        [_objet getPos [8, random 360], _suivi] call hds_fnc_campement;
+    };
+};
+
+// Une personne ou un objet : dos au mur dans un bâtiment, sinon dans un
+// petit camp. Sans distance au mur, elle se déduit de l'encombrement.
+// [objet, centre, rayon, distance au mur, suivi] call hds_fnc_poserAbrite
 hds_fnc_poserAbrite = {
-    params ["_objet", "_centre", "_rayon", ["_ecart", -1]];
+    params ["_objet", "_centre", "_rayon", ["_ecart", -1], "_suivi"];
 
     if (_ecart < 0) then {
         private _boite = boundingBoxReal _objet;
@@ -132,9 +167,17 @@ hds_fnc_poserAbrite = {
     };
 
     private _place = [_centre, _rayon, _ecart] call hds_fnc_placeDedans;
+    // Au hasard et rien par ici : on élargit à tout le cercle de la
+    // mission. Une zone choisie sur le PC, elle, est respectée.
+    if (_place isEqualTo [] && { _rayon > hds_rayon_objet }) then {
+        _place = [_centre, _rayon * 1.5, _ecart] call hds_fnc_placeDedans;
+    };
     if (_place isEqualTo []) exitWith {
-        _objet setDir (random 360);
-        _objet setPosATL ([_centre, _rayon, 2] call hds_fnc_placeDehors);
+        private _tente = [[_centre, _rayon, 5] call hds_fnc_placeDehors, _suivi] call hds_fnc_campement;
+        // Dos à la tente.
+        private _cap = random 360;
+        _objet setDir _cap;
+        _objet setPosATL (_tente getPos [2.5, _cap]);
         false
     };
 
@@ -146,15 +189,15 @@ hds_fnc_poserAbrite = {
 
 // Un petit objet posé sur une table. Rend la table, à supprimer avec la
 // mission.
-// [objet, centre, rayon] call hds_fnc_poserSurTable
+// [objet, centre, rayon, suivi] call hds_fnc_poserSurTable
 hds_fnc_poserSurTable = {
-    params ["_objet", "_centre", "_rayon"];
+    params ["_objet", "_centre", "_rayon", "_suivi"];
 
     private _classes = ["Land_WoodenTable_small_F", "Land_CampingTable_small_F", "Land_CampingTable_F"]
         select { isClass (configFile >> "CfgVehicles" >> _x) };
     private _table = createVehicle [_classes select 0, _centre, [], 0, "CAN_COLLIDE"];
 
-    [_table, _centre, _rayon] call hds_fnc_poserAbrite;
+    [_table, _centre, _rayon, -1, _suivi] call hds_fnc_poserAbrite;
     _table enableSimulationGlobal false;
 
     // Le dessus de la table, mesuré là où elle est.
@@ -196,10 +239,11 @@ hds_fnc_poserAutour = {
     } forEach _hommes;
 };
 
-// Un véhicule garé au bord d'une route de la zone, sinon sur terrain plat.
-// [classe, centre, rayon] call hds_fnc_poserVehicule  →  véhicule
+// Un véhicule garé au bord d'une route de la zone, sinon près d'un
+// bâtiment ou d'un camp.
+// [classe, centre, rayon, suivi] call hds_fnc_poserVehicule  →  véhicule
 hds_fnc_poserVehicule = {
-    params ["_classe", "_centre", "_rayon"];
+    params ["_classe", "_centre", "_rayon", "_suivi"];
 
     // Ni chemin piéton ni pont.
     private _routes = (_centre nearRoads _rayon) select {
@@ -210,7 +254,8 @@ hds_fnc_poserVehicule = {
     private _pos = [];
     private _cap = random 360;
     if (_routes isEqualTo []) then {
-        _pos = [_centre, _rayon, 8] call hds_fnc_placeDehors;
+        ([_centre, _rayon] call hds_fnc_presDunBatiment) params ["_c", "_r"];
+        _pos = [_c, _r, 8] call hds_fnc_placeDehors;
     } else {
         private _route = selectRandom _routes;
         private _info = getRoadInfo _route;
@@ -221,5 +266,6 @@ hds_fnc_poserVehicule = {
 
     private _vehicule = createVehicle [_classe, _pos, [], 0, "NONE"];
     _vehicule setDir _cap;
+    if (_routes isEqualTo []) then { [_vehicule, _suivi] call hds_fnc_campSiIsole };
     _vehicule
 };

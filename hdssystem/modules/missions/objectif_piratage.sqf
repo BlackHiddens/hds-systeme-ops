@@ -29,7 +29,7 @@ publicVariable _nomvariable;
 
 // Contre un mur, dans un bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-[_Piratobj, _zc, _zr] call hds_fnc_poserAbrite;
+[_Piratobj, _zc, _zr, -1, _suivi] call hds_fnc_poserAbrite;
 _marqueurdemission setMarkerPos (_Piratobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache
