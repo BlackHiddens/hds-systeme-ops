@@ -16,5 +16,6 @@ Commencez par le bouton **Diagnostic** du [générateur](https://claude.ai/artif
 
 - **En jeu :** Échap → Options → Options des addons → **HDS** (mode debug, journal, civils, trafic).
 - **Copier le journal :** Échap → **HDS — Outils admin** (administrateurs).
+- **Le comprendre :** collez-le dans le générateur, bouton **Diagnostic**.
 
 Retour à l'[accueil](Home).
