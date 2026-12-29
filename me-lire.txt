@@ -65,6 +65,13 @@ sont chargés), puis « Enregistrer » écrit le fichier de l'onglet affiché.
 L'ancien est copié dans sauvegardes\ avant d'être remplacé. Firefox :
 copier-coller.
 
+Son bouton « Diagnostic » vérifie ta mission avant de lancer le jeu :
+choisis son dossier, il dit ce qui manque et quoi faire. Il contrôle les
+fichiers du script, mission.sqm (joueurs, noms de variables, marqueur de
+base), les fautes d'écriture de tes deux fichiers et ton scénario. Rien
+n'est envoyé, et il marche dans tous les navigateurs. Il ne lance pas le
+jeu : il ne voit pas si CBA_A3 est activé.
+
 Son bouton « Wiki » explique en simple comment marche le script, quoi
 copier, les mods nécessaires et quoi faire quand ça ne démarre pas. À
 lire en premier.

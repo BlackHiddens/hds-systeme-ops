@@ -411,6 +411,21 @@ body.wiki-on .bar { display: none !important; }
 .theme-b[data-mode="dark"] #icoSun { display: block; }
 .theme-b[data-mode="light"] #icoMoon { display: block; }
 
+/* ---------- le diagnostic ---------- */
+.dg-titre { font-size: 18px; font-weight: 700; color: var(--ink); }
+#paneDiag [hidden] { display: none; }
+.dg-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 22px; border: 2px solid var(--c); border-radius: 18px; background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.dg-verdict > div { display: flex; flex: 1 1 200px; flex-direction: column; gap: 2px; min-width: 0; }
+.dg-verdict strong { font-size: 22px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.dg-verdict div span, .dg-verdict > span:not(.gw-ic) { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.gw-fix-q > div { min-width: 0; }
+.gw-fix-q small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.gw-fix-q b, .gw-fix-a span { overflow-wrap: anywhere; }
+.dg-ok { display: flex; flex-wrap: wrap; gap: 8px; }
+.dg-ok span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--ok-soft); color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.dg-ok .wi { color: var(--ok); stroke-width: 3; }
+.gw-next.gw-first { margin-top: 0; }
+#diagRes > .dg-verdict:not(:first-child), #diagDepart:not([hidden]) + #diagRes .dg-verdict { margin-top: 18px; }
 /* ---------- le wiki : des images d'abord, peu de mots ---------- */
 .wiki { max-width: 980px; margin: 0 auto; }
 .c-blue { --c: var(--accent); --on: #fff; }
@@ -525,11 +540,13 @@ body.wiki-on .bar { display: none !important; }
         <button type="button" role="tab" id="modePublic" aria-selected="true"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>Mission publique</button>
         <button type="button" role="tab" id="modePrive" aria-selected="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21s3-9 10-13c4-2.3 8-3 8-3s-.7 4-3 8C14 20 5 21 5 21z"/><path d="M3 21c3-3 5-5 9-7"/></svg>Scénario privé</button>
       </div>
+      <button type="button" class="guide-b" id="diagBtn" aria-pressed="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg><span>Diagnostic</span></button>
       <button type="button" class="guide-b" id="wikiBtn" aria-pressed="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="wikiT">Wiki</span></button>
       <button type="button" class="guide-b theme-b" id="themeBtn" aria-label="Basculer clair ou sombre"><svg class="si" id="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="si" id="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </header>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gw-map" viewBox="0 0 24 24"><path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="gw-puce" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/></symbol><symbol id="gw-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></symbol><symbol id="gw-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol><symbol id="gw-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol><symbol id="gw-fichier" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol><symbol id="gw-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="gw-crayon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="gw-telecharger" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M4 20h16"/></symbol><symbol id="gw-copier" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="gw-etoile" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></symbol><symbol id="gw-radio" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V3M10 13h4M10 17h4"/></symbol><symbol id="gw-croix" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol><symbol id="gw-cle" viewBox="0 0 24 24"><path d="M15 6a4.5 4.5 0 0 0-5.7 5.7L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8A4.5 4.5 0 0 0 18 9l-3 3-3-3z"/></symbol><symbol id="gw-groupe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol><symbol id="gw-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol><symbol id="gw-oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="gw-trajet" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></symbol><symbol id="gw-balai" viewBox="0 0 24 24"><path d="m14 10 6-7M9 9l6 6-3 6-9-9z"/><path d="m7 13 4 4"/></symbol><symbol id="gw-parachute" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0z"/><path d="m3 11 9 10 9-10M12 11v10"/></symbol><symbol id="gw-bouclier" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></symbol><symbol id="gw-alerte" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol><symbol id="gw-maison" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol><symbol id="gw-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="gw-dossier" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="gw-disque" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v5h7M7 21v-7h10v7"/></symbol><symbol id="gw-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="gw-plume" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-14 14l-2 2M6 18c8 0 13-5 14-14M9 13h6"/></symbol><symbol id="gw-drapeau" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol><symbol id="gw-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol><symbol id="gw-ok" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol></defs></svg>
   <ol class="flow" id="flow" aria-label="Les trois temps">
     <li class="flow-i on" id="flow1">
       <span class="flow-b"><span class="flow-n">1</span></span>
@@ -711,8 +728,19 @@ body.wiki-on .bar { display: none !important; }
     </aside>
   </main>
 
+<section class="wiki" id="paneDiag" hidden aria-label="Diagnostic de ta mission">
+<div class="gw-head"><h2>Diagnostic</h2></div>
+<div class="gw-panel c-blue" id="diagDepart">
+<span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg></span>
+<p class="dg-titre">Ta mission est-elle prête ?</p>
+<p class="gw-small">Choisis le dossier de ta mission. Tout est lu sur ton ordinateur, rien n’est envoyé.</p>
+<button type="button" class="btn" id="diagChoisir">Choisir le dossier</button>
+<input type="file" id="diagDossier" webkitdirectory hidden>
+<p class="gw-small" id="diagNote">Si le navigateur parle d’« importer » des fichiers, aucun ne quitte ta machine.</p>
+</div>
+<div id="diagRes" aria-live="polite"></div>
+</section>
 <section class="wiki" id="paneWiki" hidden aria-label="Le wiki">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gw-map" viewBox="0 0 24 24"><path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="gw-puce" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2v4M14.5 2v4M9.5 18v4M14.5 18v4M2 9.5h4M2 14.5h4M18 9.5h4M18 14.5h4"/></symbol><symbol id="gw-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.3 16 12l-6 3.7z"/></symbol><symbol id="gw-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol><symbol id="gw-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol><symbol id="gw-fichier" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol><symbol id="gw-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="gw-crayon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="gw-telecharger" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M4 20h16"/></symbol><symbol id="gw-copier" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="gw-etoile" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></symbol><symbol id="gw-radio" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V3M10 13h4M10 17h4"/></symbol><symbol id="gw-croix" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol><symbol id="gw-cle" viewBox="0 0 24 24"><path d="M15 6a4.5 4.5 0 0 0-5.7 5.7L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8A4.5 4.5 0 0 0 18 9l-3 3-3-3z"/></symbol><symbol id="gw-groupe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol><symbol id="gw-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></symbol><symbol id="gw-oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="gw-trajet" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></symbol><symbol id="gw-balai" viewBox="0 0 24 24"><path d="m14 10 6-7M9 9l6 6-3 6-9-9z"/><path d="m7 13 4 4"/></symbol><symbol id="gw-parachute" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0z"/><path d="m3 11 9 10 9-10M12 11v10"/></symbol><symbol id="gw-bouclier" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/></symbol><symbol id="gw-alerte" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol><symbol id="gw-maison" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol><symbol id="gw-fleche" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="gw-dossier" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="gw-disque" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v5h7M7 21v-7h10v7"/></symbol><symbol id="gw-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="gw-plume" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-14 14l-2 2M6 18c8 0 13-5 14-14M9 13h6"/></symbol><symbol id="gw-drapeau" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol><symbol id="gw-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol></defs></svg>
 <div class="gw-head">
 <h2>Le wiki</h2>
 <div class="gw-tabs" role="tablist">
@@ -759,7 +787,8 @@ body.wiki-on .bar { display: none !important; }
 <button type="button" class="gw-next" data-page="depan"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg> Un souci ? Dépannage <svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></button>
 </div>
 <div id="wkDepan" hidden>
-<h3 class="gw-h">D’abord, regarde le journal</h3>
+<button type="button" class="gw-next gw-first" data-page="diag"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg> Lancer le diagnostic de ma mission <svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></button>
+<h3 class="gw-h">Toujours coincé ? Regarde le journal du jeu</h3>
 <div class="gw-panel c-blue"><span class="gw-keys"><kbd>Échap</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>HDS — Outils admin</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Copier le journal</kbd></span><p class="gw-small">La première ligne <b class="gw-bad">ALERTE</b> ou <b class="gw-bad">ERREUR</b> dit ce qui manque.</p></div>
 <h3 class="gw-h">Ce qui coince</h3>
 <div class="gw-grid gw-fixes"><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-power"/></svg></span><b>Rien ne se lance</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Active <b>CBA_A3</b>, serveur et joueurs</span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-groupe"/></svg></span><b>Un joueur n’a pas ses capacités</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>avec</b> guillemets : <code>"chef_alpha_0"</code></span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-fichier"/></svg></span><b>Un arsenal ou le PC ne fait rien</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>sans</b> guillemets : <code>arsenal_alpha_0</code></span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-drapeau"/></svg></span><b>L’otage ramené ne compte pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Marqueur de base = le nom dans <code>hdsnombase</code></span></div></div><div class="gw-fix c-blue"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-balai"/></svg></span><b>Une mission ne finit pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Sur le PC : <b>Nettoyer la mission</b></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Pas la bonne faction</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son mod est absent : une faction du même camp la remplace</span></div></div><div class="gw-fix c-teal"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-maison"/></svg></span><b>Aucun civil</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Normal loin des maisons. Ils naissent près des joueurs</span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>Pas de console de debug</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Ton UID Steam dans <code>description.ext</code></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>J’ai cassé un fichier système</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Reprends le fichier d’origine</span></div></div></div>
@@ -1989,8 +2018,466 @@ function buildPrompt(description) {
   return L.join('\n');
 }
 
+/* ====== Diagnostic de la mission ======
+   Lit les fichiers du dossier et signale ce qui cassera en jeu. Chaque
+   règle correspond à un comportement du script : si le script change
+   (nouveau fichier requis, nouveau réglage), la règle change avec lui.
+   Fonctions pures : la lecture des fichiers est dans la partie page. */
+
+/* ---- mission.sqm : en texte, ou binarisé par l'éditeur (format raP) ---- */
+function lireConfigTexte(src) {
+  let i = 0;
+  const n = src.length;
+  const rate = () => { throw new Error('mission.sqm illisible vers le caractère ' + i); };
+  const blanc = () => {
+    for (;;) {
+      while (i < n && /\s/.test(src[i])) i += 1;
+      if (src.startsWith('//', i) || src[i] === '#') { const f = src.indexOf('\n', i); i = f < 0 ? n : f; } else if (src.startsWith('/*', i)) { const f = src.indexOf('*/', i + 2); i = f < 0 ? n : f + 2; } else return;
+    }
+  };
+  const avale = (c) => { blanc(); if (src[i] !== c) return false; i += 1; return true; };
+  const mot = () => {
+    blanc();
+    const re = /[A-Za-z0-9_]+/y;
+    re.lastIndex = i;
+    const r = re.exec(src);
+    if (!r) rate();
+    i = re.lastIndex;
+    return r[0];
+  };
+  const chaine = () => {
+    let out = '';
+    i += 1;
+    for (;;) {
+      const f = src.indexOf('"', i);
+      if (f < 0) rate();
+      out += src.slice(i, f);
+      i = f + 1;
+      if (src[i] !== '"') break;
+      out += '"';
+      i += 1;
+    }
+    blanc();
+    // L'éditeur coupe les textes à plusieurs lignes : "a" \n "b"
+    if (src.startsWith('\\n', i)) { i += 2; blanc(); if (src[i] === '"') return out + '\n' + chaine(); }
+    return out;
+  };
+  const valeur = (fins, prof) => {
+    blanc();
+    if (src[i] === '"') return chaine();
+    if (src[i] === '{') {
+      if (prof > 40) rate();
+      i += 1;
+      const a = [];
+      for (;;) {
+        if (avale('}')) return a;
+        if (i >= n) rate();
+        a.push(valeur(',;}', prof + 1));
+        if (!avale(',')) avale(';');
+      }
+    }
+    let j = i;
+    while (j < n && !fins.includes(src[j]) && src[j] !== '\n') j += 1;
+    const brut = src.slice(i, j).trim();
+    if (j === i) rate();
+    i = j;
+    return brut !== '' && !Number.isNaN(Number(brut)) ? Number(brut) : brut;
+  };
+  const corps = (cls, prof) => {
+    for (;;) {
+      blanc();
+      if (i >= n || src[i] === '}') return cls;
+      const m = mot();
+      if (m === 'class') {
+        const nom = mot();
+        if (avale(':')) mot();
+        if (avale('{')) {
+          if (prof > 40) rate();
+          cls.classes.push(corps({ nom, props: {}, classes: [] }, prof + 1));
+          if (!avale('}')) rate();
+        }
+        avale(';');
+      } else if (m === 'delete') {
+        mot();
+        avale(';');
+      } else {
+        if (avale('[')) { if (!avale(']')) rate(); avale('+'); }
+        if (!avale('=')) rate();
+        cls.props[m.toLowerCase()] = valeur(';', 0);
+        avale(';');
+      }
+    }
+  };
+  const racine = corps({ nom: '', props: {}, classes: [] }, 0);
+  if (i < n) rate();
+  return racine;
+}
+
+function lireConfigBinaire(o) {
+  const vue = new DataView(o.buffer, o.byteOffset, o.byteLength);
+  const dec = new TextDecoder('utf-8');
+  let i = 0;
+  let classes = 0;
+  const octet = () => { if (i >= o.length) throw new Error('mission.sqm binaire tronqué'); i += 1; return o[i - 1]; };
+  const u32 = () => { const v = vue.getUint32(i, true); i += 4; return v; };
+  const asciiz = () => {
+    const f = o.indexOf(0, i);
+    if (f < 0) throw new Error('mission.sqm binaire tronqué');
+    const s = dec.decode(o.subarray(i, f));
+    i = f + 1;
+    return s;
+  };
+  const compte = () => { let v = 0; let d = 1; let b; do { b = octet(); v += (b & 0x7f) * d; d *= 128; } while (b & 0x80); return v; };
+  const scalaire = (t, prof) => {
+    if (t === 0 || t === 4) return asciiz();
+    if (t === 1) { const v = vue.getFloat32(i, true); i += 4; return v; }
+    if (t === 2) { const v = vue.getInt32(i, true); i += 4; return v; }
+    if (t === 3) return tableau(prof + 1);
+    if (t === 6) { const v = Number(vue.getBigInt64(i, true)); i += 8; return v; }
+    throw new Error('mission.sqm binaire : valeur inconnue');
+  };
+  const tableau = (prof) => {
+    if (prof > 40) throw new Error('mission.sqm binaire incohérent');
+    const n = compte();
+    const a = [];
+    for (let k = 0; k < n; k += 1) a.push(scalaire(octet(), prof));
+    return a;
+  };
+  const classe = (debut, nom, prof) => {
+    classes += 1;
+    if (prof > 40 || classes > 200000 || debut >= o.length) throw new Error('mission.sqm binaire incohérent');
+    i = debut;
+    asciiz(); // classe parente
+    const total = compte();
+    const c = { nom, props: {}, classes: [] };
+    const sous = [];
+    for (let k = 0; k < total; k += 1) {
+      const type = octet();
+      if (type === 0) { const n = asciiz(); sous.push([n, u32()]); } else if (type === 1) { const t = octet(); const n = asciiz(); c.props[n.toLowerCase()] = scalaire(t, 0); } else if (type === 2) { const n = asciiz(); c.props[n.toLowerCase()] = tableau(0); } else if (type === 3 || type === 4) { asciiz(); } else if (type === 5) { u32(); const n = asciiz(); c.props[n.toLowerCase()] = tableau(0); } else throw new Error('mission.sqm binaire : entrée inconnue');
+    }
+    sous.forEach(([n, ou]) => c.classes.push(classe(ou, n, prof + 1)));
+    return c;
+  };
+  return classe(16, '', 0);
+}
+
+function decoderTexte(octets) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(octets); } catch (e) { return new TextDecoder('windows-1252').decode(octets); }
+}
+
+/* Joueurs, objets et marqueurs placés dans l'éditeur. */
+function lireSqm(octets) {
+  const binaire = octets[0] === 0 && octets[1] === 0x72 && octets[2] === 0x61 && octets[3] === 0x50;
+  const racine = binaire ? lireConfigBinaire(octets) : lireConfigTexte(decoderTexte(octets).replace(/^﻿/, ''));
+  const enfant = (c, nom) => c && c.classes.find((x) => x.nom.toLowerCase() === nom);
+  const entites = enfant(enfant(racine, 'mission'), 'entities');
+  const out = { ancien: !entites, objets: [], marqueurs: [], addons: [].concat(racine.props.addons || []).map(String) };
+  const visite = (liste) => liste.classes.forEach((e) => {
+    const type = String(e.props.datatype || '').toLowerCase();
+    if (type === 'marker') out.marqueurs.push(String(e.props.name || ''));
+    if (type === 'object' || type === 'logic') {
+      const a = (enfant(e, 'attributes') || { props: {} }).props;
+      out.objets.push({
+        nom: String(a.name || ''),
+        camp: String(e.props.side || ''),
+        // Le « headless client » et les modules sont des logiques, pas des joueurs.
+        jouable: type === 'object' && /^(west|east|independent|civilian)$/i.test(String(e.props.side || ''))
+          && (Number(a.isplayable) === 1 || Number(a.isplayer) === 1),
+      });
+    }
+    const sous = enfant(e, 'entities');
+    if (sous) visite(sous);
+  });
+  if (entites) visite(entites);
+  return out;
+}
+
+/* ---- SQF : commentaires retirés, textes repérés, crochets comptés ---- */
+function analyserSqf(source) {
+  const src = String(source).replace(/^﻿/, '');
+  let code = ''; // sans commentaires
+  let nu = ''; // sans commentaires ni contenu des textes
+  let ligne = 1;
+  let erreur = null;
+  const pile = [];
+  const paires = { ']': '[', ')': '(', '}': '{' };
+  const signale = (l, quoi) => { if (!erreur) erreur = { ligne: l, quoi }; };
+  const compter = (s) => { for (const c of s) if (c === '\n') ligne += 1; };
+  let i = 0;
+  const n = src.length;
+  while (i < n) {
+    const c = src[i];
+    if (c === '/' && src[i + 1] === '/') {
+      const f = src.indexOf('\n', i);
+      i = f < 0 ? n : f;
+    } else if (c === '/' && src[i + 1] === '*') {
+      const f = src.indexOf('*/', i + 2);
+      if (f < 0) signale(ligne, 'un commentaire /* jamais fermé');
+      const bloc = src.slice(i, f < 0 ? n : f + 2);
+      compter(bloc);
+      const sauts = bloc.replace(/[^\n]/g, '');
+      code += sauts || ' ';
+      nu += sauts || ' ';
+      i += bloc.length;
+    } else if (c === '#' && /(^|\n)[ \t]*$/.test(src.slice(Math.max(0, i - 200), i))) {
+      // Directive : la ligne entière, et ses suites terminées par « \ »
+      let f = i;
+      do { f = src.indexOf('\n', f + 1); } while (f > 0 && /\\\r?$/.test(src.slice(i, f)));
+      const bloc = src.slice(i, f < 0 ? n : f);
+      compter(bloc);
+      code += bloc;
+      nu += bloc.replace(/[^\n]/g, ' ');
+      i += bloc.length;
+    } else if (c === '"' || c === "'") {
+      const debut = ligne;
+      let j = i + 1;
+      for (;;) {
+        const f = src.indexOf(c, j);
+        if (f < 0) { signale(debut, 'un texte entre guillemets jamais fermé'); j = n; break; }
+        if (src[f + 1] === c) { j = f + 2; } else { j = f + 1; break; }
+      }
+      const bloc = src.slice(i, j);
+      compter(bloc);
+      code += bloc;
+      nu += c + bloc.slice(1, -1).replace(/[^\n]/g, ' ') + c;
+      i = j;
+    } else {
+      if (c === '\n') ligne += 1;
+      if (c === '[' || c === '(' || c === '{') pile.push([c, ligne]);
+      else if (paires[c]) {
+        const haut = pile.pop();
+        if (!haut) signale(ligne, `un « ${c} » en trop`);
+        else if (haut[0] !== paires[c]) signale(ligne, `« ${haut[0]} » de la ligne ${haut[1]} fermé par « ${c} »`);
+      }
+      code += c;
+      nu += c;
+      i += 1;
+    }
+  }
+  if (pile.length) signale(pile[pile.length - 1][1], `un « ${pile[pile.length - 1][0]} » jamais fermé`);
+  return { code, nu, erreur };
+}
+
+const TAILLE_CARTE = { stratis: 8192, altis: 30720, tanoa: 15360, malden: 12800, enoch: 12800, vr: 8192 };
+const UID_FOURNI = '76561198024919122';
+const LISTES_OBJETS = { sontdesarsenales: 'Arsenal', sontdeslieudesoin: 'Lieu de soin', sontdespostesdecommunications: 'Poste de communication', sontdesconsolesdemission: 'PC de mission' };
+const LISTES_JOUEURS = { sontdesmanageurs: 'Chef', sontdesexpertcoms: 'Opérateur radio', sontdesmedecins: 'Médecin', sontdesingenieurs: 'Ingénieur' };
+
+/* Le nom le plus proche, pour « tu voulais dire… ». */
+function nomProche(nom, candidats) {
+  const distance = (a, b) => {
+    let ligne = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i += 1) {
+      const suivante = [i];
+      for (let j = 1; j <= b.length; j += 1) suivante[j] = Math.min(ligne[j] + 1, suivante[j - 1] + 1, ligne[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      ligne = suivante;
+    }
+    return ligne[b.length];
+  };
+  let mieux = null;
+  let ecart = 3; // au plus deux fautes de frappe
+  candidats.forEach((c) => { const d = distance(nom.toLowerCase(), c.toLowerCase()); if (d < ecart) { ecart = d; mieux = c; } });
+  return mieux;
+}
+
+/* nom : nom du dossier. chemins : tous les fichiers, en minuscules avec des
+   « / ». textes : contenu des fichiers de script, mêmes clés. sqm : les
+   octets de mission.sqm, ou null. */
+function diagnostiquer({ nom, chemins, textes, sqm }) {
+  const points = [];
+  const ok = [];
+  const dire = (niveau, icone, titre, faire, detail) => points.push({ niveau, icone, titre, faire, detail: detail || '' });
+  const present = new Set(chemins);
+  const aDossier = (d) => chemins.some((c) => c.startsWith(d + '/'));
+  const montre = (c) => c.replace(/\//g, '\\');
+  const analyses = {};
+  const lu = (c) => {
+    if (textes[c] == null) return null;
+    if (!analyses[c]) analyses[c] = analyserSqf(textes[c]);
+    return analyses[c];
+  };
+  const liste = (a, max) => a.slice(0, max || 6).join(', ') + (a.length > (max || 6) ? ` et ${a.length - (max || 6)} autre(s)` : '');
+
+  /* 1. Le dossier et les fichiers */
+  const avant = points.length;
+  const carte = /\.([^.]+)$/.exec(nom);
+  if (!carte) dire('rouge', 'dossier', 'Le nom du dossier ne va pas', `Renomme-le <nom>.<carte>, par exemple ${nom}.Stratis`, `Arma ne voit pas « ${nom} » comme une mission.`);
+
+  const requis = ['description.ext', 'initserver.sqf', 'initplayerlocal.sqf', 'onplayerrespawn.sqf', 'mes-parametres.sqf', 'mes-reglages.sqf'];
+  const manquants = new Set(requis.filter((f) => !present.has(f)));
+  ['hdssystem', 'engima'].forEach((d) => { if (!aDossier(d)) dire('rouge', 'dossier', `Le dossier ${d}\\ manque`, `Copie tout le dossier ${d}\\ dans ta mission`); });
+  if (aDossier('hdssystem') && !present.has('hdssystem/init-scenario.sqf')) manquants.add('hdssystem/init-scenario.sqf');
+
+  // Tout ce qu'un script charge doit exister.
+  const file = requis.filter((f) => present.has(f) && f !== 'mes-reglages.sqf');
+  const vus = new Set(file);
+  while (file.length) {
+    const c = file.shift();
+    const a = lu(c);
+    if (!a) continue;
+    const ici = c.includes('/') ? c.slice(0, c.lastIndexOf('/') + 1) : '';
+    const refs = [];
+    a.code.replace(/#include\s*["<]([^">]+)[">]/g, (m, p) => { refs.push([p, ici]); return m; });
+    a.code.replace(/\b(?:preprocessFileLineNumbers|preprocessFile|execVM|compileScript\s*\[)\s*"([^"%]+\.(?:sqf|hpp|h|inc))"/gi, (m, p) => { refs.push([p, '']); return m; });
+    refs.forEach(([p, base]) => {
+      if (/^[\\/]/.test(p)) return; // fichier d'un mod, pas de la mission
+      const morceaux = [];
+      (base + p.replace(/\\+/g, '/')).toLowerCase().split('/').forEach((m) => { if (m === '..') morceaux.pop(); else if (m && m !== '.') morceaux.push(m); });
+      const cible = morceaux.join('/');
+      const dossier = cible.split('/')[0];
+      if ((dossier === 'hdssystem' || dossier === 'engima') && cible.includes('/') && !aDossier(dossier)) return;
+      if (!present.has(cible)) manquants.add(cible);
+      else if (!vus.has(cible)) { vus.add(cible); file.push(cible); }
+    });
+  }
+  if (manquants.size) {
+    dire('rouge', 'fichier', manquants.size > 1 ? `${manquants.size} fichiers manquent` : 'Un fichier manque', 'Recopie-les depuis le dossier d’origine du script', liste([...manquants].map(montre)));
+  }
+
+  // Tes propres fichiers, sans les lignes HDS.
+  const attendu = {
+    'initserver.sqf': [/#include\s*"mes-parametres\.sqf"/i, /init-systeme\.sqf/i],
+    'initplayerlocal.sqf': [/#include\s*"mes-parametres\.sqf"/i, /hds_fnc_joueurRoles/i],
+    'onplayerrespawn.sqf': [/hds_fnc_joueurRoles/i],
+    'description.ext': [/hds-outils-admin\.hpp/i],
+  };
+  const incomplets = Object.keys(attendu).filter((f) => present.has(f) && lu(f) && !attendu[f].every((re) => re.test(lu(f).code)));
+  if (incomplets.length) dire('rouge', 'copier', 'Des lignes HDS manquent dans tes fichiers', 'Ouvre le fichier d’origine du script et ajoute ses lignes dans le tien', incomplets.join(', '));
+  if (lu('description.ext') && !/^\s*respawn\s*=/im.test(lu('description.ext').code)) dire('orange', 'maison', 'Réapparition non réglée', 'Ajoute respawn = 3; dans description.ext', 'Sans elle, un joueur mort peut ne pas revenir.');
+  if (points.length === avant) ok.push('Fichiers du script');
+
+  /* 2. Fautes d'écriture dans tes deux fichiers */
+  const miens = ['mes-reglages.sqf', 'hdssystem/init-scenario.sqf'];
+  miens.forEach((f) => {
+    const a = lu(f);
+    if (a && a.erreur) dire('rouge', 'crayon', `Faute d’écriture dans ${montre(f)}`, `Regarde vers la ligne ${a.erreur.ligne}`, `Il y a ${a.erreur.quoi}.`);
+  });
+
+  /* 3. La carte */
+  let monde = null;
+  if (sqm) {
+    try { monde = lireSqm(sqm); } catch (e) { dire('orange', 'map', 'Je n’arrive pas à lire mission.sqm', 'Réenregistre ta mission dans l’éditeur, puis relance le diagnostic', e.message); }
+    if (monde && monde.ancien) { dire('orange', 'map', 'mission.sqm vient de l’ancien éditeur', 'Ouvre la mission dans Eden et réenregistre-la'); monde = null; }
+  } else {
+    dire('rouge', 'map', 'Pas de mission.sqm : ta mission n’a pas de carte', 'Dans Arma, ouvre l’éditeur, place tes joueurs, puis enregistre dans ce dossier');
+  }
+
+  const joueurs = monde ? monde.objets.filter((o) => o.jouable) : [];
+  if (monde) {
+    const debut = points.length;
+    if (!joueurs.length) dire('rouge', 'groupe', 'Aucun joueur sur la carte', 'Place un soldat BLUFOR et coche « Joueur » ou « Jouable »');
+    else if (joueurs.length === 1) dire('info', 'groupe', 'Un seul joueur', 'Pour jouer à plusieurs, coche « Jouable » sur d’autres soldats');
+    const ailleurs = joueurs.filter((o) => o.camp.toLowerCase() !== 'west');
+    if (ailleurs.length) dire('rouge', 'groupe', `${ailleurs.length} joueur(s) pas en BLUFOR`, 'Passe-les en BLUFOR dans l’éditeur', 'Le script ne les fait pas réapparaître à la base, et les ennemis peuvent les ignorer.');
+    const sansNom = joueurs.filter((o) => !o.nom).length;
+    if (sansNom) dire('info', 'tag', `${sansNom} joueur(s) sans nom de variable`, 'Nomme-les si tu veux leur donner un rôle');
+    if (points.length === debut) ok.push(`${joueurs.length} joueurs`);
+  }
+
+  /* 4. Tes réglages, comparés à la carte */
+  const reglages = lu('mes-reglages.sqf');
+  const lists = {};
+  if (reglages) {
+    reglages.code.replace(/([A-Za-z_]\w*)\s*=(?!=)\s*\[([^[\]]*)\]/g, (m, cle, corps) => {
+      lists[cle.toLowerCase()] = corps.split(',').map((x) => x.trim()).filter(Boolean)
+        .map((x) => ({ texte: x.replace(/^["']|["']$/g, ''), guillemets: /^["']/.test(x) }));
+      return m;
+    });
+  }
+
+  if (monde && reglages) {
+    const debut = points.length;
+    const nommes = monde.objets.filter((o) => o.nom);
+    const tous = nommes.map((o) => o.nom);
+    const introuvables = [];
+    const vusNoms = new Set();
+    Object.entries(LISTES_OBJETS).forEach(([cle, role]) => (lists[cle] || []).forEach((x) => {
+      if (x.guillemets) dire('rouge', 'tag', `${role} : enlève les guillemets`, `Écris ${x.texte} sans guillemets dans mes-reglages.sqf`);
+      else if (!tous.some((t) => t.toLowerCase() === x.texte.toLowerCase()) && !vusNoms.has(x.texte)) {
+        vusNoms.add(x.texte);
+        const proche = nomProche(x.texte, tous);
+        introuvables.push({ x: x.texte, role, proche });
+      }
+    }));
+    Object.entries(LISTES_JOUEURS).forEach(([cle, role]) => (lists[cle] || []).forEach((x) => {
+      if (!x.guillemets) { dire('rouge', 'tag', `${role} : mets des guillemets`, `Écris "${x.texte}" dans mes-reglages.sqf`); return; }
+      const exact = nommes.find((o) => o.nom === x.texte);
+      if (exact) {
+        if (!exact.jouable) dire('orange', 'groupe', `${role} : ${x.texte} n’est pas jouable`, 'Coche « Jouable » sur ce soldat dans l’éditeur');
+        return;
+      }
+      const casse = tous.find((t) => t.toLowerCase() === x.texte.toLowerCase());
+      if (casse) dire('rouge', 'tag', `${role} : les majuscules comptent`, `Écris "${casse}" et non "${x.texte}"`);
+      else introuvables.push({ x: x.texte, role, proche: nomProche(x.texte, joueurs.map((o) => o.nom).filter(Boolean)) });
+    }));
+    introuvables.forEach(({ x, role, proche }) => dire('rouge', 'tag', `${role} : « ${x} » n’est pas sur la carte`,
+      proche ? `Tu voulais peut-être dire ${proche}` : `Donne ce nom de variable dans l’éditeur, ou retire-le de mes-reglages.sqf`));
+    if (points.length === debut) ok.push('Noms des joueurs et des objets');
+
+    const base = (lists.hdsnombase && lists.hdsnombase[0]) ? lists.hdsnombase[0].texte : 'hds_base_newhds';
+    if (monde.marqueurs.includes(base)) ok.push('Marqueur de base');
+    else {
+      const proche = nomProche(base, monde.marqueurs) || monde.marqueurs.find((m) => /base/i.test(m));
+      dire('rouge', 'drapeau', `Pas de marqueur « ${base} »`,
+        proche ? `Renomme ton marqueur ${proche} en ${base}, ou écris ${proche} dans tes réglages` : `Place un marqueur sur ta base et nomme-le ${base}`,
+        'Sans lui, un otage ramené ne compte jamais.');
+    }
+
+    const sansPc = !(lists.sontdesconsolesdemission || lists.sontdespostesdecommunications || []).length;
+    if (sansPc) dire('info', 'puce', 'Pas de PC de mission', 'Nomme un ordinateur et ajoute-le à sontdesconsolesdemission pour générer des missions en jeu');
+  }
+
+  if (reglages) {
+    const admins = (lists.hds_administrateurs || []).map((x) => x.texte);
+    if (/hds_console_admins_seuls\s*=\s*true/i.test(reglages.code) && lists.hds_administrateurs && !admins.length) dire('rouge', 'cadenas', 'PC réservé aux administrateurs, mais il n’y en a aucun', 'Ajoute ton UID Steam dans hds_administrateurs');
+    else if (admins.length === 1 && admins[0] === UID_FOURNI) dire('info', 'cadenas', 'L’administrateur est celui fourni avec le script', 'Si ce n’est pas toi, mets ton UID Steam');
+  }
+
+  /* 5. Ton scénario */
+  const scen = lu('hdssystem/init-scenario.sqf');
+  if (scen && !scen.erreur) {
+    const debut = points.length;
+    const connues = new Set();
+    Object.keys(textes).forEach((c) => {
+      if (!/\.sqf$/.test(c) || c === 'hdssystem/init-scenario.sqf' || c.includes('_archive/')) return;
+      lu(c).code.replace(/\b((?:hds_)?fnc_\w+)\s*=\s*(?:compile\w*\b|\{)/gi, (m, f) => { connues.add(f.toLowerCase()); return m; });
+    });
+    const appels = [...new Set(scen.nu.match(/\b(?:hds_)?fnc_\w+/gi) || [])];
+    const inconnues = appels.filter((f) => !connues.has(f.toLowerCase()));
+    if (connues.size && inconnues.length) {
+      const proche = nomProche(inconnues[0], [...connues]);
+      dire('rouge', 'crayon', `Fonction inconnue : ${inconnues[0]}`, proche ? `Tu voulais peut-être dire ${proche}` : 'Regénère le scénario avec le générateur', liste(inconnues));
+    }
+    if (!appels.some((f) => !/fnc_(renfort_init|scenario_init|hds_vie_civile)$/i.test(f))) {
+      dire('orange', 'trajet', 'Aucune mission au lancement', 'Écris une étape avec le générateur, ou passe par le PC de mission en jeu');
+    }
+    const taille = carte && TAILLE_CARTE[carte[1].toLowerCase()];
+    const positions = [];
+    scen.nu.replace(/\[\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*-?\d+(?:\.\d+)?\s*\]/g, (m, x, y) => { positions.push([Number(x), Number(y)]); return m; });
+    if (taille) {
+      const dehors = positions.filter(([x, y]) => x < -100 || y < -100 || x > taille || y > taille);
+      if (dehors.length) dire('rouge', 'map', `${dehors.length} position(s) hors de la carte`, 'Reprends les coordonnées sur ta carte dans l’éditeur', liste(dehors.map(([x, y]) => `${x}, ${y}`), 3));
+    }
+    if (positions.filter(([x, y]) => x === 4506.92 && y === 5729.59).length >= 3) dire('orange', 'map', 'La position d’exemple est restée', 'Remplace-la par tes propres coordonnées');
+    const mods = [];
+    if (/["']rhs\w*["']/i.test(scen.code)) mods.push('RHS');
+    if (/["']cup_\w*["']/i.test(scen.code)) mods.push('CUP');
+    if (mods.length) dire('info', 'bouclier', `Ennemis ${mods.join(' et ')} dans le scénario`, `Active ${mods.join(' et ')} sur le serveur, sinon une faction du jeu les remplace`);
+    if (!points.slice(debut).some((p) => p.niveau !== 'info')) ok.push('Scénario');
+  }
+
+  if (monde) {
+    const mods = [...new Set(monde.addons.filter((a) => !/^(a3_|cba_)/i.test(a)).map((a) => a.split('_')[0]))];
+    if (mods.length) dire('info', 'bouclier', 'Ta carte utilise des mods', 'Ils doivent être activés pour jouer', liste(mods));
+  }
+
+  const ordre = { rouge: 0, orange: 1, info: 2 };
+  points.sort((a, b) => ordre[a.niveau] - ordre[b.niveau]);
+  return { points, ok };
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { generate, generateParams, lireReglages, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
+  module.exports = { diagnostiquer, lireSqm, analyserSqf, generate, generateParams, lireReglages, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
 }
 
 /* ====== Compréhension du texte SANS IA : description en français -> étapes ======
@@ -3852,14 +4339,152 @@ SOMBRE.addEventListener('change', () => { if (!themeChoix) appliqueTheme(); });
 /* Il prend toute la largeur : une page d'aide coincee dans la colonne
    de droite serait illisible. On cache donc le parcours et les deux
    colonnes plutot que d'ouvrir un quatrieme onglet de sortie. */
-function showWiki(on) {
-  document.body.classList.toggle('wiki-on', on);
-  $('paneWiki').hidden = !on;
-  $('flow').hidden = on;
-  document.querySelector('.cols').hidden = on;
-  $('wikiBtn').setAttribute('aria-pressed', String(on));
-  $('wikiT').textContent = on ? 'Retour au g\u00e9n\u00e9rateur' : 'Wiki';
-  if (on) window.scrollTo({ top: 0, behavior: 'smooth' });
+/* Le wiki et le diagnostic prennent la place du générateur. */
+function montrerVue(vue) {
+  document.body.classList.toggle('wiki-on', !!vue);
+  $('paneWiki').hidden = vue !== 'wiki';
+  $('paneDiag').hidden = vue !== 'diag';
+  $('flow').hidden = !!vue;
+  document.querySelector('.cols').hidden = !!vue;
+  $('wikiBtn').setAttribute('aria-pressed', String(vue === 'wiki'));
+  $('diagBtn').setAttribute('aria-pressed', String(vue === 'diag'));
+  $('wikiT').textContent = vue === 'wiki' ? 'Retour au générateur' : 'Wiki';
+  if (vue) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showWiki(on) { montrerVue(on ? 'wiki' : null); }
+
+/* ---------- diagnostic : lire le dossier, montrer le résultat ---------- */
+const DG_IGNORE = /^(sauvegardes|archive|generateur|outils|wiki|\.git)$/i;
+let diagSource = null; // dernier dossier choisi
+
+/* Un dossier ouvert avec l'accès direct (Chrome, Edge, page locale). */
+async function sourceDossier(poignee) {
+  const fichiers = new Map();
+  const parcourir = async (dossier, prefixe, prof) => {
+    for await (const [nom, h] of dossier.entries()) {
+      if (h.kind === 'directory') {
+        // À la racine, on ne descend que dans ce qui peut être une mission.
+        if (prof < 6 && !DG_IGNORE.test(nom) && (prof > 0 || /^(hdssystem|engima)$/i.test(nom))) await parcourir(h, prefixe + nom + '/', prof + 1);
+      } else fichiers.set((prefixe + nom).toLowerCase(), () => h.getFile());
+    }
+  };
+  await parcourir(poignee, '', 0);
+  return { nom: poignee.name, fichiers };
+}
+/* Un dossier choisi avec le sélecteur ordinaire : tous les navigateurs. */
+function sourceFichiers(liste) {
+  const fichiers = new Map();
+  let nom = '';
+  for (const f of liste) {
+    const morceaux = (f.webkitRelativePath || f.name).split('/');
+    nom = morceaux.length > 1 ? morceaux[0] : nom;
+    fichiers.set(morceaux.slice(1).join('/').toLowerCase(), async () => f);
+  }
+  const missions = [...liste].map((f) => (f.webkitRelativePath || '').split('/'))
+    .filter((m) => m.length === 3 && m[2].toLowerCase() === 'mission.sqm').map((m) => m[1]);
+  return { nom, fichiers, missions };
+}
+
+async function lancerDiagnostic(source) {
+  const res = $('diagRes');
+  diagSource = source;
+  $('diagDepart').hidden = false;
+  const chemins = [...source.fichiers.keys()].filter((c) => !DG_IGNORE.test(c.split('/')[0]));
+  const estMission = ['mission.sqm', 'description.ext', 'initserver.sqf', 'mes-reglages.sqf'].some((f) => source.fichiers.has(f))
+    || chemins.some((c) => c.startsWith('hdssystem/'));
+  if (!estMission) {
+    const dedans = source.missions || [];
+    res.replaceChildren(h('div', { class: 'dg-verdict c-orange' },
+      h('strong', { text: 'Ce n’est pas un dossier de mission' }),
+      h('span', { text: dedans.length ? 'Choisis plutôt : ' + dedans.slice(0, 5).join(', ') : 'Choisis le dossier qui contient mission.sqm' })));
+    return;
+  }
+  let bilan;
+  try {
+    const textes = {};
+    let sqm = null;
+    for (const c of chemins) {
+      const script = /\.(sqf|hpp|ext|h|inc)$/.test(c);
+      if (!script && c !== 'mission.sqm') continue;
+      const f = await source.fichiers.get(c)();
+      const octets = new Uint8Array(await f.arrayBuffer());
+      if (script) textes[c] = decoderTexte(octets); else sqm = octets;
+    }
+    bilan = diagnostiquer({ nom: source.nom, chemins, textes, sqm });
+  } catch (e) {
+    res.replaceChildren(h('div', { class: 'dg-verdict c-red' },
+      h('strong', { text: 'Lecture impossible' }),
+      h('span', { text: 'Choisis à nouveau le dossier. ' + e.message })));
+    return;
+  }
+  montrerBilan(source.nom, bilan);
+}
+
+function dgIcone(nom) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', 'wi');
+  s.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  u.setAttribute('href', '#gw-' + nom);
+  s.append(u);
+  return s;
+}
+
+function montrerBilan(nom, { points, ok }) {
+  const nb = (n) => points.filter((p) => p.niveau === n).length;
+  const rouges = nb('rouge');
+  const oranges = nb('orange');
+  const [couleur, icone, titre] = rouges ? ['red', 'alerte', `${rouges} chose${rouges > 1 ? 's' : ''} à corriger`]
+    : oranges ? ['orange', 'oeil', `Ça peut démarrer : ${oranges} chose${oranges > 1 ? 's' : ''} à vérifier`]
+      : ['green', 'ok', 'Tout est prêt'];
+  const carte = (p) => {
+    const c = { rouge: 'red', orange: 'orange', info: 'blue' }[p.niveau];
+    return h('div', { class: 'gw-fix c-' + c },
+      h('div', { class: 'gw-fix-q' }, h('span', { class: 'gw-ic' }, dgIcone(p.icone)),
+        h('div', null, h('b', { text: p.titre }), p.detail ? h('small', { text: p.detail }) : null)),
+      h('div', { class: 'gw-fix-a' }, dgIcone('fleche'), h('span', { text: p.faire })));
+  };
+  const bloc = (niveau, texte) => {
+    const liste = points.filter((p) => p.niveau === niveau);
+    return liste.length ? [h('h3', { class: 'gw-h', text: texte }), h('div', { class: 'gw-grid gw-fixes' }, liste.map(carte))] : [];
+  };
+  $('diagDepart').hidden = true;
+  $('diagRes').replaceChildren(
+    h('div', { class: 'dg-verdict c-' + couleur },
+      h('span', { class: 'gw-ic' }, dgIcone(icone)),
+      h('div', null, h('strong', { text: titre }), h('span', { text: nom })),
+      h('button', { type: 'button', class: 'guide-b', onclick: () => relancerDiagnostic() }, 'Relancer'),
+      diagSource.poignee ? h('button', { type: 'button', class: 'guide-b', onclick: () => choisirPourDiagnostic() }, 'Autre dossier') : null),
+    ...bloc('rouge', 'À corriger'),
+    ...bloc('orange', 'À vérifier'),
+    ...bloc('info', 'Bon à savoir'),
+    ...(ok.length ? [h('h3', { class: 'gw-h', text: 'C’est bon' }), h('div', { class: 'dg-ok' }, ok.map((x) => h('span', null, dgIcone('ok'), x)))] : []),
+    h('p', { class: 'gw-small gw-center', text: 'Le diagnostic lit tes fichiers, il ne lance pas le jeu. Pense à activer CBA_A3, puis teste en jeu.' }));
+}
+
+async function choisirPourDiagnostic() {
+  if (!PEUT_ECRIRE) {
+    const champ = $('diagDossier');
+    champ.value = ''; // le même dossier doit pouvoir être rechoisi
+    champ.click();
+    return;
+  }
+  let poignee;
+  try {
+    poignee = await window.showDirectoryPicker({ id: 'hds-mission', mode: 'read' });
+  } catch (e) {
+    if (e.name !== 'AbortError') dire('Ce dossier ne peut pas être ouvert');
+    return;
+  }
+  lancerDiagnostic(Object.assign(await sourceDossier(poignee), { poignee }));
+}
+/* Avec l'accès direct, on relit le dossier. Sinon le navigateur ne garde
+   qu'une photo des fichiers : il faut le choisir à nouveau. */
+async function relancerDiagnostic() {
+  if (diagSource && diagSource.poignee) {
+    try { lancerDiagnostic(Object.assign(await sourceDossier(diagSource.poignee), { poignee: diagSource.poignee })); return; } catch (e) { /* on redemande */ }
+  }
+  choisirPourDiagnostic();
 }
 
 const WK_PAGES = { script: ['wkTabScript', 'wkScript'], depan: ['wkTabDepan', 'wkDepan'], gen: ['wkTabGen', 'wkGen'] };
@@ -4184,11 +4809,20 @@ function bindAll() {
   $('wikiBtn').addEventListener('click', () => showWiki($('paneWiki').hidden));
   $('themeBtn').addEventListener('click', basculeTheme);
   $('goWiki').addEventListener('click', () => { showWiki(true); setWiki('script'); });
+  const ouvrirDiag = async () => {
+    montrerVue('diag');
+    // La mission déjà ouverte pour enregistrer est vérifiée tout de suite.
+    if (mission) lancerDiagnostic(Object.assign(await sourceDossier(mission), { poignee: mission }));
+  };
+  $('diagBtn').addEventListener('click', () => ($('paneDiag').hidden ? ouvrirDiag() : montrerVue(null)));
+  $('diagChoisir').addEventListener('click', choisirPourDiagnostic);
+  $('diagDossier').addEventListener('change', (e) => { if (e.target.files.length) lancerDiagnostic(sourceFichiers(e.target.files)); });
+  $('diagNote').hidden = PEUT_ECRIRE;
   for (const nom of Object.keys(WK_PAGES)) $(WK_PAGES[nom][0]).addEventListener('click', () => setWiki(nom));
   $('paneWiki').addEventListener('click', (e) => {
     const lien = e.target.closest('[data-page]');
     if (!lien) return;
-    setWiki(lien.dataset.page);
+    if (lien.dataset.page === 'diag') ouvrirDiag(); else setWiki(lien.dataset.page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('tabClair').addEventListener('click', () => setTab('clair'));
@@ -4226,7 +4860,7 @@ function bindAll() {
     if (b) { e.preventDefault(); showTip(b); }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('paneWiki').hidden) { showWiki(false); $('wikiBtn').focus(); return; }
+    if (e.key === 'Escape' && document.body.classList.contains('wiki-on')) { const b = $($('paneDiag').hidden ? 'wikiBtn' : 'diagBtn'); montrerVue(null); b.focus(); return; }
     if (e.key === 'Escape') { hideTip(); if (!$('addMenu').hidden) { closeMenu(); $('addBtn').focus(); } }
   });
 }

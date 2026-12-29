@@ -39,6 +39,8 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 
 Son bouton « Wiki » est une version graphique écrite en HTML dans la page (`section#paneWiki`, styles `gw-*`) : des cartes, des couleurs, très peu de texte (vert : à l'utilisateur ; gris : système). Elle donne les mêmes faits que `wiki/*.md` : changer les deux ensemble.
 
+Son bouton « Diagnostic » (`diagnostiquer`, `lireSqm`) lit un dossier de mission, `mission.sqm` binarisé compris. Ses règles décrivent le script : un nouveau fichier requis, un nouveau réglage ou un nouveau contrat (marqueur, nom de variable) se reporte dans `diagnostiquer`. Ne jamais y ajouter une règle qui ne correspond pas à un vrai comportement du code : une fausse alerte fait perdre confiance.
+
 ## Vérifier
 
 Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans test en jeu. On peut vérifier la syntaxe avec HEMTT (`hemtt check`) sur une copie des `.sqf` placée dans un projet jetable (`.hemtt/project.toml`, `addons/x/config.cpp` avec `requiredVersion = 2.18`).
