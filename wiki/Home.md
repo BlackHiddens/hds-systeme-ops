@@ -13,6 +13,38 @@ hds-ops fonctionne en synergie avec les sous-projets ci-dessous appelés **modul
 
 ***
 
+# Comment ça marche
+
+Au lancement, la mission fait quatre choses, dans cet ordre :
+
+| # | Fichier | Ce qu'il fait | À vous ? |
+|:-:|---|---|:-:|
+| 1 | `initserver.sqf` | Démarre tout | non |
+| 2 | `mes-reglages.sqf` | Donne les noms de vos joueurs et de vos objets | **oui** |
+| 3 | `hdssystem` | Le système : ennemis, civils, missions, renforts | non |
+| 4 | `hdssystem\init-scenario.sqf` | Déroule votre mission, ligne par ligne | **oui** |
+
+Chaque joueur reçoit, à son arrivée et après une mort, les capacités et les menus de son rôle.
+
+Vous ne modifiez donc que **deux fichiers**, en plus de votre carte (`mission.sqm`) : avec le générateur, ou à la main.
+
+## Lire une ligne de mission
+
+Une ligne, c'est : les réglages entre crochets, puis ce que vous voulez.
+
+```sqf
+[[4506.92,5729.59,0], 1, 6, 500, false] spawn fnc_hds_occupations;
+// [où, difficulté, faction, rayon, zone visible sur la carte]
+```
+
+| Pour avoir | La ligne se termine par |
+|---|---|
+| des missions automatiques | `fnc_hds_missions` |
+| des ennemis dans une zone | `fnc_hds_occupations` |
+| un ennemi qui réagit s'il vous repère | `fnc_tactique_plannification` |
+| une contre-attaque | `fnc_tactique_contreattaque` |
+| une tâche à accomplir | `fnc_scenario_otage` (ou `_detruire`, `_collecter`, `_securiser`, `_voler`…) |
+
 # 1. Installer
 
 Il faut **CBA_A3**, et rien d'autre. ACE3, RHS, CUP… sont facultatifs : le script les détecte tout seul.
@@ -65,7 +97,7 @@ hds_debug_choix = "AUTO";
 |---|---|
 | `sontdesmanageurs` | Chef : ingénieur, médecin, appel de renfort |
 | `sontdesexpertcoms` | Opérateur radio : appel de renfort |
-| `sontdesmedecins` | Médecin (avec ACE3 ; sans ACE3, prenez un slot médecin dans l'éditeur) |
+| `sontdesmedecins` | Médecin |
 | `sontdesingenieurs` | Ingénieur et démineur |
 | `sontdespilotes`, `sontdescontractor` | Rien pour l'instant |
 

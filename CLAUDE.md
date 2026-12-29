@@ -37,6 +37,8 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 
 `generateur/generateur-hds-ops.html` : page autonome, livrée avec la mission et aussi publiée en ligne. Elle exporte ses fonctions (`module.exports`) et se teste sous Playwright. Ouverte en local (Chrome, Edge), elle écrit `mes-reglages.sqf` et `init-scenario.sqf` dans la mission, après copie de l'ancien dans `sauvegardes/`.
 
+Son bouton « Wiki » affiche `wiki/Home.md` et `wiki/Depannage.md`, recopiés tels quels dans les blocs `<script type="text/markdown">` (`md-script`, `md-depannage`) : après une modification du wiki, les recopier. Le lecteur (`rendreMd`) ne connaît que titres, listes, tableaux, code, gras et liens.
+
 ## Vérifier
 
 Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans test en jeu. On peut vérifier la syntaxe avec HEMTT (`hemtt check`) sur une copie des `.sqf` placée dans un projet jetable (`.hemtt/project.toml`, `addons/x/config.cpp` avec `requiredVersion = 2.18`).

@@ -65,9 +65,9 @@ sont chargés), puis « Enregistrer » écrit le fichier de l'onglet affiché.
 L'ancien est copié dans sauvegardes\ avant d'être remplacé. Firefox :
 copier-coller.
 
-Son bouton « Guide » répond aux questions d'installation : quels
-dossiers copier, lesquels ne jamais ouvrir, les mods nécessaires, et
-quoi faire quand ça ne démarre pas. À lire en premier.
+Son bouton « Wiki » explique en simple comment marche le script, quoi
+copier, les mods nécessaires et quoi faire quand ça ne démarre pas. À
+lire en premier.
 
 En mode « Scénario privé », l'onglet « En clair » dessine la carte de
 tes étapes : une épingle numérotée par position, son rayon, le trajet
