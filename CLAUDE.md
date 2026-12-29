@@ -41,6 +41,8 @@ Son bouton « Wiki » est une version graphique écrite en HTML dans la page (`s
 
 Son bouton « Diagnostic » (`diagnostiquer`, `lireSqm`) lit un dossier de mission, `mission.sqm` binarisé compris. Ses règles décrivent le script : un nouveau fichier requis, un nouveau réglage ou un nouveau contrat (marqueur, nom de variable) se reporte dans `diagnostiquer`. Ne jamais y ajouter une règle qui ne correspond pas à un vrai comportement du code : une fausse alerte fait perdre confiance.
 
+La case « journal » (`analyserJournal`) traduit les lignes écrites en jeu : un message `ERREUR`/`ALERTE` ajouté ou reformulé se reporte dans `DG_MESSAGES`, un nouveau `.sqf` dans `DG_SCRIPTS`.
+
 ## Vérifier
 
 Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans test en jeu. On peut vérifier la syntaxe avec HEMTT (`hemtt check`) sur une copie des `.sqf` placée dans un projet jetable (`.hemtt/project.toml`, `addons/x/config.cpp` avec `requiredVersion = 2.18`).

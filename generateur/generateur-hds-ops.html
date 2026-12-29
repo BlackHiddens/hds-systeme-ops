@@ -425,6 +425,9 @@ body.wiki-on .bar { display: none !important; }
 .dg-ok span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--ok-soft); color: var(--ink); font-size: 13.5px; font-weight: 600; }
 .dg-ok .wi { color: var(--ok); stroke-width: 3; }
 .gw-next.gw-first { margin-top: 0; }
+#journalDepart { margin-top: 18px; }
+#journalTexte { align-self: stretch; min-height: 110px; font: 12px/1.55 var(--mono); }
+#journalRes .dg-verdict { margin-top: 18px; }
 #diagRes > .dg-verdict:not(:first-child), #diagDepart:not([hidden]) + #diagRes .dg-verdict { margin-top: 18px; }
 /* ---------- le wiki : des images d'abord, peu de mots ---------- */
 .wiki { max-width: 980px; margin: 0 auto; }
@@ -739,6 +742,14 @@ body.wiki-on .bar { display: none !important; }
 <p class="gw-small" id="diagNote">Si le navigateur parle d’« importer » des fichiers, aucun ne quitte ta machine.</p>
 </div>
 <div id="diagRes" aria-live="polite"></div>
+<div class="gw-panel c-orange" id="journalDepart">
+<span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span>
+<p class="dg-titre">Un souci pendant la partie ?</p>
+<p class="gw-small">En jeu : <b>Échap</b> → <b>HDS — Outils admin</b> → <b>Copier le journal</b>. Puis colle ici.</p>
+<textarea id="journalTexte" rows="5" spellcheck="false" placeholder="===== RAPPORT HDS =====" aria-label="Journal copié depuis le jeu"></textarea>
+<button type="button" class="btn" id="journalLire">Analyser le journal</button>
+</div>
+<div id="journalRes" aria-live="polite"></div>
 </section>
 <section class="wiki" id="paneWiki" hidden aria-label="Le wiki">
 <div class="gw-head">
@@ -789,7 +800,7 @@ body.wiki-on .bar { display: none !important; }
 <div id="wkDepan" hidden>
 <button type="button" class="gw-next gw-first" data-page="diag"><svg class="wi" aria-hidden="true"><use href="#gw-loupe"/></svg> Lancer le diagnostic de ma mission <svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></button>
 <h3 class="gw-h">Toujours coincé ? Regarde le journal du jeu</h3>
-<div class="gw-panel c-blue"><span class="gw-keys"><kbd>Échap</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>HDS — Outils admin</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Copier le journal</kbd></span><p class="gw-small">La première ligne <b class="gw-bad">ALERTE</b> ou <b class="gw-bad">ERREUR</b> dit ce qui manque.</p></div>
+<div class="gw-panel c-blue"><span class="gw-keys"><kbd>Échap</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>HDS — Outils admin</kbd><i><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg></i><kbd>Copier le journal</kbd></span><p class="gw-small">Colle-le dans <b>Diagnostic</b> : il dit ce qui vient de toi, et ce qui vient du script.</p></div>
 <h3 class="gw-h">Ce qui coince</h3>
 <div class="gw-grid gw-fixes"><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-power"/></svg></span><b>Rien ne se lance</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Active <b>CBA_A3</b>, serveur et joueurs</span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-groupe"/></svg></span><b>Un joueur n’a pas ses capacités</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>avec</b> guillemets : <code>"chef_alpha_0"</code></span></div></div><div class="gw-fix c-orange"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-fichier"/></svg></span><b>Un arsenal ou le PC ne fait rien</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son nom <b>sans</b> guillemets : <code>arsenal_alpha_0</code></span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-drapeau"/></svg></span><b>L’otage ramené ne compte pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Marqueur de base = le nom dans <code>hdsnombase</code></span></div></div><div class="gw-fix c-blue"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-balai"/></svg></span><b>Une mission ne finit pas</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Sur le PC : <b>Nettoyer la mission</b></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-cible"/></svg></span><b>Pas la bonne faction</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Son mod est absent : une faction du même camp la remplace</span></div></div><div class="gw-fix c-teal"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-maison"/></svg></span><b>Aucun civil</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Normal loin des maisons. Ils naissent près des joueurs</span></div></div><div class="gw-fix c-violet"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-bouclier"/></svg></span><b>Pas de console de debug</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Ton UID Steam dans <code>description.ext</code></span></div></div><div class="gw-fix c-red"><div class="gw-fix-q"><span class="gw-ic"><svg class="wi" aria-hidden="true"><use href="#gw-alerte"/></svg></span><b>J’ai cassé un fichier système</b></div><div class="gw-fix-a"><svg class="wi" aria-hidden="true"><use href="#gw-fleche"/></svg><span>Reprends le fichier d’origine</span></div></div></div>
 <h3 class="gw-h">Régler en pleine partie</h3>
@@ -2478,8 +2489,158 @@ function diagnostiquer({ nom, chemins, textes, sqm }) {
   return { points, ok };
 }
 
+/* ---------- diagnostic : lire le journal copié depuis le jeu ---------- */
+/* Les scripts livrés : c'est ce qui dit si une erreur vient du script ou d'un
+   mod. À tenir à jour avec les .sqf du dépôt. */
+const DG_SCRIPTS = new Set(('action-admin ajouteraction apprehender arsenaux base-marqueur choisir-groupe choisir-groupes choisir-hommes choisir-vehicule choisir-vehicules circuit-routier classer-groupe collecter configandstart console-mission console-serveur contre-attaque copier debug-carte debug-mode detruire dump equipercommejoueurs export export-demande export-recoit export-terrain faction-du-terrain fnc_mission_creermarqueur fnc_tactique_groupedecombat fnc_tactique_helicocombat fnc_tactique_missionassautvehicule fnc_tactique_missionrenforcer fnc_tactique_missionsassaut fnc_tactique_renfortvehiculer h-ajouteractionrenfort h-compat h-groupeia h-groupeiaperso h-groupeiarhs h-init h-initrenfortallie h-occupation h-renfortallie h-renfortspawn hds_occupations_civil_init hds_occupations_init headlessclient helicoptere-attaque init-evenements init-plannification init-scenario init-systeme initialisation initplayerlocal initserver insertion-defense joueur-roles lieumedical liste log marqueur_ambiance mes-parametres mes-reglages miradors mission-nettoyer mission-outils mission-placer missions-aleatoires movevehicle objectif_aleatoire objectif_apprehender objectif_cachearmes objectif_capturertenir objectif_communication objectif_infos objectif_liste_place_dans_batiment objectif_logistique objectif_otage objectif_piratage objectif_securiser objectif_tuer onplayerrespawn otage outils-etat outils-ouvrir personnalisee postedecommunication presence-hostile proteger rapport recevoir recrueperso rejoindre renfort renfort-terrestre resoudre scan-civils scan-groupes scan-vehicules securiser starttraffic telecharger vie-civile voitures-garees voler').split(' '));
+/* Ceux-là sont écrits par le générateur : une erreur dedans se règle ici. */
+const DG_A_TOI = new Set(['mes-reglages', 'init-scenario']);
+
+/* Une règle par message réellement écrit par le script :
+   [motif, qui, niveau, icône, titre, quoi faire]. $1 reprend le motif. */
+const DG_MESSAGES = [
+  [/CBA_A3 (?:est )?absent/i, 'toi', 'rouge', 'bouclier', 'CBA_A3 n’était pas activé', 'Active le mod CBA_A3 sur le serveur, puis relance'],
+  [/init-scenario\.sqf est vide ou absent/, 'toi', 'rouge', 'fichier', 'Aucun scénario dans la mission', 'Crée-le ici, puis enregistre-le dans ta mission'],
+  [/^(\S+) : fonction absente de ce depot/, 'toi', 'rouge', 'fichier', 'Un fichier du script manque ($1)', 'Recopie les dossiers hdssystem et engima'],
+  [/aucune localisation de type (.+?) sur (\S+) - aucune mission/, 'toi', 'rouge', 'map', 'Aucun lieu pour les missions sur $2', 'Choisis d’autres types de lieux, puis enregistre'],
+  [/aucune localisation de type (.+?) sur (\S+) - rien a peupler/, 'toi', 'orange', 'map', 'Aucun ennemi placé sur $2', 'Choisis d’autres types de lieux, puis enregistre'],
+  [/(fnc_hds_\w+) doit etre lancee avec spawn/, 'toi', 'rouge', 'fichier', 'Scénario mal écrit : $1', 'Recrée le scénario ici, puis enregistre-le'],
+  [/trafic : le script Engima n'est pas charge/, 'toi', 'orange', 'fichier', 'Pas de circulation civile', 'Recopie le dossier engima'],
+  [/trafic Engima : aucun vehicule civil/, 'info', 'info', 'oeil', 'Aucune circulation civile', 'Rien à faire, sauf si tu en voulais'],
+  [/voitures garees : aucun vehicule civil/, 'info', 'info', 'oeil', 'Aucune voiture civile garée', 'Rien à faire, sauf si tu en voulais'],
+  [/Aucune classe de civil disponible \(population demandee : (.*?)\)/, 'toi', 'orange', 'groupe', 'Pas de civils ($1)', 'Choisis une autre nationalité, ou active son mod'],
+  [/objectif '(.+?)' sans tache - remplace/, 'info', 'info', 'balai', 'Objectif « $1 » remplacé par un autre', 'Rien à faire. S’il revient à chaque fois, envoie ce journal'],
+  [/^miradors :/, 'info', 'info', 'oeil', 'Une tour de guet est restée vide', 'Rien à faire'],
+  [/Aucune composition .+? disponible pour le camp (\S+)|spawnGroup a echoue pour/, 'toi', 'orange', 'radio', 'Un renfort n’a pas pu venir', 'Choisis une autre faction, ou active son mod'],
+  [/les deux appels CBA ont echoue/, 'info', 'info', 'cle', 'Outils admin ouverts par la molette', 'Rien à faire'],
+  [/a demande les outils admin sans y avoir droit/, 'info', 'info', 'cadenas', 'Outils admin refusés à un joueur', 'Si c’est toi, ajoute ton UID Steam aux administrateurs'],
+  [/createDialog a echoue/, 'toi', 'rouge', 'fichier', 'La fenêtre admin ne s’ouvre pas', 'Dans description.ext, garde la ligne #include du script'],
+  [/marqueur '(.+?)' absent de mission\.sqm/, 'info', 'info', 'drapeau', 'Marqueur « $1 » créé tout seul', 'Place-le dans l’éditeur si ta base est ailleurs'],
+  [/poste_de_communication : aucun poste valide/, 'toi', 'orange', 'radio', 'Aucun poste de communication trouvé', 'Donne à l’objet le nom écrit dans tes réglages'],
+  [/(?:Faction inconnue :|Aucune faction resolue pour|Aucune faction disponible pour) ([^—]+)/, 'toi', 'orange', 'cible', 'Faction introuvable : $1', 'Active son mod, ou choisis-en une autre'],
+  [/(?:Rien trouve|Aucun vehicule) pour (\S+) \/|Aucun homme disponible pour (\S+)/, 'toi', 'orange', 'cible', 'La faction $1$2 n’a pas tout ce qu’il faut', 'Choisis une autre faction, ou active son mod'],
+  [/aucune composition de (?:garnison|patrouille)|aucun vehicule de patrouille|Aucune composition disponible|Aucun vehicule fourni/, 'toi', 'orange', 'groupe', 'Des ennemis ne sont pas apparus', 'Choisis une autre faction, ou active son mod'],
+  [/Contre-attaque impossible|Insertion impossible|Aucun appui possible/, 'info', 'info', 'parachute', 'Une riposte ennemie n’a pas pu partir', 'Rien à faire'],
+  [/worldSize nul|Export demande sans demandeur/, null],
+];
+
+function analyserJournal(texte) {
+  const trouves = new Map();
+  let reconnu = false;
+  let ignorees = 0;
+  /* Une même erreur arrive par le journal et par le RPT : on garde le plus
+     grand des deux comptes au lieu de les additionner. */
+  const noter = (cle, point, n, source) => {
+    const p = trouves.get(cle) || Object.assign({ detail: '', comptes: {} }, point);
+    p.comptes[source] = (p.comptes[source] || 0) + n;
+    p.n = Math.max(...Object.values(p.comptes));
+    trouves.set(cle, p);
+  };
+  const point = (qui, niveau, icone, titre, faire, detail) => ({ qui, niveau, icone, titre, faire, detail: detail || '' });
+  const base = (chemin) => chemin.split(/[\\/]/).pop().replace(/\.sqf.*$/i, '').toLowerCase();
+
+  const erreurScript = (nom, ligne, message, n, source) => {
+    const ou = `${nom}.sqf, ligne ${ligne}`;
+    if (DG_A_TOI.has(nom)) {
+      const v = /(?:Undefined variable in expression|Variable ind[ée]finie dans (?:une |l['’])expression)\s*:\s*(\w+)/i.exec(message);
+      noter('sqf:' + ou, v && nom === 'mes-reglages'
+        ? point('toi', 'rouge', 'tag', `« ${v[1]} » n’existe pas sur ta carte`, 'Donne ce nom de variable à un objet, ou retire-le de tes réglages', ou)
+        : point('toi', 'rouge', 'fichier', `Erreur dans ${ou}`, 'Recrée ce fichier ici, puis enregistre-le', message), n, source);
+      return;
+    }
+    noter('sqf:' + ou, point('script', 'rouge', 'alerte', `Erreur dans ${ou}`,
+      'Vérifie ta mission avec « Choisir le dossier ». Si tout est vert, envoie ce journal', message), n, source);
+  };
+
+  let bloc = ''; // message de l'erreur du moteur en cours de lecture
+  for (const brut of String(texte).split(/\r?\n/)) {
+    let n = 1;
+    let l = brut.replace(/\s*<<< x(\d+) >>>\s*$/, (m, x) => { n = Number(x); return ''; });
+    l = l.replace(/^\s*(?:\(distant\)\s*)?(?:\d{1,2}:\d{2}:\d{2}(?:\.\d+)?\s+)?/, '').trim();
+    if (l.startsWith('"') && l.endsWith('"')) l = l.slice(1, -1).replace(/""/g, '"').replace(/^\(distant\)\s*/, '');
+    if (/^=+ (?:RAPPORT|EXTRAIT RPT) HDS/.test(l)) { reconnu = true; continue; }
+
+    const mods = /^mods\s*:\s*(.*)$/.exec(l);
+    if (mods && !/\bCBA\b/.test(mods[1])) l = '[HDS] CBA_A3 absent';
+    const coupe = /^lignes\s*:\s*120 sur (\d+)/.exec(l);
+    if (coupe && Number(coupe[1]) > 120) {
+      noter('coupe', point('info', 'info', 'info', 'oeil', 'Seules les 120 dernières lignes sont là', 'Pour tout voir : « Copier tout le tampon »'), 1, 'e');
+      continue;
+    }
+
+    const hds = /^\[HDS\]((?:\[[^\]]*\])*)\s*(.*)$/.exec(l);
+    if (hds) {
+      reconnu = true;
+      const tags = hds[1] ? hds[1].slice(1, -1).split('][') : [];
+      const niveau = /^(ERREUR|ALERTE|INFO|DEBUG)$/.test(tags[0]) ? tags[0] : '';
+      const source = (niveau ? tags[1] : tags[0]) || 'HDS';
+      const message = hds[2];
+      if (source === 'SQF' && niveau === 'ERREUR') {
+        const quoi = message.split(' | ')[0];
+        const pile = [...((/\| pile: (.*)$/.exec(message) || [])[1] || '').matchAll(/([^:<>\s][^:<>]*?):(-?\d+)/g)];
+        const aNous = pile.find((m) => DG_SCRIPTS.has(base(m[1])));
+        if (aNous) erreurScript(base(aNous[1]), aNous[2], quoi, n, 'journal');
+        else if (pile.length) ignorees += n;
+        else noter('flou:' + quoi, point('info', 'info', 'oeil', 'Erreur sans fichier connu', 'Souvent un mod. Envoie ce journal si la mission se bloque', quoi), n, 'journal');
+        continue;
+      }
+      const exception = /^Exception attrapee : (.*)$/.exec(message);
+      if (exception) {
+        noter('exc:' + source + exception[1], point('script', 'rouge', 'alerte', `Erreur du script (${source.toLowerCase()})`, 'Envoie ce journal à l’auteur du script', exception[1]), n, 'journal');
+        continue;
+      }
+      let connu = false;
+      for (const [motif, qui, niv, icone, titre, faire] of DG_MESSAGES) {
+        const m = motif.exec(message);
+        if (!m) continue;
+        connu = true;
+        if (qui) {
+          const t = titre.replace(/\$(\d)/g, (x, i) => (m[i] || '').trim());
+          noter(qui + t, point(qui, niv, icone, t, faire), n, 'journal');
+        }
+        break;
+      }
+      // Un message que les règles ne connaissent pas ne doit pas disparaître.
+      if (!connu && niveau === 'ERREUR') noter('err:' + message, point('script', 'rouge', 'alerte', `Erreur du script (${source.toLowerCase()})`, 'Envoie ce journal à l’auteur du script', message), n, 'journal');
+      else if (!connu && niveau === 'ALERTE') noter('ale:' + message, point('info', 'info', 'oeil', `Alerte du script (${source.toLowerCase()})`, 'Rien à faire, sauf s’il manque quelque chose en jeu', message), n, 'journal');
+      continue;
+    }
+
+    /* Les erreurs du moteur, telles que le RPT les écrit, sur plusieurs lignes. */
+    if (/^Error in expression/.test(l)) { reconnu = true; bloc = bloc || 'Erreur de script'; continue; }
+    if (/^Error position/.test(l)) continue;
+    const erreur = /^Error (.+)$/.exec(l);
+    if (erreur && bloc) { bloc = erreur[1]; continue; }
+    const fichier = /^File (.+?\.sqf)\b.*?,\s*line (\d+)/i.exec(l);
+    if (fichier && bloc) {
+      const nom = base(fichier[1]);
+      const aNous = /(^|[\\/])(hdssystem|engima)[\\/]/i.test(fichier[1]) || (DG_SCRIPTS.has(nom) && /missions|__cur|^[^\\/]+$/i.test(fichier[1]));
+      if (aNous) erreurScript(nom, fichier[2], bloc, n, 'rpt'); else ignorees += n;
+      bloc = '';
+      continue;
+    }
+    const absent = /(?:Script|Include file) (\S+?\.(?:sqf|hpp))\b.*not found/i.exec(l);
+    if (absent) {
+      reconnu = true;
+      if (/hdssystem|engima/i.test(absent[1]) || DG_SCRIPTS.has(base(absent[1]))) {
+        noter('abs:' + absent[1], point('toi', 'rouge', 'fichier', 'Un fichier du script manque', 'Recopie les dossiers hdssystem et engima', absent[1]), n, 'rpt');
+      } else ignorees += n;
+      continue;
+    }
+    const classe = /No entry '.*config\.bin\/Cfg(?:Vehicles|Weapons|Magazines|Groups)[./]([\w/]+)/i.exec(l);
+    if (classe) {
+      reconnu = true;
+      noter('cls:' + classe[1], point('info', 'info', 'bouclier', `Élément absent du jeu : ${classe[1]}`, 'Active le mod qui le fournit, s’il manque des unités'), n, 'rpt');
+    }
+  }
+
+  const ordre = { rouge: 0, orange: 1, info: 2 };
+  const points = [...trouves.values()].map(({ comptes, ...p }) => p).sort((a, b) => ordre[a.niveau] - ordre[b.niveau]);
+  return { reconnu, points, ignorees };
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { diagnostiquer, lireSqm, analyserSqf, generate, generateParams, lireReglages, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
+  module.exports = { diagnostiquer, analyserJournal, DG_SCRIPTS, lireSqm, analyserSqf, generate, generateParams, lireReglages, describe, preset, defaultState, newStep, readImport, buildPrompt, extractJson, PROMPT_EXAMPLES, STEPS, CONTEXT_FIELDS, PARAM_FIELDS };
 }
 
 /* ====== Compréhension du texte SANS IA : description en français -> étapes ======
@@ -4432,6 +4593,41 @@ function dgIcone(nom) {
   return s;
 }
 
+function dgCarte(p) {
+  const c = { rouge: 'red', orange: 'orange', info: 'blue' }[p.niveau];
+  return h('div', { class: 'gw-fix c-' + c },
+    h('div', { class: 'gw-fix-q' }, h('span', { class: 'gw-ic' }, dgIcone(p.icone)),
+      h('div', null, h('b', { text: p.titre + (p.qui === 'script' && p.n > 1 ? ` (×${p.n})` : '') }), p.detail ? h('small', { text: p.detail }) : null)),
+    h('div', { class: 'gw-fix-a' }, dgIcone('fleche'), h('span', { text: p.faire })));
+}
+
+function montrerJournal() {
+  const texte = $('journalTexte').value;
+  const res = $('journalRes');
+  if (!texte.trim()) { res.replaceChildren(); return; }
+  const { reconnu, points, ignorees } = analyserJournal(texte);
+  const verdict = (couleur, icone, titre, detail) => h('div', { class: 'dg-verdict c-' + couleur },
+    h('span', { class: 'gw-ic' }, dgIcone(icone)),
+    h('div', null, h('strong', { text: titre }), detail ? h('span', { text: detail }) : null));
+  if (!reconnu) {
+    res.replaceChildren(verdict('orange', 'oeil', 'Je ne reconnais pas un journal HDS', 'En jeu : Échap → HDS — Outils admin → Copier le journal'));
+    return;
+  }
+  const de = (qui) => points.filter((p) => p.qui === qui);
+  const toi = de('toi').length;
+  const script = de('script').length;
+  const bloc = (qui, titre) => (de(qui).length ? [h('h3', { class: 'gw-h', text: titre }), h('div', { class: 'gw-grid gw-fixes' }, de(qui).map(dgCarte))] : []);
+  res.replaceChildren(
+    toi ? verdict(de('toi').some((p) => p.niveau === 'rouge') ? 'red' : 'orange', 'alerte', `${toi} chose${toi > 1 ? 's' : ''} à régler chez toi`,
+      script ? `et ${script} erreur${script > 1 ? 's' : ''} venant du script` : '')
+      : script ? verdict('red', 'alerte', `${script} erreur${script > 1 ? 's' : ''} venant du script`, 'Aucun réglage en cause repéré')
+        : verdict('green', 'ok', 'Rien qui bloque la mission', ''),
+    ...bloc('toi', 'À régler chez toi'),
+    ...bloc('script', 'Vient du script'),
+    ...bloc('info', 'Bon à savoir'),
+    ...(ignorees ? [h('p', { class: 'gw-small gw-center', text: `${ignorees} erreur${ignorees > 1 ? 's' : ''} sans lien avec la mission, laissée${ignorees > 1 ? 's' : ''} de côté.` })] : []));
+}
+
 function montrerBilan(nom, { points, ok }) {
   const nb = (n) => points.filter((p) => p.niveau === n).length;
   const rouges = nb('rouge');
@@ -4439,16 +4635,9 @@ function montrerBilan(nom, { points, ok }) {
   const [couleur, icone, titre] = rouges ? ['red', 'alerte', `${rouges} chose${rouges > 1 ? 's' : ''} à corriger`]
     : oranges ? ['orange', 'oeil', `Ça peut démarrer : ${oranges} chose${oranges > 1 ? 's' : ''} à vérifier`]
       : ['green', 'ok', 'Tout est prêt'];
-  const carte = (p) => {
-    const c = { rouge: 'red', orange: 'orange', info: 'blue' }[p.niveau];
-    return h('div', { class: 'gw-fix c-' + c },
-      h('div', { class: 'gw-fix-q' }, h('span', { class: 'gw-ic' }, dgIcone(p.icone)),
-        h('div', null, h('b', { text: p.titre }), p.detail ? h('small', { text: p.detail }) : null)),
-      h('div', { class: 'gw-fix-a' }, dgIcone('fleche'), h('span', { text: p.faire })));
-  };
   const bloc = (niveau, texte) => {
     const liste = points.filter((p) => p.niveau === niveau);
-    return liste.length ? [h('h3', { class: 'gw-h', text: texte }), h('div', { class: 'gw-grid gw-fixes' }, liste.map(carte))] : [];
+    return liste.length ? [h('h3', { class: 'gw-h', text: texte }), h('div', { class: 'gw-grid gw-fixes' }, liste.map(dgCarte))] : [];
   };
   $('diagDepart').hidden = true;
   $('diagRes').replaceChildren(
@@ -4819,6 +5008,9 @@ function bindAll() {
   $('diagBtn').addEventListener('click', () => ($('paneDiag').hidden ? ouvrirDiag() : montrerVue(null)));
   $('diagChoisir').addEventListener('click', choisirPourDiagnostic);
   $('diagDossier').addEventListener('change', (e) => { if (e.target.files.length) lancerDiagnostic(sourceFichiers(e.target.files)); });
+  $('journalLire').addEventListener('click', montrerJournal);
+  // Coller suffit : l'analyse part toute seule.
+  $('journalTexte').addEventListener('paste', () => setTimeout(montrerJournal, 0));
   $('diagNote').hidden = PEUT_ECRIRE;
   for (const nom of Object.keys(WK_PAGES)) $(WK_PAGES[nom][0]).addEventListener('click', () => setWiki(nom));
   $('paneWiki').addEventListener('click', (e) => {

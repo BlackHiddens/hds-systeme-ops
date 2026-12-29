@@ -74,8 +74,8 @@ civilian setFriend [independent, 1];
 
 // ─── Base : point de respawn, et marqueur s'il manque ───
 [] spawn {
-    private _chef = call hds_fnc_baseMarqueur;
-    private _posBase = getPos _chef;
+    call hds_fnc_baseMarqueur;
+    private _posBase = getMarkerPos (hdsnombase select 0);
     [west, _posBase, (hdsnombase select 0)] call BIS_fnc_addRespawnPosition;
     diag_log format ["[HDS] Respawn créé en [%1,%2]", round (_posBase select 0), round (_posBase select 1)];
 };
