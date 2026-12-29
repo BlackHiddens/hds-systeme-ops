@@ -98,6 +98,9 @@ véhicule, à la position choisie. Décoché : tu les poses et les nommes
 toi-même, comme avant. Les déclencheurs d'une tâche libre restent à
 poser à la main.
 
+Collecter : la tâche réussit quand tous les objets sont ramassés. Si
+l'un d'eux est détruit (grenade, explosion), elle échoue.
+
 Capturer une cible : elle se bat tant que sa garde tient. Quand il
 reste moins de trois hommes debout dans son groupe (elle comprise, un
 inconscient compte comme tombé), elle abandonne et lève les mains, et

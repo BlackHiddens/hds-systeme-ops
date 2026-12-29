@@ -30,21 +30,14 @@ if (_Visible isEqualTo false) then {
   [true,[_Tache],[_Description,_TitreTache],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"target"] call BIS_fnc_taskCreate;
 };
 
-//Vérifie si tous les objets ont été détruit
-_TousMorts = false;
-while {_TousMorts isEqualTo false} do {
-    _Reponse = 0;
-    {
-      if (!alive _x) then {_Reponse = _Reponse + 1};
-      } forEach _Cibles;
-      if (_Reponse == count _Cibles) then {_TousMorts = true};
+//Attendre que tout soit détruit. Un contrôle toutes les 2 secondes suffit
+//et ne coûte rien au serveur.
+waitUntil {
+    sleep 2;
+    ({ alive _x } count _Cibles) == 0 || { [_Tache] call BIS_fnc_taskCompleted }
 };
-
-
-//Attendre que la cible soit détruite
-//waitUntil {!alive _Cibles};
 //Mission reussite
-[_Tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
+if !([_Tache] call BIS_fnc_taskCompleted) then { [_Tache,'SUCCEEDED',true] call BIS_fnc_taskSetState; };
 waitUntil{[_Tache] call BIS_fnc_taskCompleted};
 
 //Mode nettoyage activé

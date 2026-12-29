@@ -32,24 +32,24 @@ if (_Visible isEqualTo false) then {
 //appliquer l'ajout d'action sur l'ensemble des objets passé en paramètre via la variable <_Objets>
 {
   _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
-  [_x,"Récupérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",{},{},
+  [_x,"Récupérer",_Icone,_Icone,"_this distance _target < 2 && { damage _target < 1 }","_this distance _target < 2",{},{},
     {
     deleteVehicle _target;
     },
   {},[],1,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_x];
 } forEach _Objets;
 
-//Vérifie si tous les objets ont été détruit
-_TousMorts = false;
-while {_TousMorts isEqualTo false} do {
-    _Reponse = 0;
-    {
-      if (!alive _x) then {_Reponse = _Reponse + 1};
-      } forEach _Objets;
-      if (_Reponse == count _Objets) then {_TousMorts = true};
+//Un contrôle toutes les 2 secondes. Un objet récupéré disparaît ; un objet
+//détruit reste là, cassé : un seul suffit à faire échouer la tâche.
+private _detruit = false;
+waitUntil {
+    sleep 2;
+    _detruit = (_Objets findIf { !isNull _x && { damage _x >= 1 } }) > -1;
+    _detruit || { ({ !isNull _x } count _Objets) == 0 } || { [_Tache] call BIS_fnc_taskCompleted }
 };
-
-[_Tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
+if !([_Tache] call BIS_fnc_taskCompleted) then {
+    [_Tache, ["SUCCEEDED", "FAILED"] select _detruit, true] call BIS_fnc_taskSetState;
+};
 waitUntil{[_Tache] call BIS_fnc_taskCompleted};
 //Mode nettoyage activé
 deleteMarker _NomMarquer;
