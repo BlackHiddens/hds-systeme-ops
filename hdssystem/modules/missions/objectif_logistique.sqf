@@ -13,19 +13,12 @@ _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
 [_marqueurzonedecombat, 0] call hds_fnc_debugMarqueur;
 [_marqueurdemission, var_mission_transparance_marqueur] call hds_fnc_debugMarqueur;
 
-//création du véhicule
-//if (surfaceType (_marqueurdemission call bis_fnc_randomPosTrigger) == "SurfWater") then {/*Cree le vehicule marin*/};
-_ListeRoutes = ((_this select 0) nearRoads (_this select 2));
-_PositionDuVehicule = [(_this select 0),(_this select 2),(_this select 2),2,0,30,0] call BIS_fnc_findSafePos;
-// Dans l'eau, pas de camion et donc pas de tâche : on le ramène sur
-// une route de la zone, à défaut en son centre.
-if (surfaceIsWater _PositionDuVehicule) then {
-  _PositionDuVehicule = if (_ListeRoutes isEqualTo []) then { _this select 0 } else { getPos (selectRandom _ListeRoutes) };
-};
+//création du véhicule, garé au bord d'une route
 _VehiculeTable = ["O_Truck_03_device_F","O_Truck_03_repair_F","O_Truck_03_ammo_F","O_Truck_03_fuel_F"];
 _VehiculeSelect = selectRandom _VehiculeTable;
-
-_Vehicule = _VehiculeSelect createVehicle _PositionDuVehicule;  //Cible
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+_Vehicule = [_VehiculeSelect, _zc, _zr] call hds_fnc_poserVehicule;  //Cible
+_marqueurdemission setMarkerPos (_Vehicule getPos [random ((_this select 2) * 0.4), random 360]);
 (_suivi get "objets") pushBack _Vehicule;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_VehiculeSelect) >> "displayName");
 _nomvariable = format ["Vehicle%1",_rnum];
@@ -43,7 +36,7 @@ _tacheDesc = format ["%1 est un élément de logistique prioritaire. détruisez-
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"destroy"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _Vehicule] call hds_fnc_debugTache;
 
 waitUntil {!alive _Vehicule || [_tache] call BIS_fnc_taskCompleted };
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;

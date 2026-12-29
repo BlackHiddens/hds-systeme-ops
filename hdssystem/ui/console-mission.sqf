@@ -2,8 +2,23 @@
  * PC de mission, côté joueur : les actions sur l'objet et la fenêtre.
  * La fenêtre est bâtie avec les contrôles de base du jeu, sans rien
  * ajouter à description.ext.
- * Chargé par mes-parametres.sqf.
+ * Chargé par mes-parametres.sqf (serveur et joueurs).
  */
+
+// Ce qu'on peut placer soi-même, selon l'objectif choisi.
+hds_console_placables = createHashMapFromArray [
+    ["renseignements", "le document"],
+    ["piratage",       "le terminal"],
+    ["cache",          "la caisse"],
+    ["otage",          "l'otage"],
+    ["hvt",            "la cible"],
+    ["arrestation",    "la cible"],
+    ["communication",  "l'antenne"],
+    ["logistique",     "le véhicule"],
+    ["tenir",          "le bâtiment"]
+];
+// Rayon de la zone où tombe l'élément placé (m).
+hds_rayon_objet = 50;
 
 hds_fnc_consoleInstaller = {
     params [["_objets", []]];
@@ -41,19 +56,30 @@ hds_fnc_consoleInstaller = {
     } forEach (_objets select { _x isEqualType objNull && { !isNull _x } });
 };
 
-// Pose (ou retire) le lieu choisi. [] : lieu au hasard.
+// La valeur choisie dans la liste numéro _i (ordre de création).
+hds_fnc_consoleValeur = {
+    params ["_d", "_i"];
+    private _c = (_d getVariable "hds_combos") select _i;
+    (_c getVariable "hds_valeurs") select (lbCurSel _c)
+};
+
+// Pose (ou retire) le lieu de la mission. [] : lieu au hasard.
 hds_fnc_consoleLieu = {
     params ["_d", "_pos"];
     deleteMarkerLocal "hds_console_choix";
     _d setVariable ["hds_position", _pos];
+    private _rayon = [_d, 1] call hds_fnc_consoleValeur;
+
+    // L'élément placé n'a de sens que dans le cercle.
+    private _objet = _d getVariable ["hds_objet", []];
+    if (_pos isEqualTo [] || { !(_objet isEqualTo []) && { _objet distance2D _pos > _rayon } }) then {
+        [_d, []] call hds_fnc_consoleObjet;
+    };
 
     private _etat = _d getVariable "hds_etat";
     if (_pos isEqualTo []) exitWith {
         _etat ctrlSetText "Clique sur la carte pour choisir le lieu. Sans clic : au hasard.";
     };
-
-    private _rayonCtrl = (_d getVariable "hds_combos") select 1;
-    private _rayon = (_rayonCtrl getVariable "hds_valeurs") select (lbCurSel _rayonCtrl);
 
     private _m = createMarkerLocal ["hds_console_choix", _pos];
     _m setMarkerShapeLocal "ELLIPSE";
@@ -62,6 +88,84 @@ hds_fnc_consoleLieu = {
     _m setMarkerAlphaLocal 0.6;
 
     _etat ctrlSetText format ["Lieu choisi : %1", mapGridPosition _pos];
+};
+
+// Pose (ou retire) l'élément de l'objectif. [] : au hasard.
+hds_fnc_consoleObjet = {
+    params ["_d", "_pos"];
+    deleteMarkerLocal "hds_console_objet";
+    _d setVariable ["hds_objet", _pos];
+    _d setVariable ["hds_placement", false];
+
+    if !(_pos isEqualTo []) then {
+        private _m = createMarkerLocal ["hds_console_objet", _pos];
+        _m setMarkerShapeLocal "ELLIPSE";
+        _m setMarkerSizeLocal [hds_rayon_objet, hds_rayon_objet];
+        _m setMarkerColorLocal "ColorYellow";
+        _m setMarkerAlphaLocal 0.9;
+    };
+    [_d] call hds_fnc_consoleBouton;
+};
+
+// Le bouton suit l'objectif : son libellé dit ce qu'on place.
+hds_fnc_consoleBouton = {
+    params ["_d"];
+    private _bouton = _d getVariable "hds_placer";
+    private _nom = hds_console_placables getOrDefault [[_d, 3] call hds_fnc_consoleValeur, ""];
+    _bouton ctrlShow (_nom != "");
+    _bouton ctrlSetText (switch (true) do {
+        case (_d getVariable ["hds_placement", false]): { "Annuler" };
+        case !((_d getVariable ["hds_objet", []]) isEqualTo []): { "Remettre au hasard" };
+        default { format ["Placer %1", _nom] };
+    });
+};
+
+// Clic sur le bouton « Placer… ».
+hds_fnc_consolePlacer = {
+    params ["_d"];
+    private _etat = _d getVariable "hds_etat";
+
+    if (_d getVariable ["hds_placement", false] || { !((_d getVariable ["hds_objet", []]) isEqualTo []) }) exitWith {
+        [_d, []] call hds_fnc_consoleObjet;
+        _etat ctrlSetText "Placement au hasard.";
+    };
+
+    private _lieu = _d getVariable ["hds_position", []];
+    if (_lieu isEqualTo []) exitWith {
+        _etat ctrlSetText "Choisis d'abord le lieu de la mission sur la carte.";
+    };
+
+    _d setVariable ["hds_placement", true];
+    [_d] call hds_fnc_consoleBouton;
+    _etat ctrlSetText "Clique dans le cercle rouge (molette pour zoomer).";
+
+    // On zoome sur la mission : 50 m ne se voient pas de loin.
+    private _carte = _d getVariable "hds_carte";
+    private _zoom = ((([_d, 1] call hds_fnc_consoleValeur) * 3) / worldSize) min 0.8;
+    _carte ctrlMapAnimAdd [0.4, _zoom, [_lieu select 0, _lieu select 1, 0]];
+    ctrlMapAnimCommit _carte;
+};
+
+// Clic sur la carte : le lieu, ou l'élément si on est en train de le placer.
+hds_fnc_consoleClic = {
+    params ["_d", "_pos"];
+    if !(_d getVariable ["hds_placement", false]) exitWith { [_d, _pos] call hds_fnc_consoleLieu };
+
+    private _etat = _d getVariable "hds_etat";
+    if (_pos distance2D (_d getVariable "hds_position") > ([_d, 1] call hds_fnc_consoleValeur)) exitWith {
+        _etat ctrlSetText "C'est hors du cercle rouge.";
+    };
+    if (surfaceIsWater _pos) exitWith { _etat ctrlSetText "C'est dans l'eau." };
+
+    [_d, _pos] call hds_fnc_consoleObjet;
+
+    // Dire tout de suite s'il y a un bâtiment pour l'accueillir.
+    private _dehors = ([_d, 3] call hds_fnc_consoleValeur) in ["communication", "logistique"];
+    private _batiment = (nearestObjects [_pos, ["House"], hds_rayon_objet])
+        findIf { !((_x buildingPos -1) isEqualTo []) } >= 0;
+    _etat ctrlSetText (
+        ["Aucun bâtiment ici : ce sera dehors.", "Emplacement choisi."] select (_dehors || _batiment)
+    );
 };
 
 hds_fnc_consoleValider = {
@@ -73,7 +177,8 @@ hds_fnc_consoleValider = {
 
     [player, [
         _d getVariable ["hds_position", []],
-        _faction, _rayon, _difficulte, _objectif, _nbTaches, _civils, _renforts, _nbMissions, _lieux
+        _faction, _rayon, _difficulte, _objectif, _nbTaches, _civils, _renforts, _nbMissions, _lieux,
+        _d getVariable ["hds_objet", []]
     ]] remoteExecCall ["hds_fnc_consoleLancer", 2];
 
     _d closeDisplay 1;
@@ -120,6 +225,7 @@ hds_fnc_consoleAfficher = {
 
     private _etat = ["RscText", [_x0 + _marge, _y0 + _h - _ligne - _marge, _wCarte - 2 * _marge, _ligne]] call _fnCtrl;
     _d setVariable ["hds_etat", _etat];
+    _d setVariable ["hds_carte", _carte];
 
     // ─── Réglages ───
     private _px = _x0 + _wCarte;
@@ -142,7 +248,7 @@ hds_fnc_consoleAfficher = {
     ["Ennemi", [["Au hasard", ""]] + _factions, 0] call _fnReglage;
     private _comboRayon = ["Rayon", [["300 m", 300], ["500 m", 500], ["700 m", 700], ["1000 m", 1000], ["1500 m", 1500]], 2] call _fnReglage;
     ["Difficulté", [["Faible", 1], ["Normale", 2], ["Forte", 3], ["Très forte", 4]], 1] call _fnReglage;
-    ["Objectif", [
+    private _comboObjectif = ["Objectif", [
         ["Au hasard", ""],
         ["Libérer un otage", "otage"],
         ["Éliminer une cible", "hvt"],
@@ -155,6 +261,12 @@ hds_fnc_consoleAfficher = {
         ["Capturer et tenir", "tenir"],
         ["Sécuriser la zone", "securiser"]
     ], 0] call _fnReglage;
+
+    // « Placer… » : visible seulement si l'objectif a quelque chose à placer.
+    private _placer = ["RscButton", [_px + _wPanneau * 0.42, _py, _wPanneau * 0.55, _ligne], "Placer"] call _fnCtrl;
+    _d setVariable ["hds_placer", _placer];
+    _py = _py + _ligne * 1.3;
+
     ["Nb d'objectifs", [["1", 1], ["2", 2], ["3", 3], ["4", 4]], 0] call _fnReglage;
     ["Civils", [["Oui", true], ["Non", false]], 0] call _fnReglage;
     ["Renforts ennemis", [["Oui", true], ["Non", false]], 0] call _fnReglage;
@@ -209,7 +321,7 @@ hds_fnc_consoleAfficher = {
         params ["_ctrl", "_bouton", "_mx", "_my"];
         private _debut = _ctrl getVariable ["hds_clic", []];
         if (_bouton == 0 && { !(_debut isEqualTo []) } && { (_debut distance2D [_mx, _my]) < 0.01 }) then {
-            [ctrlParent _ctrl, _ctrl ctrlMapScreenToWorld [_mx, _my]] call hds_fnc_consoleLieu;
+            [ctrlParent _ctrl, _ctrl ctrlMapScreenToWorld [_mx, _my]] call hds_fnc_consoleClic;
         };
     }];
 
@@ -219,7 +331,17 @@ hds_fnc_consoleAfficher = {
         [_d, _d getVariable ["hds_position", []]] call hds_fnc_consoleLieu;
     }];
 
-    _d displayAddEventHandler ["Unload", { deleteMarkerLocal "hds_console_choix" }];
+    _placer ctrlAddEventHandler ["ButtonClick", { [ctrlParent (_this select 0)] call hds_fnc_consolePlacer }];
+
+    // Changer d'objectif annule ce qu'on avait placé.
+    _comboObjectif ctrlAddEventHandler ["LBSelChanged", {
+        [ctrlParent (_this select 0), []] call hds_fnc_consoleObjet;
+    }];
+
+    _d displayAddEventHandler ["Unload", {
+        deleteMarkerLocal "hds_console_choix";
+        deleteMarkerLocal "hds_console_objet";
+    }];
 
     [_d, []] call hds_fnc_consoleLieu;
 

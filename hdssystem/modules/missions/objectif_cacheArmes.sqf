@@ -17,14 +17,13 @@ _CacheTable = ["C_T_supplyCrate_F","C_IDAP_supplyCrate_F"];
 _CacheSelectionner = selectRandom _CacheTable;
 
 //création de la cache à détruire
-_Cache = _CacheSelectionner createVehicle ([_marqueurdemission] call BIS_fnc_randomPosTrigger);
-
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-// Dans une maison s'il y en a une, sinon la cible reste dehors.
-_maison = [getpos _Cache, (_this select 2)] call hds_fnc_maisonAuHasard;
-if !(isNull _maison) then { _Cache setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
+_Cache = createVehicle [_CacheSelectionner, (_this select 0), [], 0, "CAN_COLLIDE"];
 (_suivi get "objets") pushBack _Cache;
+
+// Contre un mur, dans un bâtiment.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+[_Cache, _zc, _zr] call hds_fnc_poserAbrite;
+_marqueurdemission setMarkerPos (_Cache getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache
 _tache = "TacheCache" + _rnum + str((_this select 0));
@@ -36,7 +35,7 @@ _tacheDesc = format ["Détruire %1 se trouvant dans la zone d'opération",(_this
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"box"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _Cache] call hds_fnc_debugTache;
 //--------------------------------------------Condition de fin de mission-----------------------------------
 //Attendre que la caisse soit complètement détruite
 waitUntil {!alive _Cache || [_tache] call BIS_fnc_taskCompleted};

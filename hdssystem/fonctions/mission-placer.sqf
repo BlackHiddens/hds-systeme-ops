@@ -1,0 +1,225 @@
+/*
+ * Où poser ce qu'une mission demande (serveur).
+ * ─────────────────────────────────────────────────────────────
+ * Au hasard, oui, mais cohérent : un otage est assis dos au mur dans un
+ * bâtiment, un document est sur une table, une antenne sur un terrain
+ * plat, un camion au bord d'une route. La zone vient du PC de mission
+ * quand on l'y a choisie, sinon c'est celle de la mission.
+ *
+ * Chargé par hdssystem\modules\missions\h-init.sqf.
+ */
+
+// [suivi, centre, rayon] call hds_fnc_zoneObjet  →  [centre, rayon]
+hds_fnc_zoneObjet = {
+    params ["_suivi", "_centre", "_rayon"];
+    _suivi getOrDefault ["zone", [_centre, _rayon]]
+};
+
+// La maison la plus proche où l'on peut entrer, ou objNull.
+hds_fnc_maisonProche = {
+    params ["_centre", "_rayon"];
+    private _maisons = (nearestObjects [_centre, ["House"], _rayon]) select {
+        !((_x buildingPos -1) isEqualTo [])
+    };
+    _maisons param [0, objNull]
+};
+
+// Premier obstacle entre deux points (ASL) : [point, normale, …] ou [].
+hds_fnc_toucher = {
+    params ["_de", "_vers"];
+    private _r = lineIntersectsSurfaces [_de, _vers, objNull, objNull, true, 1, "GEOM", "NONE"];
+    _r param [0, []]
+};
+
+// Le mur plein le plus proche d'un point du sol : [pointDuMur, direction
+// vers la pièce], ou []. Il doit être là à hauteur de genou ET de
+// poitrine : on ne s'adosse ni à une porte ni à une fenêtre.
+hds_fnc_murProche = {
+    params ["_p"];
+    private _meilleur = [];
+    private _proche = 3;
+
+    for "_cap" from 0 to 315 step 45 do {
+        private _vers = [3 * sin _cap, 3 * cos _cap, 0];
+        private _touches = [0.4, 1.3] apply {
+            private _de = _p vectorAdd [0, 0, _x];
+            [_de, _de vectorAdd _vers] call hds_fnc_toucher
+        };
+
+        if (_touches findIf { _x isEqualTo [] } < 0) then {
+            private _pointBas = _touches select 0 select 0;
+            private _normale  = _touches select 0 select 1;
+            private _dBas  = (_p vectorAdd [0, 0, 0.4]) vectorDistance _pointBas;
+            private _dHaut = (_p vectorAdd [0, 0, 1.3]) vectorDistance (_touches select 1 select 0);
+
+            // Même plan à 25 cm près, et vertical.
+            if (abs (_dBas - _dHaut) < 0.25 && { abs (_normale select 2) < 0.5 } && { _dBas < _proche }) then {
+                _proche = _dBas;
+                _meilleur = [
+                    [_pointBas select 0, _pointBas select 1, _p select 2],
+                    (_normale select 0) atan2 (_normale select 1)
+                ];
+            };
+        };
+    };
+    _meilleur
+};
+
+// Une place sous un toit : [positionASL, direction] adossée à un mur si
+// possible, ou [] s'il n'y a aucun intérieur dans la zone.
+// [centre, rayon, distance au mur] call hds_fnc_placeDedans
+hds_fnc_placeDedans = {
+    params ["_centre", "_rayon", ["_ecart", 0.5]];
+
+    private _maisons = (nearestObjects [_centre, ["House"], _rayon]) select {
+        alive _x && { !((_x buildingPos -1) isEqualTo []) }
+    };
+    _maisons = _maisons call BIS_fnc_arrayShuffle;
+
+    private _adossee = [];
+    private _secours = [];
+    {
+        {
+            private _p = AGLToASL _x;
+            private _sol = [_p vectorAdd [0, 0, 0.5], _p vectorAdd [0, 0, -1.5]] call hds_fnc_toucher;
+            if !(_sol isEqualTo []) then { _p = _sol select 0 };
+
+            // Sous un toit (ni balcon ni terrasse), et personne déjà là.
+            if (
+                !(([_p vectorAdd [0, 0, 0.3], _p vectorAdd [0, 0, 6]] call hds_fnc_toucher) isEqualTo [])
+                && { (nearestObjects [ASLToAGL _p, ["CAManBase", "ReammoBox_F"], 1]) isEqualTo [] }
+            ) then {
+                private _mur = [_p] call hds_fnc_murProche;
+                if (_mur isEqualTo []) then {
+                    if (_secours isEqualTo []) then { _secours = [_p, random 360] };
+                } else {
+                    _mur params ["_point", "_cap"];
+                    _adossee = [_point vectorAdd [_ecart * sin _cap, _ecart * cos _cap, 0], _cap];
+                };
+            };
+            if !(_adossee isEqualTo []) exitWith {};
+        } forEach ((_x buildingPos -1) call BIS_fnc_arrayShuffle);
+
+        if !(_adossee isEqualTo []) exitWith {};
+    } forEach (_maisons select [0, 12]);
+
+    [_adossee, _secours] select (_adossee isEqualTo [])
+};
+
+// Un terrain plat, dégagé et hors des routes.
+// [centre, rayon, place libre autour (m)] call hds_fnc_placeDehors
+hds_fnc_placeDehors = {
+    params ["_centre", "_rayon", ["_libre", 3]];
+    private _pos = [];
+    for "_i" from 1 to 10 do {
+        private _p = [_centre, 0, _rayon, _libre, 0, 0.25, 0, [], [[-1, -1], [-1, -1]]]
+            call BIS_fnc_findSafePos;
+        if ((_p select 0) >= 0 && { !(isOnRoad _p) }) exitWith { _pos = [_p select 0, _p select 1, 0] };
+    };
+    if (_pos isEqualTo []) then { _pos = [_centre select 0, _centre select 1, 0] };
+    _pos
+};
+
+// Une personne ou un objet : dos au mur dans un bâtiment, sinon dehors.
+// Sans distance au mur, elle se déduit de l'encombrement de l'objet.
+// [objet, centre, rayon, distance au mur] call hds_fnc_poserAbrite
+hds_fnc_poserAbrite = {
+    params ["_objet", "_centre", "_rayon", ["_ecart", -1]];
+
+    if (_ecart < 0) then {
+        private _boite = boundingBoxReal _objet;
+        _ecart = ((((_boite select 1 select 1) - (_boite select 0 select 1)) / 2) + 0.05) max 0.3 min 1.2;
+    };
+
+    private _place = [_centre, _rayon, _ecart] call hds_fnc_placeDedans;
+    if (_place isEqualTo []) exitWith {
+        _objet setDir (random 360);
+        _objet setPosATL ([_centre, _rayon, 2] call hds_fnc_placeDehors);
+        false
+    };
+
+    _place params ["_pos", "_cap"];
+    _objet setDir _cap;
+    _objet setPosASL _pos;
+    true
+};
+
+// Un petit objet posé sur une table. Rend la table, à supprimer avec la
+// mission.
+// [objet, centre, rayon] call hds_fnc_poserSurTable
+hds_fnc_poserSurTable = {
+    params ["_objet", "_centre", "_rayon"];
+
+    private _classes = ["Land_WoodenTable_small_F", "Land_CampingTable_small_F", "Land_CampingTable_F"]
+        select { isClass (configFile >> "CfgVehicles" >> _x) };
+    private _table = createVehicle [_classes select 0, _centre, [], 0, "CAN_COLLIDE"];
+
+    [_table, _centre, _rayon] call hds_fnc_poserAbrite;
+    _table enableSimulationGlobal false;
+
+    // Le dessus de la table, mesuré là où elle est.
+    private _p = getPosASL _table;
+    private _dessus = lineIntersectsSurfaces [
+        _p vectorAdd [0, 0, 2], _p vectorAdd [0, 0, -0.5], _objet, objNull, true, 1, "GEOM", "NONE"
+    ];
+    private _z = if (_dessus isEqualTo []) then { (_p select 2) + 0.8 } else { _dessus select 0 select 0 select 2 };
+
+    // Figé, pour qu'il ne glisse pas et ne traverse pas la table.
+    _objet enableSimulationGlobal false;
+    _objet setDir (getDir _table);
+    _objet setPosASL [_p select 0, _p select 1, _z];
+
+    _table
+};
+
+// Des hommes autour d'un autre : aux autres places de son bâtiment, ou en
+// cercle s'il est dehors. Chacun la sienne.
+// [hommes, celui qu'on entoure] call hds_fnc_poserAutour
+hds_fnc_poserAutour = {
+    params ["_hommes", "_cible"];
+
+    private _places = [];
+    private _maisons = (nearestObjects [_cible, ["House"], 12]) select {
+        !((_x buildingPos -1) isEqualTo [])
+    };
+    if !(_maisons isEqualTo []) then {
+        _places = (((_maisons select 0) buildingPos -1) select { _cible distance _x > 1.5 })
+            call BIS_fnc_arrayShuffle;
+    };
+
+    {
+        if (_forEachIndex < count _places) then {
+            _x setPosATL (_places select _forEachIndex);
+        } else {
+            _x setPosATL (_cible getPos [3 + random 4, _forEachIndex * 72]);
+        };
+    } forEach _hommes;
+};
+
+// Un véhicule garé au bord d'une route de la zone, sinon sur terrain plat.
+// [classe, centre, rayon] call hds_fnc_poserVehicule  →  véhicule
+hds_fnc_poserVehicule = {
+    params ["_classe", "_centre", "_rayon"];
+
+    // Ni chemin piéton ni pont.
+    private _routes = (_centre nearRoads _rayon) select {
+        private _info = getRoadInfo _x;
+        !(_info select 2) && { !(_info select 8) }
+    };
+
+    private _pos = [];
+    private _cap = random 360;
+    if (_routes isEqualTo []) then {
+        _pos = [_centre, _rayon, 8] call hds_fnc_placeDehors;
+    } else {
+        private _route = selectRandom _routes;
+        private _info = getRoadInfo _route;
+        _cap = (_info select 6) getDir (_info select 7);
+        // Sur le bas-côté, dans l'axe de la route.
+        _pos = _route getPos [((_info select 1) / 2) + 2, _cap + 90];
+    };
+
+    private _vehicule = createVehicle [_classe, _pos, [], 0, "NONE"];
+    _vehicule setDir _cap;
+    _vehicule
+};

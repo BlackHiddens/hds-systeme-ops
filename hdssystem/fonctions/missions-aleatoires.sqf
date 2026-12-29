@@ -23,6 +23,8 @@
  * 9 : <STRING>             type d'objectif ("" : au hasard)
  * 10: <BOOL>               renforts ennemis ?
  * 11: <STRING>             origine : "auto" ou "console"
+ * 12: <ARRAY>              emplacement choisi pour le tout premier
+ *                          objectif ([] : au hasard)
  *
  * À lancer avec spawn :
  *   [700, 0, 2, 1, ["NameCity","NameLocal","NameVillage"], true, false, 3]
@@ -43,7 +45,8 @@ params [
     ["_positionChoisie",  []],
     ["_typeObjectif",     ""],
     ["_renforts",         true],
-    ["_origine",          "auto"]
+    ["_origine",          "auto"],
+    ["_zoneObjet",        []]
 ];
 
 if (!canSuspend) exitWith {
@@ -96,6 +99,8 @@ while { _restantes > 0 } do {
     } else {
         _lieu = locationPosition (selectRandom _localisations);
     };
+    // Comme le lieu, l'emplacement choisi ne sert qu'à la première.
+    private _zoneIci = [[], _zoneObjet] select _premiere;
     _premiere = false;
 
     private _ennemi = _faction;
@@ -157,6 +162,9 @@ while { _restantes > 0 } do {
         sleep 5;
 
         private _suivi = createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]];
+        if (_i == 1 && { !(_zoneIci isEqualTo []) }) then {
+            _suivi set ["zone", [[_zoneIci select 0, _zoneIci select 1, 0], hds_rayon_objet]];
+        };
 
         // Si le premier objectif n'a pas pu créer sa tâche, on retombe
         // sur « sécuriser », qui ne dépend de rien. Un objectif sans
@@ -176,9 +184,11 @@ while { _restantes > 0 } do {
     {
         (group _x) enableDynamicSimulation true;
     } forEach (allUnits inAreaArray [_lieu, _rayon, _rayon, 0, false, 100]);
+    // Pas ce qui est figé exprès (table, document) : la simulation
+    // dynamique le réveillerait.
     {
         _x enableDynamicSimulation true;
-    } forEach (vehicles inAreaArray [_lieu, _rayon, _rayon, 0, false, 100]);
+    } forEach ((vehicles inAreaArray [_lieu, _rayon, _rayon, 0, false, 100]) select { simulationEnabled _x });
 
     // ─── Attendre les tâches ───
     waitUntil {

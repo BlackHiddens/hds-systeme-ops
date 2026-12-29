@@ -17,7 +17,10 @@ _TourSelect = selectRandom _TourTable;
 
 //[_marqueurdemission,2,(_this select 2),1,0,20,0] call BIS_fnc_findSafePos
 //création de l'homme à abattre
-_Tour = _TourSelect createVehicle ([_marqueurdemission] call BIS_fnc_randomPosTrigger);  //Cible
+// Sur un terrain plat et dégagé.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+_Tour = createVehicle [_TourSelect, [_zc, _zr, 8] call hds_fnc_placeDehors, [], 0, "CAN_COLLIDE"];  //Cible
+_marqueurdemission setMarkerPos (_Tour getPos [random ((_this select 2) * 0.4), random 360]);
 (_suivi get "objets") pushBack _Tour;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_TourSelect) >> "displayName");
 _nomvariable = format ["Tour%1",_rnum];
@@ -34,7 +37,7 @@ _tacheDesc = format ["%1 doit être détruit",_NomCible];
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"destroy"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _Tour] call hds_fnc_debugTache;
 //_Connexion = ("Identifiant_" + _rnum);
 //Connexion setVehicleVarName _Connexion;
 //[_tache,_Tour] call fnc_piratage;

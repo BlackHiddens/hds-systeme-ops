@@ -21,16 +21,15 @@ _HommeSelectionner = selectRandom _HommeTable;
 
 //création de l'homme à sauver
 _groupe = createGroup blufor;
-_HommeOtage = _groupe createUnit [_HommeSelectionner,_marqueurdemission call BIS_fnc_randomPosTrigger, [],((_this select 2) - 100), "NONE"]; //Cible
+_HommeOtage = _groupe createUnit [_HommeSelectionner, (_this select 0), [], 0, "NONE"]; //Cible
+(_suivi get "objets") pushBack _HommeOtage;
 _HommeOtage setcaptive true;
 _HommeOtage switchmove "Acts_AidlPsitMstpSsurWnonDnon01";
 
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-// Dans une maison s'il y en a une, sinon la cible reste dehors.
-_maison = [getpos _HommeOtage, (_this select 2)] call hds_fnc_maisonAuHasard;
-if !(isNull _maison) then { _HommeOtage setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
-(_suivi get "objets") pushBack _HommeOtage;
+// Assis dos au mur, dans un bâtiment.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+[_HommeOtage, _zc, _zr, 0.45] call hds_fnc_poserAbrite;
+_marqueurdemission setMarkerPos (_HommeOtage getPos [random ((_this select 2) * 0.4), random 360]);
 
 //Ajout de l'addAction à l'otage
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
@@ -54,7 +53,7 @@ _tacheDesc = format ["Extraire %1 actuellement captif sur zone",_NomCible];
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"help"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _HommeOtage] call hds_fnc_debugTache;
 
 waituntil {_HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false] || !alive _HommeOtage || [_tache] call BIS_fnc_taskCompleted};
 

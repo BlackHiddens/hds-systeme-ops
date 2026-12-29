@@ -19,19 +19,18 @@ _ObjetPiratable = selectRandom _pirateTable;
 
 
 //création du terminal
-_Piratobj = createVehicle [_ObjetPiratable,_marqueurdemission call BIS_fnc_randomPosTrigger, [], 0, "CAN_COLLIDE"];
+_Piratobj = createVehicle [_ObjetPiratable, (_this select 0), [], 0, "CAN_COLLIDE"];
+(_suivi get "objets") pushBack _Piratobj;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_ObjetPiratable) >> "displayName");
 _nomvariable = ("hiddens_pirate" + _rnum);
 _Piratobj setVehicleVarName _nomvariable;
 missionNamespace setVariable [_nomvariable,_Piratobj];
 publicVariable _nomvariable;
 
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-// Dans une maison s'il y en a une, sinon la cible reste dehors.
-_maison = [getpos _Piratobj, (_this select 2)] call hds_fnc_maisonAuHasard;
-if !(isNull _maison) then { _Piratobj setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
-(_suivi get "objets") pushBack _Piratobj;
+// Contre un mur, dans un bâtiment.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+[_Piratobj, _zc, _zr] call hds_fnc_poserAbrite;
+_marqueurdemission setMarkerPos (_Piratobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache
 _tache = "Tache_pirate" + _rnum;
@@ -44,7 +43,7 @@ _tacheDesc = format ["Telecharger les donnée de %1 dans la zone hostile",_veh_n
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"download"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _Piratobj] call hds_fnc_debugTache;
 
 
 //création de l'add action pour récupérer mes données

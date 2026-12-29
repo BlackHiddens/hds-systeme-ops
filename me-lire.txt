@@ -90,6 +90,10 @@ communication), quatre actions :
                                   on laisse au hasard), on choisit
                                   l'ennemi, le rayon, la difficulté,
                                   l'objectif, le nombre de missions…
+                                  Selon l'objectif, un bouton « Placer le
+                                  document / l'otage / l'antenne… » permet
+                                  de désigner une zone de 50 m dans la
+                                  mission. Sans clic : au hasard.
   Nettoyer la mission en cours    (maintenir) débloque une mission qui ne
                                   peut plus être finie : ses tâches sont
                                   supprimées, le secteur nettoyé, et la
@@ -112,6 +116,10 @@ MISSIONS AUTOMATIQUES
 Une mission attend ses tâches sans limite de temps. Le nettoyage qui
 suit n'enlève que ce que la mission a créé : tes objets, tes unités, les
 joueurs et les civils de la vie civile ne sont pas concernés.
+
+Au hasard ne veut pas dire n'importe où : otage et cibles dos au mur
+dans un bâtiment, document sur une table, terminal et caisse contre un
+mur, antenne sur terrain plat, camion au bord d'une route.
 
 Le PC de mission ne nettoie que les missions automatiques et les siennes,
 pas les étapes d'un scénario écrit dans init-scenario.sqf.

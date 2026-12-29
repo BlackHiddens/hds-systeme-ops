@@ -19,6 +19,7 @@ fnc_objectif_aleatoire = compile preprocessFile "hdssystem\modules\missions\obje
 fnc_hds_missions = compile preprocessFile "hdssystem\fonctions\missions-aleatoires.sqf";
 hds_fnc_missionNettoyer = compile preprocessFile "hdssystem\fonctions\mission-nettoyer.sqf";
 call compile preprocessFile "hdssystem\fonctions\mission-outils.sqf";
+call compile preprocessFile "hdssystem\fonctions\mission-placer.sqf";
 call compile preprocessFile "hdssystem\fonctions\console-serveur.sqf";
 hds_missions_actives = [];
 fnc_objectif_ambiance = compile preprocessFile "hdssystem\modules\missions\marqueur_ambiance.sqf";

@@ -76,7 +76,8 @@ hds_fnc_consoleLancer = {
         ["_civils",     true,  [true]],
         ["_renforts",   true,  [true]],
         ["_nbMissions", 1,     [0]],
-        ["_lieux",      [],    [[]]]
+        ["_lieux",      [],    [[]]],
+        ["_zoneObjet",  [],    [[]]]
     ];
 
     // Une seule série lancée depuis le PC à la fois.
@@ -110,13 +111,21 @@ hds_fnc_consoleLancer = {
             _refus = "Trop près d'une mission en cours.";
         };
     };
+    if (_refus == "" && { !(_zoneObjet isEqualTo []) }) then {
+        if (
+            _position isEqualTo []
+            || { !(_objectif in hds_console_placables) }
+            || { _zoneObjet distance2D _position > _rayon }
+            || { surfaceIsWater _zoneObjet }
+        ) then { _refus = "L'emplacement doit être dans le cercle de la mission, sur la terre ferme." };
+    };
     if (_refus != "") exitWith { [_joueur, _refus] call hds_fnc_consoleMessage };
 
     private _ennemi = if (_faction isEqualTo "") then { east } else { _faction };
 
     hds_console_script = [
         _rayon, _ennemi, _nbMissions, _difficulte, _lieux, _civils, _faction isEqualTo "",
-        _nbTaches, _position, _objectif, _renforts, "console"
+        _nbTaches, _position, _objectif, _renforts, "console", _zoneObjet
     ] spawn fnc_hds_missions;
 
     [format ["%1 : %2 lance une mission", hdsversion, name _joueur]] remoteExecCall ["systemChat", 0];

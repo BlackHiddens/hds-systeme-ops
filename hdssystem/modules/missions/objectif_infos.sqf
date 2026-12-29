@@ -13,13 +13,13 @@ _marqueurdemission setMarkerAlpha var_mission_transparance_marqueur;
 [_marqueurzonedecombat, 0] call hds_fnc_debugMarqueur;
 [_marqueurdemission, var_mission_transparance_marqueur] call hds_fnc_debugMarqueur;
 
-_infosTable = ["Land_Suitcase_F","Land_PlasticCase_01_large_F","Land_PlasticCase_01_medium_F","Land_PlasticCase_01_small_F","Land_MetalCase_01_large_F","Land_MetalCase_01_medium_F","Land_MetalCase_01_small_F","Land_PCSet_01_case_F"];
-_infosselectionner = selectRandom _infosTAble;
-
-
+// De petits objets, qui tiennent sur une table. La tâche nomme celui
+// qu'on a vraiment posé.
+_infosselectionner = selectRandom ["Land_PlasticCase_01_small_F", "Land_Suitcase_F"];
 
 //création de l'information
-_intelobj = createVehicle ["Land_PlasticCase_01_small_F",_marqueurdemission call BIS_fnc_randomPosTrigger, [], 0, "CAN_COLLIDE"];
+_intelobj = createVehicle [_infosselectionner, (_this select 0), [], 0, "CAN_COLLIDE"];
+(_suivi get "objets") pushBack _intelobj;
 _veh_nom = getText (configFile >> "cfgVehicles" >> (_infosselectionner) >> "displayName");
 _nomvariable = ("hiddens_infos" + _rnum);
 _intelobj setVehicleVarName _nomvariable;
@@ -28,12 +28,10 @@ publicVariable _nomvariable;
 
 
 
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-// Dans une maison s'il y en a une, sinon la cible reste dehors.
-_maison = [getpos _intelobj, (_this select 2)] call hds_fnc_maisonAuHasard;
-if !(isNull _maison) then { _intelobj setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
-(_suivi get "objets") pushBack _intelobj;
+// Sur une table, contre un mur.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+(_suivi get "objets") pushBack ([_intelobj, _zc, _zr] call hds_fnc_poserSurTable);
+_marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 
 //creation de la tache
@@ -46,7 +44,7 @@ _tacheDesc = format ["Rechercher la %1 dans la zone d'opération",_veh_nom];
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"intel"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL _intelobj] call hds_fnc_debugTache;
 //création de l'add action pour récuperer les documents
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";
 [_intelobj,"Récupérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",{},{},

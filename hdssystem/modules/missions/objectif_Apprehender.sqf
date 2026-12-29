@@ -24,14 +24,12 @@ _GroupeCible = [(_this select 0),independent,5] call bis_fnc_spawnGroup;
 (_suivi get "objets") pushBack (_Cible select 0);
 (units _GroupeCible) join (_Cible select 0);
 _GroupeCible = (_Cible select 2);
-//Positionnement de la cible
-//--------Début des vérifications-----------------
-// Dans une maison s'il y en a une, sinon dehors.
-_maison = [getpos (_Cible select 0), (_this select 2)] call hds_fnc_maisonAuHasard;
-{
-  if !(isNull _maison) then { _x setPos (selectRandom ([_maison] call BIS_fnc_buildingPositions)) };
-  _x forceSpeed 0;
-} foreach (units _GroupeCible);
+// La cible dos au mur, ses gardes aux autres places du bâtiment.
+([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
+[_Cible select 0, _zc, _zr, 0.6] call hds_fnc_poserAbrite;
+[(units _GroupeCible) - [_Cible select 0], _Cible select 0] call hds_fnc_poserAutour;
+{ _x forceSpeed 0 } forEach (units _GroupeCible);
+_marqueurlieuderecuperation setMarkerPos ((_Cible select 0) getPos [random ((_this select 2) * 0.4), random 360]);
 
 
 //creation de la tache
@@ -44,7 +42,7 @@ _tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
 // retire dans la seconde s'il est decoche.
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"interact"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
-[_tache, (_marqueurzonedecombat call BIS_fnc_randomPosTrigger)] call hds_fnc_debugTache;
+[_tache, getPosATL (_Cible select 0)] call hds_fnc_debugTache;
 
 
 _Apprehender = 0;

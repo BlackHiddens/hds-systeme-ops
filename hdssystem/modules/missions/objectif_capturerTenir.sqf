@@ -8,8 +8,16 @@ private _suivi = _this param [5, createHashMapFromArray [["taches", []], ["objet
 // La zone à tenir : une maison s'il y en a une, sinon le centre.
 // Les marqueurs sont posés DESSUS : ils étaient au centre du lieu,
 // loin du bâtiment à tenir, et la tâche ne pouvait pas réussir.
-_maison = [(_this select 0), (_this select 2)] call hds_fnc_maisonAuHasard;
-_aTenir = if (isNull _maison) then { _this select 0 } else { getpos _maison };
+// Choisi sur le PC : le bâtiment le plus proche du clic.
+private _choix = _suivi getOrDefault ["zone", []];
+_maison = if (_choix isEqualTo []) then {
+  [(_this select 0), (_this select 2)] call hds_fnc_maisonAuHasard
+} else {
+  _choix call hds_fnc_maisonProche
+};
+_aTenir = if (isNull _maison) then {
+  if (_choix isEqualTo []) then { _this select 0 } else { _choix select 0 }
+} else { getpos _maison };
 
 //--------------------------Création de marqueur----------------------------------
 _marqueurzonedecombat = [_aTenir,(_this select 3),"colorOPFOR"] call fnc_objectif_creermarqueur;
