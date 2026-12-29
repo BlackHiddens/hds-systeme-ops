@@ -99,7 +99,7 @@ communication), quatre actions :
                                   (sontdespostesdecommunications) ; le chef
                                   de groupe et l'opérateur radio
                                   (sontdesexpertcoms) l'ont aussi dans leur
-                                  menu.
+                                  menu, et le retrouvent après une mort.
   HDS — Outils admin              pour les administrateurs.
 
 Une seule mission lancée depuis le PC à la fois, en plus des missions

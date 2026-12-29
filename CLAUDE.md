@@ -19,6 +19,8 @@ Mission Arma 3 en SQF (`NewHDS.Stratis`) : occupations IA, objectifs, tactiques,
 
 Globales compilées par `compile preprocessFile` dans le `h-init.sqf` du module (serveur) ou dans `mes-parametres.sqf` (serveur et clients). Ajouter une fonction = créer le `.sqf` **et** sa ligne de chargement.
 
+Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va dans `hds_fnc_joueurRoles` (`fonctions/joueur-roles.sqf`), appelée à la connexion **et** à chaque réapparition.
+
 ## Missions enchaînées (`fonctions/missions-aleatoires.sqf`)
 
 - Chaque mission a sa fiche dans `hds_missions_actives` (serveur). Pas de compteur global partagé, pas de limite de temps.

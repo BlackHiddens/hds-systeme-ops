@@ -1,31 +1,11 @@
 #include "mes-parametres.sqf"
 
-// ─── Configuration médicale ACE ───
-if (aceestactive) then {
-    {
-        if (vehicleVarName player isEqualTo _x) then {
-            player setVariable ["ace_medical_medicClass", 1, true];
-            player setUnitTrait ["Medic", true];
-        };
-    } forEach sontdesmedecins;
+// ─── Rôle du joueur : capacités et appel de renfort ───
+// Repris à chaque réapparition par onplayerrespawn.sqf.
+[] spawn {
+    waitUntil { !isNull player && { player == player } };
+    call hds_fnc_joueurRoles;
 };
-
-// ─── Traits ingénieurs ───
-{
-    if (vehicleVarName player isEqualTo _x) then {
-        player setUnitTrait ["engineer", true];
-        player setUnitTrait ["explosiveSpecialist", true];
-    };
-} forEach sontdesingenieurs;
-
-// ─── Traits managers ───
-{
-    if (vehicleVarName player isEqualTo _x) then {
-        player setUnitTrait ["engineer", true];
-        player setUnitTrait ["Medic", true];
-        if (aceestactive) then { player setVariable ["ace_medical_medicClass", 1, true]; };
-    };
-} forEach sontdesmanageurs;
 
 // ─── Debug carte (marqueurs ennemis locaux + positions en chat) ───
 [] execVM "hdssystem\debug-carte.sqf";
@@ -39,26 +19,15 @@ if (aceestactive) then {
 // ─── PC de mission (générer / nettoyer une mission) ───
 [sontdesconsolesdemission] spawn hds_fnc_consoleInstaller;
 
-// ─── Appel de renfort allié ───
-// Sur le poste de communication (le PC), et sur le joueur lui-même pour
-// le chef de groupe et l'opérateur radio (sontdesexpertcoms), qui n'ont
-// ainsi pas à rentrer à la base. Cette action-là les suit partout dans
-// leur menu, donc aussi devant l'arsenal : l'arsenal, lui, n'a aucune
-// action de renfort.
+// ─── Appel de renfort allié depuis le PC ───
+// L'action posée sur un objet reste après une mort. Celle du chef et de
+// l'opérateur radio est dans hds_fnc_joueurRoles. L'arsenal n'en a pas.
 [] spawn {
     waitUntil { !isNull player && { player == player } };
 
     {
         [_x, "Appeler un renfort allié"] call fnc_EstUnTerminalRenfort;
     } forEach (sontdespostesdecommunications select { _x isEqualType objNull && { !isNull _x } });
-
-    player addAction [
-        "<t color='#00aaff'>Appeler un renfort allié</t>",
-        { call fnc_renfort_allie },
-        nil, 1.6, false, true, "",
-        "(player == leader group player || {vehicleVarName player in sontdesexpertcoms}) && {!isNil ""NbRenfortDispo""} && {NbRenfortDispo > 0}",
-        10
-    ];
 };
 
 // ─── Outils admin : fenêtre de copie du journal et du registre ───

@@ -162,6 +162,9 @@ fnc_hds_poste_de_communication = compile preprocessFile "hdssystem\fonctions\pos
 // PC de mission : la fenêtre en jeu qui génère une mission à la demande.
 call compile preprocessFileLineNumbers "hdssystem\ui\console-mission.sqf";
 
+// Capacités et actions selon le rôle, à la connexion et à la réapparition.
+call compile preprocessFileLineNumbers "hdssystem\fonctions\joueur-roles.sqf";
+
 // Circuit de patrouille sur les routes d'une zone, pour les
 // equipes embarquees. Rend faux si la zone est sans route.
 hds_fnc_circuitRoutier         = compile preprocessFile "hdssystem\fonctions\circuit-routier.sqf";
@@ -195,12 +198,11 @@ hds_fnc_factionsExportRecoit = compile preprocessFile "hdssystem\modules\faction
 
 /*
  * NOTE — rôles effectivement lus
- * Dans NewHDS, seuls sontdesmanageurs, sontdesmedecins et
- * sontdesingenieurs sont lus (initplayerlocal.sqf, onplayerrespawn.sqf).
- * sontdesexpertcoms, sontdespilotes et sontdescontractor ne sont lus que
- * par hdssystem\init-client.sqf et init-reapparition.sqf, qui ne sont
- * chargés par rien pour l'instant. Ils sont renseignés quand même : la
- * donnée est juste, elle servira si ces fichiers sont remis en service.
+ * sontdesmanageurs, sontdesmedecins, sontdesingenieurs et
+ * sontdesexpertcoms sont lus par hds_fnc_joueurRoles.
+ * sontdespilotes et sontdescontractor ne sont lus par rien pour
+ * l'instant. Ils sont renseignés quand même : la donnée est juste, elle
+ * servira le jour où ces rôles auront quelque chose à recevoir.
  */
 
 /*
