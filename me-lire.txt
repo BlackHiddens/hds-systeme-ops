@@ -84,7 +84,7 @@ jamais, la tâche ne se valide pas, et rien ne l'écrit nulle part.
 PC DE MISSION
 -------------
 Sur l'objet listé dans sontdesconsolesdemission (par défaut le poste de
-communication), deux actions :
+communication), quatre actions :
 
   Générer une mission             ouvre une carte : on clique le lieu (ou
                                   on laisse au hasard), on choisit
@@ -94,6 +94,13 @@ communication), deux actions :
                                   peut plus être finie : ses tâches sont
                                   supprimées, le secteur nettoyé, et la
                                   suivante démarre s'il y en a une.
+  Appeler un renfort allié        (maintenir) clic sur la carte. Posée sur
+                                  le poste de communication
+                                  (sontdespostesdecommunications) ; le chef
+                                  de groupe et l'opérateur radio
+                                  (sontdesexpertcoms) l'ont aussi dans leur
+                                  menu.
+  HDS — Outils admin              pour les administrateurs.
 
 Une seule mission lancée depuis le PC à la fois, en plus des missions
 automatiques. Quand plusieurs tournent, le PC demande laquelle nettoyer.

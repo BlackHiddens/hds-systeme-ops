@@ -20,6 +20,10 @@
  *      dépendance RHS pour un bip.
  *
  * On appelle maintenant fnc_renfort_allie directement, et le son part.
+ *
+ * L'action est locale : à appeler sur la machine de chaque joueur
+ * (initplayerlocal). Diffusée à tous par chacun, elle se répétait sur
+ * le PC autant de fois qu'il y avait de joueurs.
  */
 
 params [["_UnObjet", objNull], ["_Message", "Appeler un renfort allié"]];
@@ -44,6 +48,6 @@ private _icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_call_ca.paa";
     0,
     false,
     false
-] remoteExec ["BIS_fnc_holdActionAdd", 0, _UnObjet];
+] call BIS_fnc_holdActionAdd;
 
 true

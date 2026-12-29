@@ -17,6 +17,15 @@ hds_fnc_consoleInstaller = {
             nil, 1.5, false, true, "", "true", 4
         ];
 
+        // Visible des seuls administrateurs, comme dans le menu Échap.
+        _x addAction [
+            "<t color='#00aaff'>HDS — Outils admin</t>",
+            { [] call hds_fnc_outilsAdmin },
+            nil, 1.3, false, true, "",
+            "(getPlayerUID player) in (missionNamespace getVariable ['hds_administrateurs', []]) || {isServer && hasInterface}",
+            4
+        ];
+
         // Maintenir la touche : on ne nettoie pas une mission par erreur.
         [
             _x,

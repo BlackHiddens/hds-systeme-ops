@@ -40,14 +40,11 @@ if (aceestactive) then {
 [sontdesconsolesdemission] spawn hds_fnc_consoleInstaller;
 
 // ─── Appel de renfort allié ───
-// Personne n'appelait fnc_EstUnTerminalRenfort : l'action n'existait
-// nulle part, et la fonctionnalité était donc inatteignable. On la pose
-// sur deux porteurs.
-//
-// Sur le poste de communication, pour qui veut jouer le passage par la
-// radio. Et sur le chef de groupe lui-même, parce que c'est de lui
-// qu'on attend l'appel et qu'il ne doit pas avoir à rentrer à la base
-// pour le passer.
+// Sur le poste de communication (le PC), et sur le joueur lui-même pour
+// le chef de groupe et l'opérateur radio (sontdesexpertcoms), qui n'ont
+// ainsi pas à rentrer à la base. Cette action-là les suit partout dans
+// leur menu, donc aussi devant l'arsenal : l'arsenal, lui, n'a aucune
+// action de renfort.
 [] spawn {
     waitUntil { !isNull player && { player == player } };
 
@@ -59,7 +56,7 @@ if (aceestactive) then {
         "<t color='#00aaff'>Appeler un renfort allié</t>",
         { call fnc_renfort_allie },
         nil, 1.6, false, true, "",
-        "player == leader group player && {!isNil ""NbRenfortDispo""} && {NbRenfortDispo > 0}",
+        "(player == leader group player || {vehicleVarName player in sontdesexpertcoms}) && {!isNil ""NbRenfortDispo""} && {NbRenfortDispo > 0}",
         10
     ];
 };
