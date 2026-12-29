@@ -38,13 +38,15 @@ _Tracker setmarkerPos (getpos _Cible);
 sleep 2;
 };
 deleteMarker _Tracker;
-waitUntil { sleep 1; [_DeclencheurVoler,_Cible] call bis_fnc_intrigger || !alive _Cible || [_tache] call BIS_fnc_taskCompleted};
+//Zone petite et véhicule rapide : contrôle 4 fois par seconde, et un passage vu reste acquis
+_Livree = false;
+waitUntil { sleep 0.25; _Livree = [_DeclencheurVoler,_Cible] call bis_fnc_intrigger; _Livree || !alive _Cible || [_tache] call BIS_fnc_taskCompleted};
 
 if (!alive _Cible) then {
   [_tache,'FAILED',true] call BIS_fnc_taskSetState;
 };
 
-if ([_DeclencheurVoler,_Cible] call bis_fnc_intrigger) then {
+if (_Livree) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 };
 

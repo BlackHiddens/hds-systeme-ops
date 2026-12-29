@@ -25,7 +25,7 @@ _DeclencheurArriver setTriggerArea [_Taille,_Taille,0,false];
 _DeclencheurArriver setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _DeclencheurArriver setTriggerStatements ["this", "", ""];
 
-waitUntil { sleep 1; TriggerActivated _DeclencheurArriver};
+waitUntil { sleep 0.25; TriggerActivated _DeclencheurArriver}; //court : on peut traverser la zone en roulant
 //waitUntil {SousOff inArea [ "PosFilature",_Taille,_Taille,0,false]};
 
 //Mission reussite
