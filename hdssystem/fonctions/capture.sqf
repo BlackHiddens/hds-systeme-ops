@@ -4,7 +4,7 @@
  * Tant que sa garde tient, elle se bat. Quand il reste moins de deux
  * gardes debout, elle abandonne : plus d'arme, les mains levées, et les
  * gardes encore en vie se rendent avec elle. Un joueur l'attache, elle
- * rejoint son groupe et le suit. Un homme inconscient compte comme tombé ;
+ * le suit. Un homme inconscient compte comme tombé ;
  * s'il se rend, il lève les mains à son réveil.
  *
  * Même chose avec ou sans ACE. Si ACE est là et qu'un joueur la menotte
@@ -92,11 +92,7 @@ hds_fnc_captureAttacher = {
     if (!alive _cible || { _cible getVariable ["hds_attache", false] }) exitWith {};
     _cible setVariable ["hds_attache", true, true];
 
-    // Elle peut de nouveau bouger, et suit son nouveau chef.
-    { _cible enableAI _x } forEach ["ANIM", "PATH"];
-    _cible forceSpeed -1;
-    _cible setUnitPos "AUTO";
     [_cible, ""] remoteExec ["switchMove", 0];
-    [group _joueur, _joueur] remoteExec ["selectLeader", group _joueur];
-    [_cible] join (group _joueur);
+    // Elle suit celui qui l'attache (escorte.sqf).
+    [_cible, _joueur] call hds_fnc_escorteSuivre;
 };
