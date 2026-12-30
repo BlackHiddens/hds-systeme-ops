@@ -35,7 +35,8 @@ _marqueurlieuderecuperation setMarkerPos ((_Cible select 0) getPos [random ((_th
 //creation de la tache
 _tache = "TacheLivrer" + _rnum;
 _tachetitre = (_this select 1);
-_tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
+private _grille = mapGridPosition (getMarkerPos _marqueurlieudelivraison);
+_tacheDesc = format ["Capturez la cible en éliminant ses gardes, puis conduisez-la dans la zone bleue (grille %1).", _grille];
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -47,6 +48,9 @@ _tacheDesc = format ["Capturer %1 en éliminant ses gardes",(_this select 1)];
 
 // Elle se bat tant que sa garde tient, puis lève les mains.
 [_Cible select 0] call hds_fnc_captureAttendre;
+if (alive (_Cible select 0)) then {
+  [[west,"Base"], format ["La cible se rend. Conduisez-la dans la zone bleue, grille %1.", _grille]] remoteExec ["sideChat", 0];
+};
 
 waitUntil { sleep 1; [_marqueurlieudelivraison,(_Cible select 0)] call bis_fnc_intrigger or  !alive (_Cible select 0)};
 

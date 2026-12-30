@@ -51,5 +51,3 @@ de gain.
 | | Sujet | Pourquoi | Ce qu'on ferait | Taille |
 |---|---|---|---|---|
 | 3 | Objectifs écrits deux fois (scénario et missions enchaînées) | Une correction est à faire deux fois, et on en oublie une. | Mettre les règles communes dans `fonctions/`, comme pour la capture et les objets. | Gros, petit à petit |
-| 4 | Une tâche ratée rapporte un point véhicule | Les missions enchaînées comptent les tâches terminées, réussies ou non. | Ne compter que les réussites. C'est ta règle du jeu. | Petit |
-| 5 | « Tenir une zone » se juge sur un joueur tiré au sort | À la fin du temps, le script regarde le chef de groupe d'un joueur pris au hasard : la zone peut être tenue et la tâche échouer. | Réussir si n'importe quel joueur est dans la zone. | Petit |

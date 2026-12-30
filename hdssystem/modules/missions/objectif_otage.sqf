@@ -39,6 +39,7 @@ _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
   {[group _caller,_caller] remoteExec ["selectLeader", groupOwner group _caller];
   _target playmove "Acts_AidlPsitMstpSsurWnonDnon_out";
   _target setCaptive false;
+  _target setVariable ["hds_libere", true, true];
   [_target] join (group _caller);
     },
 {},[],6,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_HommeOtage];
@@ -46,7 +47,8 @@ _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
 //creation de la tache
 _tache = "TacheOtage" + _rnum + str((_this select 0));
 _tachetitre = (_this select 1);
-_tacheDesc = format ["Extraire %1 actuellement captif sur zone",_NomCible];
+private _base = getMarkerPos (hdsnombase select 0);
+_tacheDesc = format ["Libérez l'otage retenu sur zone, puis ramenez-le à la base (grille %1).", mapGridPosition _base];
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -55,7 +57,16 @@ _tacheDesc = format ["Extraire %1 actuellement captif sur zone",_NomCible];
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _HommeOtage] call hds_fnc_debugTache;
 
-waituntil { sleep 1; _HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false] || !alive _HommeOtage || [_tache] call BIS_fnc_taskCompleted};
+waituntil { sleep 1; _HommeOtage getVariable ["hds_libere", false] || { !alive _HommeOtage } || { [_tache] call BIS_fnc_taskCompleted } || { _HommeOtage inArea [_base,100,100,0,false] } };
+
+// Libéré : la radio dit où l'emmener, et le repère passe sur la base.
+if (alive _HommeOtage && { _HommeOtage getVariable ["hds_libere", false] }) then {
+  [[west,"Base"], format ["Otage libéré. Ramenez-le à la base, grille %1.", mapGridPosition _base]] remoteExec ["sideChat", 0];
+  hds_debug_taches = hds_debug_taches select { (_x select 0) != _tache };
+  [_tache, _base] call BIS_fnc_taskSetDestination;
+};
+
+waituntil { sleep 1; _HommeOtage inArea [_base,100,100,0,false] || !alive _HommeOtage || [_tache] call BIS_fnc_taskCompleted};
 
 if (!alive _HommeOtage) then {[_tache,'FAILED',true] call BIS_fnc_taskSetState;};
 if (_HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false]) then {[_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;};

@@ -37,7 +37,8 @@ _marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.
 //creation de la tache
 _tache = "Tache_infos" + _rnum;
 _tachetitre = (_this select 1);
-_tacheDesc = format ["Rechercher la %1 dans la zone d'opération",_veh_nom];
+_tacheDesc = format ["Cherchez les renseignements dans la zone d'opération : %1, posé sur une table.",_veh_nom];
+["INFO", "MISSIONS", format ["renseignements poses en grille %1, a %2 m du sol", mapGridPosition _intelobj, ((getPosATL _intelobj) select 2) toFixed 1]] call hds_fnc_log;
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le

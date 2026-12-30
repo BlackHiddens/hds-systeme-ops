@@ -215,7 +215,12 @@ while { _restantes > 0 } do {
         || { (_mission get "objectifs") findIf { !scriptDone (_x get "script") } < 0 }
     };
 
-    private _faites = { scriptDone (_x get "script") } count (_mission get "objectifs");
+    // Seules les tâches réussies comptent : ratée, perdue ou abandonnée,
+    // elle ne rapporte rien.
+    private _total = count (_mission get "objectifs");
+    private _faites = {
+        (_x get "taches") findIf { ([_x] call BIS_fnc_taskState) != "SUCCEEDED" } < 0
+    } count (_mission get "objectifs");
 
     { terminate (_x get "script") } forEach (_mission get "objectifs");
     { terminate _x } forEach (_mission get "scripts");
@@ -231,11 +236,13 @@ while { _restantes > 0 } do {
         ["INFO", "MISSIONS", format ["mission %1 terminee", _mission get "numero"]] call hds_fnc_log;
     };
 
-    // ─── Récompense : les tâches réellement faites ───
+    // ─── Récompense : les tâches réussies ───
     if (_faites > 0) then {
         pointdevehicule = pointdevehicule + _faites;
         publicVariable "pointdevehicule";
-        [format ["%1 : %2 point(s) de véhicule ajouté(s)", hdsversion, _faites]]
+    };
+    if (_total > 0) then {
+        [format ["%1 : %2 tâche(s) réussie(s) sur %3, %2 point(s) de véhicule ajouté(s)", hdsversion, _faites, _total]]
             remoteExecCall ["systemChat", 0];
     };
 

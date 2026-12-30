@@ -41,7 +41,6 @@ if (_Visible isEqualTo false) then {_MarkerZone  setMarkerAlpha 0} else {_Marker
 _tache = "TacheOtagePerso" + _rnum + str(_Position);
 _tachetitre = format ["Extraire|%1", _NomOtage];
 
-[true,[_tache],[_Description,_tachetitre],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"help"] call BIS_fnc_taskCreate;
 //Affiche ou non la tache sur carte selon la paramètre _Visible
 if (_Visible isEqualTo false) then {
   [true,[_tache],[_Description,_tachetitre],objNull,0,2,true,"help"] call BIS_fnc_taskCreate;

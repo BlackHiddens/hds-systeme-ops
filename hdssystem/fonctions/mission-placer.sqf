@@ -208,7 +208,7 @@ hds_fnc_poserSurTable = {
     // Le dessus de la table, mesuré là où elle est.
     private _p = getPosASL _table;
     private _dessus = lineIntersectsSurfaces [
-        _p vectorAdd [0, 0, 2], _p vectorAdd [0, 0, -0.5], _objet, objNull, true, 1, "GEOM", "NONE"
+        _p vectorAdd [0, 0, 1.3], _p vectorAdd [0, 0, -0.5], _objet, objNull, true, 1, "GEOM", "NONE"
     ];
     private _z = if (_dessus isEqualTo []) then { (_p select 2) + 0.8 } else { _dessus select 0 select 0 select 2 };
 

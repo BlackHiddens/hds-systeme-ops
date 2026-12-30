@@ -19,13 +19,13 @@ if (_centre isEqualType "") then { _centre = getMarkerPos _centre; };
 
 //Création du véhicules
 _levehicule = [
-  ([(_this select 0),((_this select 2)+800),((_this select 2)+1000)] call BIS_fnc_findSafePos),
+  ([_centre,((_this select 2)+800),((_this select 2)+1000)] call BIS_fnc_findSafePos),
   0,
   (_this select 1),
   (_this select 3)
 ] call bis_fnc_spawnvehicle;
-[_levehicule select 0, _this select 0] call hds_fnc_marquerZone;
-[_levehicule select 2, _this select 0] call hds_fnc_marquerZone;
+[_levehicule select 0, _centre] call hds_fnc_marquerZone;
+[_levehicule select 2, _centre] call hds_fnc_marquerZone;
 
 //Mission donnée au pilote de l'hélico d'attaque deplacement dans la zone + patrouille
 private _engin = _levehicule select 0;
