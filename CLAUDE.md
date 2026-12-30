@@ -28,7 +28,7 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 ## Missions enchaînées (`fonctions/missions-aleatoires.sqf`)
 
 - Chaque mission a sa fiche dans `hds_missions_actives` (serveur). Pas de compteur global partagé, pas de limite de temps.
-- Un objectif (`modules/missions/objectif_*.sqf`) note ce qu'il crée dans `_suivi` (`taches`, `objets`, `marqueurs`) ; il est réussi quand son script se termine. Un objectif sans tâche ne compte jamais comme réussi.
+- Un objectif (`modules/missions/objectif_*.sqf`) note ce qu'il crée dans `_suivi` (`taches`, `objets`, `marqueurs`) ; il est fini quand son script se termine, et ne rapporte un point véhicule que si ses tâches sont réussies. Un objectif sans tâche ne compte jamais.
 - Le nettoyage (`fonctions/mission-nettoyer.sqf`) n'enlève que ce qui appartient à la mission : `_suivi` et les unités marquées par `hds_fnc_marquerZone`. **Toute unité créée pour une mission doit être marquée**, sinon elle reste.
 - Un objectif pose ses éléments avec `fonctions/mission-placer.sqf` (dos au mur, sur une table, bord de route, près d'un bâtiment, sinon un campement), jamais au milieu de nulle part. La zone choisie sur le PC arrive dans `_suivi` sous la clé `zone`.
 - La vie civile (`fonctions/vie-civile.sqf`) ne supprime que ce qu'elle a créé (`hds_civil_ambiance`).

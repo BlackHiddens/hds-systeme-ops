@@ -59,7 +59,8 @@ if (hdssysteme) then {
 };
 
 [
-    ([_pos, _custom_distance_approche, (_custom_distance_approche + 150), 1, 0, 60] call BIS_fnc_findSafePos),
+    // La position visée : les groupes partent au loin et convergent dessus.
+    _pos,
     _groupe,
     _custom_distance_approche,
     _side,

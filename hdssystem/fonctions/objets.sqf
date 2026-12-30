@@ -24,7 +24,10 @@ hds_fnc_objetsRamasser = {
             "_this distance _target < 2 && { damage _target < 1 } && { !(_target getVariable ['hds_ramasse', false]) }",
             "_this distance _target < 2 && { damage _target < 1 }",
             {}, {},
-            { _target setVariable ["hds_ramasse", true, true] },
+            {
+                _target setVariable ["hds_ramasse_par", name _caller, true];
+                _target setVariable ["hds_ramasse", true, true];
+            },
             {}, [], _duree, 0, true, false
         ] remoteExec ["BIS_fnc_holdActionAdd", 0, _x];
     } forEach _objets;
@@ -37,11 +40,23 @@ hds_fnc_objetsRamasser = {
         // disparaît autrement est donc bien perdu.
         private _pris = _restants select { !isNull _x && { _x getVariable ["hds_ramasse", false] } };
         _restants = _restants - _pris;
-        { deleteVehicle _x } forEach _pris;
+        // Tout le monde sait qui l'a pris : sinon, pour les autres,
+        // l'objet a juste disparu.
+        {
+            private _qui = _x getVariable ["hds_ramasse_par", "?"];
+            private _nom = getText (configOf _x >> "displayName");
+            [[west, "Base"], format ["%1 a récupéré : %2.", _qui, _nom]] remoteExec ["sideChat", 0];
+            ["INFO", "MISSIONS", format ["%1 ramasse par %2", typeOf _x, _qui]] call hds_fnc_log;
+            deleteVehicle _x;
+        } forEach _pris;
         _perdu = (_restants findIf { _x call hds_fnc_objetPerdu }) > -1;
         _perdu || { _restants isEqualTo [] } || { [_tache] call BIS_fnc_taskCompleted }
     };
     if !([_tache] call BIS_fnc_taskCompleted) then {
+        if (_perdu) then {
+            [[west, "Base"], "Un objet de mission a été détruit ou perdu."] remoteExec ["sideChat", 0];
+            ["INFO", "MISSIONS", "objet de mission detruit ou perdu"] call hds_fnc_log;
+        };
         [_tache, ["SUCCEEDED", "FAILED"] select _perdu, true] call BIS_fnc_taskSetState;
     };
 };

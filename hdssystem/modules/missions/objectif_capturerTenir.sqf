@@ -54,7 +54,7 @@ _declencheur setTriggerStatements [_condition,_quandactiver,_quanddesactiver];
 //-------------------------Création de la tache pour les joueurs------------------
 _tache = "TacheCapturer" + _rnum + str(_this select 0);
 _tachetitre = (_this select 1);
-_tacheDesc = format ["%1 doit être capturé et tenu pendant %2 de secondes",_NomZone,(_this select 2)];
+_tacheDesc = format ["%1 doit être capturé et tenu pendant %2 secondes",_NomZone,(_this select 2)];
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -65,11 +65,9 @@ _tacheDesc = format ["%1 doit être capturé et tenu pendant %2 de secondes",_No
 //----------------------------------------------------------------------------------
 
 //---------------------------Attente que la zone soit investi par le leader du groupe-------------------
-while {(leader group (selectRandom Allplayers)) isequalto Objnull} do {
-  sleep 10;
-};
-
-waitUntil { sleep 1; (allPlayers findIf { [_Declencheur,(getPos leader group _x)] call bis_fnc_intrigger }) > -1 };
+// N'importe quel joueur compte, chef de groupe ou non.
+private _present = { allPlayers findIf { alive _x && { _x inArea _marqueurzonedecombat } } > -1 };
+waitUntil { sleep 1; call _present };
 //--------------------------------------------------------------------------------
 
 //---Création du déclencheur de tenir la position une fois la position contrôlé---
@@ -95,7 +93,7 @@ waitUntil {_Chrono == (_this select 2)};
 //---------------------------------------------------------------------------------
 
 //------------------Création du trigger de vérification
-if ([_marqueurzonedecombat,leader group (selectRandom Allplayers)] call bis_fnc_intrigger) then {
+if (call _present) then {
   [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
 
   ["Félicitation"] remoteExec ["hint",0];
