@@ -45,7 +45,9 @@ _tacheDesc = format ["%1 doit être détruit",_NomCible];
 _UnDesJoueur = selectRandom allPlayers;
 
 While {alive _Tour} do {
-  [format ["Capteur de distance %1",(leader selectRandom allplayers) distance _Tour]] remoteExec ["hintSilent",0];
+  if !(allPlayers isEqualTo []) then {
+    [format ["Capteur de distance %1",(leader selectRandom allplayers) distance _Tour]] remoteExec ["hintSilent",0];
+  };
   sleep 5;
 };
 

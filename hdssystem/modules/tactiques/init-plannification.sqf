@@ -17,8 +17,9 @@ exemple :
 
 params ["_position","_rayon","_faction","_min","_max"];
 
-_nbs_evenement = round random (_this select 4);
-while{_nbs_evenement < (_this select 3)}do{_nbs_evenement = round random (_this select 4)};
+private _maxi = (_this select 4) max (_this select 3);
+_nbs_evenement = round random _maxi;
+while{_nbs_evenement < (_this select 3)}do{_nbs_evenement = round random _maxi};
 while {_nbs_evenement != 0} do {
     [(_this select 0),(_this select 1),(_this select 2)] remoteexec ["fnc_tactique_init",2];
     _nbs_evenement = _nbs_evenement - 1;
