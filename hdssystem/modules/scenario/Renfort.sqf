@@ -1,4 +1,5 @@
 params ["_NbRenfort"];
 
-RenfortDispoParMission = _NbRenfort;// Crédite le nombre d'intervension d'un force alliée
-publicVariable "RenfortDispoParMission";// En vois la variable sur le serveur et tous les clients
+// Ajoute des appels de renfort à ceux qui restent.
+NbRenfortDispo = (missionNamespace getVariable ["NbRenfortDispo", 0]) + _NbRenfort;
+publicVariable "NbRenfortDispo";

@@ -1,6 +1,6 @@
 params ["_Position","_NomZone","_Taille"];
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
 
 //Positionnement de la cible
 //--------------------------Création de marqueur----------------------------------

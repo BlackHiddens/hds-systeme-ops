@@ -5,7 +5,7 @@ _Cible = _this select 1;        // Nom de la variable de la cible posé sur cart
 _NomCible = _this select 2;     // Nom donné à la cible
 _Description = _this select 3;  //Description de la tache
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
 _coord =  _Position;
 
 _Condition = format ["[ThisTrigger,%1] call bis_fnc_intrigger",_Cible];
@@ -24,7 +24,7 @@ _DeclencheurVoler setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _DeclencheurVoler setTriggerStatements [_Condition,_QuandActiver,""];
 
 //Création du marqueur traqueur
-_Tracker = createMarker ["TrackerCamionArme",(getpos _Cible)];
+_Tracker = createMarker [format ["TrackerCamionArme%1",_rnum],(getpos _Cible)];
 _Tracker setmarkerType "o_inf";
 //creation de la tache
 _tache = "TacheVolerPerso" + _rnum + str(_Position);

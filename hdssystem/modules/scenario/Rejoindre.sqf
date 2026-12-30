@@ -6,7 +6,7 @@ _Description = _this select 2; // Description de la mission
 _Taille = _this select 3; // Taille de la zone à rejoindre
 _Visible = _this select 4; //true ou false pour rendre ou non visible la tache sur la carte
 
-_rnum = str(round (random 999)); // Génération d'un nombre aléatoire
+_rnum = str (call hds_fnc_numeroUnique);
 
 _Position =  _Position;
 

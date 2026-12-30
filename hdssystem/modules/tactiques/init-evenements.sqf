@@ -41,13 +41,15 @@ waitUntil { sleep 1; triggerActivated _Declencheur or triggerActivated _Declench
   while{_intervalmax < (intervalmax/5)} do {_intervalmax = random round intervalmax};
   sleep _intervalmax;
 
-  _cibleprincipale = selectrandom allplayers;
-  //attendre que les joueurs soit présent sur le serveur
-  while {(_cibleprincipale inarea [(_this select 0),(_this select 1),(_this select 1),0,false] isequalto false)} do {
-      waitUntil { sleep 1; count allplayers > 0};
-      _cibleprincipale = selectrandom allPlayers;
-      sleep 5;
+  // Un des joueurs présents dans la zone, tiré au sort. Personne : on attend.
+  private _zone = [(_this select 0),(_this select 1),(_this select 1),0,false];
+  private _presents = [];
+  waitUntil {
+      sleep 2;
+      _presents = allPlayers select { _x inArea _zone };
+      !(_presents isEqualTo [])
   };
+  _cibleprincipale = selectRandom _presents;
 
   if(hdssysteme)then{[format['%1 : Focalisation sur le personnel %2 et sont groupe',hdstactiqueversion,name _cibleprincipale]] remoteexeccall ['systemChat',0]};
 

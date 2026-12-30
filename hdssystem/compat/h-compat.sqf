@@ -161,7 +161,7 @@ hds_prerequis_ok = cbaestactive;
 
 if (!hds_prerequis_ok) then {
     diag_log "[HDS][COMPAT] /!\ CBA_A3 ABSENT - le systeme ne peut pas fonctionner.";
-    ["<t color='#ff4444' size='1.3'>HDS : CBA_A3 est requis</t>"] remoteExecCall ["parseText", 0];
+    if (isServer) then { "HDS : CBA_A3 est requis." remoteExec ["systemChat", 0, true] };
 };
 
 diag_log format ["[HDS][COMPAT] Charge - CBA:%1", cbaestactive];

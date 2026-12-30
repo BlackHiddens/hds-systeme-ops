@@ -7,7 +7,7 @@ _Description = _this select 3; // Description de la mission
 _Taille = _this select 4;
 _Visible = _this select 5; // True ou false visibilité du marqueur sur carte
 
-_rnum = str(round (random 999)); // Génération d'un nombre aléatoire
+_rnum = str (call hds_fnc_numeroUnique);
 
 _Position =  _Position;
 

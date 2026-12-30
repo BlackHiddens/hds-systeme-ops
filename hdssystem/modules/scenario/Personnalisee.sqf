@@ -1,6 +1,6 @@
 params ["_Position","_ConditionReussite","_ConditionEchec","_NomTache","_Description","_Taille","_Visible"];
 
-_rnum = str(round (random 999)); // Génération d'un nombre aléatoire
+_rnum = str (call hds_fnc_numeroUnique);
 _Position =  (_this select 0);
 
 //Création du marqueur de mission

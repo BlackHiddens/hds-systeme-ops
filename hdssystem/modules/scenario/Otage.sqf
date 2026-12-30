@@ -8,7 +8,7 @@ _Description = _this select 4;  //Description de la tache
 _Taille = _this select 5;       // Taille du rayon de la zone de mission
 _Visible = _this select 6;      // True ou false visibilité du marqueur sur carte
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
 _coord =  _Position;
 _coordSauve =  _PositionSauver;
 
@@ -53,9 +53,11 @@ if (_Visible isEqualTo false) then {
   _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
   _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
   [_x,"Libérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",{},{},
-    {[group _caller,_caller] remoteExec ["selectLeader", groupOwner group _caller];
-    _target playMove "Acts_ExecutionVictim_Unbow";
-    _target setCaptive false;
+    {[group _caller,_caller] remoteExec ["selectLeader", group _caller];
+    // L'otage appartient au serveur : ces deux ordres partent chez lui,
+    // sinon sur un serveur dédié il peut rester assis.
+    [_target, "Acts_ExecutionVictim_Unbow"] remoteExec ["playMove", _target];
+    [_target, false] remoteExec ["setCaptive", _target];
     [_target] join (group _caller);
     },
   {},[],6,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_x];
@@ -83,8 +85,9 @@ _TousSecouru = false;
         _OtagesSauve = 0;
         _CompteurOtagesMort = 0;
         {
-          if (!alive _x) then {_CompteurOtagesMort = _CompteurOtagesMort + 1};
-          if ([_DeclencheurSauver,_x] call bis_fnc_intrigger) then {_OtagesSauve = _OtagesSauve + 1};
+          if (!alive _x) then {_CompteurOtagesMort = _CompteurOtagesMort + 1} else {
+            if ([_DeclencheurSauver,_x] call bis_fnc_intrigger) then {_OtagesSauve = _OtagesSauve + 1};
+          };
           } forEach _Otages;
           _TotalOtages = _OtagesSauve + _CompteurOtagesMort;
           if (_TotalOtages == count _Otages) then {_TousSecouru = true};
@@ -102,6 +105,8 @@ if (_CompteurOtagesMort >= (round (count _Otages / 2))) then {
 waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _NomMarquer;
+deleteMarker _NomMarqueurSauver;
+deleteVehicle _DeclencheurSauver;
 sleep 10;
 //[_tache] call BIS_fnc_deleteTask;
 tache_scenario = tache_scenario + 1;

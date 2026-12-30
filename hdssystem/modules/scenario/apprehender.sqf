@@ -7,7 +7,7 @@ _NomCible = _this select 3;           //Nom donné à la cible
 _Description = _this select 4;        //Description de la mission
 _Taille = _this select 5;             //Taille du rayon de la zone de mission
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
 _coord = _Position;
 _coordLivrer = _PositionLiveraison;
 
@@ -60,6 +60,7 @@ if ([_NomMarqueurCible,_Cible] call bis_fnc_intrigger) then {
 waitUntil{ sleep 1; [_tache] call BIS_fnc_taskCompleted}; // Nettoage de la tache
 
 deleteMarker _NomMarquer;
+deleteMarker _NomMarqueurCible;
 sleep 5;
 //[_tache] call BIS_fnc_deleteTask;
 

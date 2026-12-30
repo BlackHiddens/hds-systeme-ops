@@ -7,7 +7,7 @@ _Description = _this select 3; // Description de la tache
 _Taille = _this select 4; // Titre de la tâches
 _Visible = _this select 5; //Visible sur la carte
 
-_rnum = str(round (random 999));
+_rnum = str (call hds_fnc_numeroUnique);
 
 _coord =  _pos_mission;
 

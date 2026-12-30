@@ -36,9 +36,11 @@ _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
 [_HommeOtage,"Libérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",
   {},
   {},
-  {[group _caller,_caller] remoteExec ["selectLeader", groupOwner group _caller];
-  _target playmove "Acts_AidlPsitMstpSsurWnonDnon_out";
-  _target setCaptive false;
+  {[group _caller,_caller] remoteExec ["selectLeader", group _caller];
+    // L'otage appartient au serveur : ces deux ordres partent chez lui,
+    // sinon sur un serveur dédié il peut rester assis.
+    [_target, "Acts_AidlPsitMstpSsurWnonDnon_out"] remoteExec ["playMove", _target];
+    [_target, false] remoteExec ["setCaptive", _target];
   _target setVariable ["hds_libere", true, true];
   [_target] join (group _caller);
     },
