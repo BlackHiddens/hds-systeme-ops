@@ -186,3 +186,31 @@ hds_fnc_debugAppliquer = {
 
     _actif
 };
+
+// ═══════════════════════════════════════════════════════════
+// hds_fnc_debugElement
+// ═══════════════════════════════════════════════════════════
+// [_objet, "Document", _tache] call hds_fnc_debugElement
+//
+// Sur le serveur. Note ce qu'une tâche demande de trouver (document,
+// otage, cible…) : la carte de debug le montre chez les joueurs, et le
+// journal dit où il a été posé. À appeler une fois l'objet en place et
+// la tâche créée.
+hds_fnc_debugElement = {
+    params [["_objet", objNull, [objNull]], ["_nom", "", [""]], ["_tache", "", [""]]];
+    if (!isServer || { isNull _objet }) exitWith { false };
+
+    // Ceux des tâches finies sortent de la liste.
+    hds_elements = (missionNamespace getVariable ["hds_elements", []]) select {
+        private _t = _x select 2;
+        [_t] call BIS_fnc_taskExists && { !([_t] call BIS_fnc_taskCompleted) }
+    };
+    hds_elements pushBack [_objet, _nom, _tache, getPosATL _objet];
+    publicVariable "hds_elements";
+
+    ["INFO", "DEBUG", format [
+        "%1 : grille %2, a %3 m du sol",
+        _nom, mapGridPosition _objet, ((getPos _objet) select 2) toFixed 1
+    ]] call hds_fnc_log;
+    true
+};

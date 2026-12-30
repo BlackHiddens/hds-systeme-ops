@@ -44,6 +44,7 @@ _tacheDesc = format ["Telecharger les donnée de %1 dans la zone hostile",_veh_n
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"download"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _Piratobj] call hds_fnc_debugTache;
+[_Piratobj, "Ordinateur", _tache] call hds_fnc_debugElement;
 
 
 //création de l'add action pour récupérer mes données

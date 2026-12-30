@@ -36,6 +36,7 @@ _tacheDesc = format ["Détruire %1 se trouvant dans la zone d'opération",(_this
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"box"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _Cache] call hds_fnc_debugTache;
+[_Cache, "Cache d'armes", _tache] call hds_fnc_debugElement;
 //--------------------------------------------Condition de fin de mission-----------------------------------
 //Attendre que la caisse soit complètement détruite
 waitUntil { sleep 1; !alive _Cache || [_tache] call BIS_fnc_taskCompleted};

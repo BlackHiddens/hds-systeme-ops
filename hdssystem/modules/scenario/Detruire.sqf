@@ -29,6 +29,7 @@ if (_Visible isEqualTo false) then {
 } else {
   [true,[_Tache],[_Description,_TitreTache],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"target"] call BIS_fnc_taskCreate;
 };
+{ [_x, "À détruire", _Tache] call hds_fnc_debugElement } forEach _Cibles;
 
 //Attendre que tout soit détruit. Un contrôle toutes les 2 secondes suffit
 //et ne coûte rien au serveur.

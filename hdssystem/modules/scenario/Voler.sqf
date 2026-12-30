@@ -30,6 +30,7 @@ _Tracker setmarkerType "o_inf";
 _tache = "TacheVolerPerso" + _rnum + str(_Position);
 _tachetitre = format ["Voler|%1", _NomCible];
 [true,[_tache],[_Description,_tachetitre],_coord,0,2,true,"car"] call BIS_fnc_taskCreate;
+[_Cible, "Véhicule à voler", _tache] call hds_fnc_debugElement;
 
 //Création du traqueur
 _Capturer = 0;

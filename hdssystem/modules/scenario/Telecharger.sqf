@@ -34,6 +34,7 @@ if (_Visible isEqualTo false) then {
 } else {
 [true,[_tache],[_tacheDesc,_tachetitre],(_NomMarqueur call BIS_fnc_randomPosTrigger),0,2,true,"download"] call BIS_fnc_taskCreate;
 };
+[_Piratobj, "Ordinateur", _tache] call hds_fnc_debugElement;
 
 //création de l'add action pour récuperer les documents
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_hack_ca.paa";

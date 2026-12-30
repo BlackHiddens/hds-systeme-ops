@@ -39,6 +39,7 @@ _tacheDesc = format ["%1 doit être détruit",_NomCible];
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"destroy"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _Tour] call hds_fnc_debugTache;
+[_Tour, "Antenne", _tache] call hds_fnc_debugElement;
 //_Connexion = ("Identifiant_" + _rnum);
 //Connexion setVehicleVarName _Connexion;
 //[_tache,_Tour] call fnc_piratage;

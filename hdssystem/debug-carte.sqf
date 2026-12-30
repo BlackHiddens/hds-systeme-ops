@@ -38,6 +38,10 @@
  * COMBAT abandonne ses waypoints : sa polyligne disparaît toute
  * seule au cycle suivant, ce qui se lit très bien.
  *
+ * Et toutes les deux secondes, un repère nommé sur ce que les tâches en
+ * cours demandent de trouver (document, otage, cible…) : la liste vient
+ * de hds_fnc_debugElement (debug-mode.sqf).
+ *
  * Les marqueurs d'alpha posés par les objectifs et les occupations,
  * eux, sont gérés par hdssystem\debug-mode.sqf.
  */
@@ -48,6 +52,8 @@
     private _mkrs = [];
     private _dernierEtat  = false;
     private _prochainTour = 0;
+    private _elements = [];
+    private _prochainsElements = 0;
 
     while {true} do {
 
@@ -55,10 +61,52 @@
 
         // ─── La case vient de changer ───
         if !(_actif isEqualTo _dernierEtat) then {
-            { deleteMarkerLocal _x } forEach _mkrs;
+            { deleteMarkerLocal _x } forEach (_mkrs + _elements);
             _mkrs = [];
+            _elements = [];
             _prochainTour = 0; // si on vient d'allumer : dessiner maintenant
+            _prochainsElements = 0;
             _dernierEtat  = _actif;
+        };
+
+        // ─── Les éléments de mission, toutes les 2 s ───
+        if (_actif && { time >= _prochainsElements }) then {
+            { deleteMarkerLocal _x } forEach _elements;
+            _elements = [];
+
+            {
+                _x params ["_objet", "_nom", "_tache", "_pos"];
+
+                // Tâche finie ou retirée : plus rien à chercher.
+                if (!([_tache] call BIS_fnc_taskExists) || { [_tache] call BIS_fnc_taskCompleted }) then { continue };
+
+                private _texte = _nom;
+                private _couleur = "ColorYellow";
+                if (isNull _objet) then {
+                    // Ramassé ou supprimé : là où on l'a vu en dernier.
+                    _texte = _nom + " (disparu)";
+                    _couleur = "ColorGrey";
+                } else {
+                    _pos = getPosATL _objet;
+                    _x set [3, _pos];
+                    private _hauteur = (getPos _objet) select 2;
+                    if (_hauteur > 2) then { _texte = format ["%1 (à %2 m du sol)", _nom, round _hauteur] };
+                    private _homme = _objet isKindOf "CAManBase";
+                    if ((_homme && { !alive _objet }) || { !_homme && { damage _objet >= 1 } }) then {
+                        _texte = _nom + ([" (détruit)", " (mort)"] select _homme);
+                        _couleur = "ColorGrey";
+                    };
+                };
+
+                private _m = createMarkerLocal [format ["hds_cl_m%1", _forEachIndex], _pos];
+                _m setMarkerShapeLocal "ICON";
+                _m setMarkerTypeLocal  "mil_objective";
+                _m setMarkerColorLocal _couleur;
+                _m setMarkerTextLocal  _texte;
+                _elements pushBack _m;
+            } forEach (missionNamespace getVariable ["hds_elements", []]);
+
+            _prochainsElements = time + 2;
         };
 
         // ─── Dessin complet, au plus toutes les 30 s ───

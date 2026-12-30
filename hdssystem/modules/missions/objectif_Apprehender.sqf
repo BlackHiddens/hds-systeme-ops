@@ -44,6 +44,7 @@ _tacheDesc = format ["Capturez la cible en éliminant ses gardes, puis conduisez
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"interact"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL (_Cible select 0)] call hds_fnc_debugTache;
+[_Cible select 0, "Cible à capturer", _tache] call hds_fnc_debugElement;
 
 
 // Elle se bat tant que sa garde tient, puis lève les mains.

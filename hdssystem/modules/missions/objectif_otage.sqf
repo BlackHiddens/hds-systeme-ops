@@ -51,6 +51,7 @@ _tacheDesc = format ["Libérez l'otage retenu sur zone, puis ramenez-le à la ba
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"help"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _HommeOtage] call hds_fnc_debugTache;
+[_HommeOtage, "Otage", _tache] call hds_fnc_debugElement;
 
 waituntil { sleep 1; _HommeOtage getVariable ["hds_libere", false] || { !alive _HommeOtage } || { [_tache] call BIS_fnc_taskCompleted } || { _HommeOtage inArea [_base,100,100,0,false] } };
 
