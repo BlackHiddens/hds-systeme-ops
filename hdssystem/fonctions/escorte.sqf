@@ -14,11 +14,12 @@
 // [homme, joueur, animation pour se lever] call hds_fnc_escorteLiberer
 hds_fnc_escorteLiberer = {
     params ["_homme", "_joueur", "_anim"];
-    if (!isServer || { !alive _homme } || { _homme getVariable ["hds_libere", false] }) exitWith {};
+    if (!isServer || { !alive _homme } || { !alive _joueur } || { _homme getVariable ["hds_libere", false] }) exitWith {};
     _homme setVariable ["hds_libere", true, true];
-    _homme setCaptive false;
     _homme playMove _anim;
     [_homme, _joueur] call hds_fnc_escorteSuivre;
+    // Après le changement de camp : jamais pris pour cible entre les deux.
+    _homme setCaptive false;
 };
 
 // [homme, joueur] call hds_fnc_escorteSuivre
@@ -26,9 +27,10 @@ hds_fnc_escorteSuivre = {
     params ["_homme", "_joueur"];
     if (!isServer || { !alive _homme } || { !alive _joueur }) exitWith {};
 
-    // Seul dans son groupe : aucun chef ne le rappelle.
-    if (count units group _homme > 1) then {
-        [_homme] joinSilent (createGroup [side group _homme, true]);
+    // Seul dans son groupe : aucun chef ne le rappelle. Et du camp du
+    // joueur, sinon un otage d'un autre camp devient une cible.
+    if (count units group _homme > 1 || { side group _homme != side group _joueur }) then {
+        [_homme] joinSilent (createGroup [side group _joueur, true]);
     };
     { _homme enableAI _x } forEach ["PATH", "MOVE", "ANIM"];
     // Il suit, il ne combat pas et ne se couche pas.
