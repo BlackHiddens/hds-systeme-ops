@@ -34,3 +34,7 @@ desktop.ini
 # Conséquence assumée : un clone de ce dépôt n'est pas une mission
 # jouable telle quelle. Il faut y déposer son propre mission.sqm.
 mission.sqm
+
+# ─── Contrôles automatiques : ce qu'ils installent et produisent ───
+controles/node_modules/
+controles/sortie/

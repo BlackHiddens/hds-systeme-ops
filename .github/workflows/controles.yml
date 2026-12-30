@@ -1,0 +1,34 @@
+name: Contrôles
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer HEMTT
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfLo hemtt.zip https://github.com/BrettMayson/HEMTT/releases/download/v1.25.0/linux-x64.zip
+          echo "d3e9e0d625097c1b6ba63dd51df3a05b9ef104df5d3f4c7352411ee6d048ba7a  hemtt.zip" | sha256sum -c -
+          unzip -q hemtt.zip -d hemtt
+          chmod +x hemtt/hemtt
+          echo "$RUNNER_TEMP/hemtt" >> "$GITHUB_PATH"
+      - name: Installer le navigateur
+        working-directory: controles
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: sh controles/tout.sh

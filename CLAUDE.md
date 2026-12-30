@@ -49,7 +49,7 @@ La case « journal » (`analyserJournal`) traduit les lignes écrites en jeu : u
 
 ## Vérifier
 
-Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans test en jeu. On peut vérifier la syntaxe avec HEMTT (`hemtt check`) sur une copie des `.sqf` placée dans un projet jetable (`.hemtt/project.toml`, `addons/x/config.cpp` avec `requiredVersion = 2.18`).
+Pas de runtime Arma ici : ne jamais affirmer qu'un script « fonctionne » sans test en jeu. `sh controles/tout.sh` lance ce que GitHub lance à chaque changement (`.github/workflows/controles.yml`) : la page du générateur sous Playwright, la syntaxe de tous les `.sqf` avec HEMTT, et le diagnostic (messages reconnus, liste des scripts, pas de fausse alerte). Le lancer avant de pousser. Un contrôle en échec se corrige dans le code, pas en retirant la vérification.
 
 ## Ne pas modifier sans demande
 

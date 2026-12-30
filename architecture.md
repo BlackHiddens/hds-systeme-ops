@@ -14,12 +14,19 @@
 | les renforts et contre-attaques | `hdssystem/modules/tactiques/` |
 | l'écran du PC de mission | `hdssystem/ui/` |
 | le générateur | `generateur/generateur-hds-ops.html` |
+| les contrôles automatiques | `controles/` |
 
 ## Le téléchargement
 
-« Code > Download ZIP » ne donne que l'utile : ce fichier, `CLAUDE.md`, le
-dossier `wiki/` et les archives restent sur GitHub. La liste est dans
-`.gitattributes`.
+« Code > Download ZIP » ne donne que l'utile : ce fichier, `CLAUDE.md`,
+`controles/`, le dossier `wiki/` et les archives restent sur GitHub. La liste
+est dans `.gitattributes`.
+
+## Les contrôles
+
+À chaque changement, GitHub vérifie la syntaxe des scripts, le générateur et
+le diagnostic (onglet « Actions » : coche verte ou croix rouge). Une coche
+verte ne dit pas que la mission marche en jeu.
 
 ## Au démarrage
 
@@ -43,7 +50,6 @@ de gain.
 
 | | Sujet | Pourquoi | Ce qu'on ferait | Taille |
 |---|---|---|---|---|
-| 2 | Aucun contrôle automatique | Les vérifications faites pendant le développement ne sont pas dans le dépôt. Un changement qui casse un fichier passe inaperçu. | Les ranger dans le dépôt, GitHub les lance à chaque changement. Ne remplace pas l'essai en jeu. | Moyen |
 | 3 | Objectifs écrits deux fois (scénario et missions enchaînées) | Une correction est à faire deux fois, et on en oublie une. | Mettre les règles communes dans `fonctions/`, comme pour la capture et les objets. | Gros, petit à petit |
 | 4 | Une tâche ratée rapporte un point véhicule | Les missions enchaînées comptent les tâches terminées, réussies ou non. | Ne compter que les réussites. C'est ta règle du jeu. | Petit |
 | 5 | « Tenir une zone » se juge sur un joueur tiré au sort | À la fin du temps, le script regarde le chef de groupe d'un joueur pris au hasard : la zone peut être tenue et la tâche échouer. | Réussir si n'importe quel joueur est dans la zone. | Petit |
