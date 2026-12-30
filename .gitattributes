@@ -22,3 +22,5 @@ architecture.md       export-ignore
 /wiki                 export-ignore
 /archive              export-ignore
 /hdssystem/_archive   export-ignore
+/.github              export-ignore
+/controles            export-ignore

@@ -1,0 +1,8 @@
+{
+  "name": "controles-hds",
+  "private": true,
+  "description": "Contrôles automatiques de la mission HDS",
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
