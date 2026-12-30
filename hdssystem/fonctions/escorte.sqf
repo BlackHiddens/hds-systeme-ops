@@ -46,7 +46,7 @@ hds_fnc_escorteSuivre = {
         _homme setVariable ["hds_escorte_script", [_homme] spawn hds_fnc_escorteBoucle];
     };
 
-    "Il te suit. Regarde-le pour lui dire d'attendre." remoteExec ["hint", _joueur];
+    "Il vous suit. Regardez-le pour lui dire d'attendre." remoteExec ["hint", _joueur];
     ["INFO", "ESCORTE", format ["%1 suit %2", typeOf _homme, name _joueur]] call hds_fnc_log;
 };
 
@@ -83,50 +83,67 @@ hds_fnc_escorteActions = {
     }] remoteExec ["call", 0, _homme];
 };
 
-// Tant qu'il a quelqu'un à suivre.
+// Tant qu'il a quelqu'un à suivre, ou qu'il est encore à bord.
 hds_fnc_escorteBoucle = {
     params ["_homme"];
     private _vise = [0, 0, 0];
+    // Véhicule à l'arrêt et posé : on peut monter ou descendre.
+    private _arrete = {
+        params ["_v"];
+        abs (speed _v) < 5 && { (getPos _v) select 2 < 2 }
+    };
 
     while {
-        alive _homme && { !isNull (_homme getVariable ["hds_escorte", objNull]) }
+        alive _homme
+        && {
+            !isNull (_homme getVariable ["hds_escorte", objNull])
+            || { !isNull objectParent _homme }
+        }
     } do {
         private _meneur = _homme getVariable ["hds_escorte", objNull];
-        if (!alive _meneur) exitWith { [_homme] call hds_fnc_escorteAttendre };
+        if (!isNull _meneur && { !alive _meneur }) then {
+            [_homme] call hds_fnc_escorteAttendre;
+            _meneur = objNull;
+        };
 
         private _aBord = objectParent _homme;
-        private _vehicule = objectParent _meneur;
+        private _vehicule = if (isNull _meneur) then { objNull } else { objectParent _meneur };
 
-        if (isNull _vehicule) then {
-            if (isNull _aBord) then {
-                if (_homme distance _meneur > 3) then {
+        if (!isNull _aBord) then {
+            // Il redescend quand son meneur n'y est plus. Seulement d'où
+            // nous l'avons fait monter : un chargement ACE reste en place.
+            if (
+                _aBord isEqualTo (_homme getVariable ["hds_escorte_monte", objNull])
+                && { !(_aBord isEqualTo _vehicule) }
+                && { [_aBord] call _arrete }
+            ) then {
+                _homme setVariable ["hds_escorte_monte", objNull];
+                unassignVehicle _homme;
+                [_homme] orderGetIn false;
+                moveOut _homme;
+            };
+        } else {
+            if (!isNull _meneur) then {
+                private _but = if (isNull _vehicule) then { _meneur } else { _vehicule };
+                private _pres = if (isNull _vehicule) then { 3 } else { 15 };
+                if (_homme distance _but > _pres) then {
                     // Un nouvel ordre seulement s'il le faut : répété
                     // chaque seconde, il hache sa marche.
-                    if (_meneur distance _vise > 3 || { unitReady _homme }) then {
-                        _vise = getPosATL _meneur;
+                    if (_but distance _vise > 3 || { unitReady _homme }) then {
+                        _vise = getPosATL _but;
                         _homme doMove _vise;
                     };
                 } else {
-                    if !(unitReady _homme) then { doStop _homme };
-                };
-            } else {
-                // Le meneur est descendu : lui aussi, véhicule arrêté au sol.
-                if (abs speed _aBord < 5 && { (getPos _aBord) select 2 < 2 }) then {
-                    unassignVehicle _homme;
-                    [_homme] orderGetIn false;
-                    moveOut _homme;
-                };
-            };
-        } else {
-            if (isNull _aBord) then {
-                if (_homme distance _vehicule < 15) then {
-                    if (_vehicule emptyPositions "cargo" > 0) then {
-                        _homme assignAsCargo _vehicule;
-                        [_homme] orderGetIn true;
-                        _homme moveInCargo _vehicule;
+                    if (isNull _vehicule) then {
+                        if !(unitReady _homme) then { doStop _homme };
+                    } else {
+                        if ([_vehicule] call _arrete && { _vehicule emptyPositions "cargo" > 0 }) then {
+                            _homme setVariable ["hds_escorte_monte", _vehicule];
+                            _homme assignAsCargo _vehicule;
+                            [_homme] orderGetIn true;
+                            _homme moveInCargo _vehicule;
+                        };
                     };
-                } else {
-                    _homme doMove (getPosATL _vehicule);
                 };
             };
         };
