@@ -33,17 +33,10 @@ _marqueurdemission setMarkerPos (_HommeOtage getPos [random ((_this select 2) * 
 
 //Ajout de l'addAction à l'otage
 _Icone = "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_unbind_ca.paa";
-[_HommeOtage,"Libérer",_Icone,_Icone,"_this distance _target < 2","_this distance _target < 2",
+[_HommeOtage,"Libérer",_Icone,_Icone,"_this distance _target < 2 && { !(_target getVariable ['hds_libere', false]) }","_this distance _target < 2",
   {},
   {},
-  {[group _caller,_caller] remoteExec ["selectLeader", group _caller];
-    // L'otage appartient au serveur : ces deux ordres partent chez lui,
-    // sinon sur un serveur dédié il peut rester assis.
-    [_target, "Acts_AidlPsitMstpSsurWnonDnon_out"] remoteExec ["playMove", _target];
-    [_target, false] remoteExec ["setCaptive", _target];
-  _target setVariable ["hds_libere", true, true];
-  [_target] join (group _caller);
-    },
+  { [_target, _caller, "Acts_AidlPsitMstpSsurWnonDnon_out"] remoteExec ["hds_fnc_escorteLiberer", 2] },
 {},[],6,0,true,false] remoteExec ["BIS_fnc_holdActionAdd",0,_HommeOtage];
 
 //creation de la tache
@@ -72,8 +65,6 @@ waituntil { sleep 1; _HommeOtage inArea [_base,100,100,0,false] || !alive _Homme
 
 if (!alive _HommeOtage) then {[_tache,'FAILED',true] call BIS_fnc_taskSetState;};
 if (_HommeOtage inArea [(getMarkerPos (hdsnombase select 0)),100,100,0,false]) then {[_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;};
-
-[_HommeOtage] join grpNull;
 
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;

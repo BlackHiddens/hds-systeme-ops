@@ -33,6 +33,7 @@ private _tientAUnJoueur = {
     isPlayer _o
     || { (units (group _o)) findIf { isPlayer _x } >= 0 }
     || { (crew _o) findIf { isPlayer _x } >= 0 }
+    || { alive (_o getVariable ["hds_escorte", objNull]) }
 };
 
 // ─── 1) Ce que les objectifs ont créé ───
