@@ -13,9 +13,6 @@
 // ─── Lieux de soin (boucle locale par joueur) ───
 { [_x] spawn fnc_hds_medical; } forEach sontdeslieudesoin;
 
-// ─── Postes de communication (action ajoutée localement) ───
-[sontdespostesdecommunications] spawn fnc_hds_poste_de_communication;
-
 // ─── PC de mission (générer / nettoyer une mission) ───
 [sontdesconsolesdemission] spawn hds_fnc_consoleInstaller;
 
