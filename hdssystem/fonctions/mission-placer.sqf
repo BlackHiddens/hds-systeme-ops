@@ -262,6 +262,26 @@ hds_fnc_poserSurTable = {
     _table
 };
 
+// Deux gardes près de ce qu'il faut protéger, qui tiennent leur place.
+// [objet, faction] call hds_fnc_poserGardes  →  gardes
+hds_fnc_poserGardes = {
+    params ["_objet", ["_faction", east]];
+    private _cfg = [_faction, "PATROUILLE"] call hds_fnc_factionGroupe;
+    private _classes = (("true" configClasses _cfg) apply { getText (_x >> "vehicle") })
+        select { _x isKindOf "CAManBase" };
+    if (_classes isEqualTo []) exitWith { [] };
+
+    ([_faction] call hds_fnc_factionResoudre) params ["", "_camp"];
+    private _groupe = createGroup [_camp, true];
+    for "_i" from 1 to 2 do {
+        _groupe createUnit [selectRandom _classes, getPosATL _objet, [], 0, "NONE"];
+    };
+    private _gardes = units _groupe;
+    [_gardes, _objet] call hds_fnc_poserAutour;
+    { _x disableAI "PATH" } forEach _gardes;
+    _gardes
+};
+
 // Des hommes autour d'un autre : aux autres places de son bâtiment, ou en
 // cercle s'il est dehors. Chacun la sienne.
 // [hommes, celui qu'on entoure] call hds_fnc_poserAutour

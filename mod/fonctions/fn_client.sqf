@@ -23,6 +23,13 @@ hds_reglages_module = hds_ops_fnc_reglages;
 
     call hds_fnc_joueurRoles;
     player addEventHandler ["Respawn", {
+        params ["_unite", "_corps"];
+        // Réapparu sur son corps : la mission n'a pas de point à elle, on le
+        // ramène à la base.
+        if (missionNamespace getVariable ["hds_ops_respawn", false]
+            && { !isNull _corps } && { _unite distance _corps < 15 }) then {
+            _unite setPosATL ((getMarkerPos (hdsnombase select 0)) getPos [6, random 360]);
+        };
         [] spawn {
             waitUntil { sleep 0.5; !isNull player && { alive player } };
             call hds_fnc_joueurRoles;

@@ -69,7 +69,24 @@ hds_chemin_scenario = ["", "hdssystem\init-scenario.sqf"] select (fileExists "hd
         _nom setMarkerColorLocal "ColorWEST";
         _nom setMarkerText "Base";
     };
-    [] spawn { call hds_fnc_baseMarqueur };
+    // Et la réapparition autour, si la mission n'a pas la sienne.
+    [] spawn {
+        call hds_fnc_baseMarqueur;
+        if (allMapMarkers findIf { (toLower _x) find "respawn" == 0 } >= 0) exitWith {};
+        private _joueurs = playableUnits + switchableUnits;
+        private _camps = [west, east, independent] select {
+            private _camp = _x;
+            _joueurs findIf { side group _x == _camp } >= 0
+        };
+        if (_camps isEqualTo []) then { _camps = [west] };
+        {
+            private _nom = ["respawn_west", "respawn_east", "respawn_guerrila"] select ([west, east, independent] find _x);
+            createMarker [_nom, (getMarkerPos (hdsnombase select 0)) getPos [6, random 360]];
+            _nom setMarkerType "Empty";
+        } forEach _camps;
+        hds_ops_respawn = true;
+        publicVariable "hds_ops_respawn";
+    };
 
     private _systeme = [] execVM "\z\hds_ops\addons\main\hdssystem\init-systeme.sqf";
 
