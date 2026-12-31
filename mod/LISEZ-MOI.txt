@@ -25,5 +25,7 @@ Publier : Arma 3 Tools > Publisher > dossier @hds_ops. Attends d'avoir
 essayé en jeu.
 
 Crédits
+HDS Ops : copyright (c) 2026 Hidden's (BlackHiddens), Arma Public
+License Share Alike, APL-SA (fichier LICENSE).
 Trafic civil : Engima's Traffic, copyright (c) 2019 Engima, licence MIT
 (notice dans le mod, engima\LICENSE).

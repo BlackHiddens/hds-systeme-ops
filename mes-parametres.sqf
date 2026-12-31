@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 // HDS Paramètres — NewHDS (Stratis)
+// © 2026 Hidden's (BlackHiddens) — licence APL-SA, voir hdssystem\LICENSE
 // Prérequis mod : CBA_A3 uniquement. Tout le reste est optionnel
 // et détecté à chaud (voir « Détection addons » plus bas).
 // ═══════════════════════════════════════════════════════════

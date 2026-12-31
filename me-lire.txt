@@ -256,6 +256,16 @@ Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
 « hds_ops-mod »). Cette mission-ci marche toujours sans addon.
 
 
+LICENCE
+-------
+Copyright (c) 2026 Hidden's (BlackHiddens), Arma Public License Share
+Alike (APL-SA). Ceux qui reprennent le code doivent te citer (page
+Workshop comprise), ne pas le vendre, rester dans les jeux Arma, et
+partager leurs versions modifiées sous la même licence.
+Fichier LICENSE (copié aussi dans hdssystem\). Elle couvre le code, pas
+les images ni les sons. engima\ garde la sienne (MIT).
+
+
 CRÉDITS
 -------
 Trafic routier civil : « Engima's Traffic », écrit par Engima (dossier

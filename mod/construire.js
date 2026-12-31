@@ -18,6 +18,7 @@ const pris = (f) =>
   f === 'mes-parametres.sqf' ||
   f.startsWith('engima/') ||
   f === 'hdssystem/images/tablette-hds.jpg' ||
+  f === 'hdssystem/LICENSE' ||
   (f.startsWith('hdssystem/') && /\.(sqf|hpp)$/.test(f) &&
     !f.startsWith('hdssystem/_archive/') && f !== 'hdssystem/init-scenario.sqf');
 
@@ -118,4 +119,5 @@ for (const f of fs.readdirSync(paquets).filter((n) => n.endsWith('.pbo'))) {
   ecrire(path.join(mod, 'addons', f), fs.readFileSync(path.join(paquets, f)));
 }
 for (const f of ['mod.cpp', 'LISEZ-MOI.txt']) ecrire(path.join(mod, f), fs.readFileSync(path.join(__dirname, f)));
+ecrire(path.join(mod, 'LICENSE'), fs.readFileSync(path.join(racine, 'LICENSE')));
 console.log('  ok     mod construit : ' + path.relative(racine, mod));

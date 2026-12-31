@@ -2,6 +2,7 @@
  * hdssystem\init-systeme.sqf
  * ─────────────────────────────────────────────────────────────
  * Chargement du système HDS, côté serveur.
+ * © 2026 Hidden's (BlackHiddens) — licence APL-SA, voir hdssystem\LICENSE
  *
  *   ╔═══════════════════════════════════════════════════════╗
  *   ║  NE PAS ÉCRASER CE FICHIER.                           ║
