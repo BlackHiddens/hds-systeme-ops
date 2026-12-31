@@ -5,7 +5,7 @@ class CfgPatches {
         name = "Hidden System OPS";
         author = "Hidden's";
         units[] = {
-            "hds_ops_module", "hds_ops_parametres", "hds_ops_otage", "hds_ops_arreter", "hds_ops_detruire", "hds_ops_voler",
+            "hds_ops_module", "hds_ops_parametres", "hds_ops_publique", "hds_ops_otage", "hds_ops_arreter", "hds_ops_detruire", "hds_ops_voler",
             "hds_ops_collecter", "hds_ops_pirater", "hds_ops_securiser", "hds_ops_rejoindre"
         };
         weapons[] = {};
@@ -21,6 +21,7 @@ class CfgFunctions {
             class module {};
             class parametres {};
             class tache {};
+            class publique {};
             class charger {};
             class client {};
             class reglages {};
@@ -159,6 +160,94 @@ class CfgVehicles {
 
         class ModuleDescription: ModuleDescription {
             description = "Un seul par mission. Nomme tes joueurs et objets dans l'éditeur (champ « Nom de variable »), puis écris ces noms ici, séparés par des virgules.";
+        };
+    };
+
+    // Des missions au hasard qui s'enchaînent : le mode public.
+    class hds_ops_publique: Module_F {
+        scope = 2;
+        scopeCurator = 0;
+        displayName = "Mission publique";
+        category = "hds_ops";
+        author = "Hidden's";
+        function = "hds_ops_fnc_publique";
+        functionPriority = 5;
+        isGlobal = 0;
+        isTriggerActivated = 0;
+        isDisposable = 0;
+
+        class Arguments {
+            class Nombre {
+                displayName = "Nombre de missions";
+                description = "Elles se suivent.";
+                typeName = "NUMBER";
+                defaultValue = 5;
+            };
+            class Taches {
+                displayName = "Tâches par mission";
+                typeName = "NUMBER";
+                class values {
+                    class v1 { name = "1"; value = 1; default = 1; };
+                    class v2 { name = "2"; value = 2; };
+                    class v3 { name = "3"; value = 3; };
+                    class v4 { name = "4"; value = 4; };
+                };
+            };
+            class Difficulte {
+                displayName = "Difficulté";
+                typeName = "NUMBER";
+                class values {
+                    class v1 { name = "1 (facile)"; value = 1; default = 1; };
+                    class v2 { name = "2"; value = 2; };
+                    class v3 { name = "3"; value = 3; };
+                    class v4 { name = "4 (dur)"; value = 4; };
+                };
+            };
+            class Rayon {
+                displayName = "Taille de chaque mission (m)";
+                typeName = "NUMBER";
+                defaultValue = 500;
+            };
+            class Lieux {
+                displayName = "Où ça se passe";
+                typeName = "NUMBER";
+                class values {
+                    class v0 { name = "Villages et lieux-dits"; value = 0; default = 1; };
+                    class v1 { name = "Villes et villages"; value = 1; };
+                    class v2 { name = "Partout, bases comprises"; value = 2; };
+                };
+            };
+            class Ici {
+                displayName = "Première mission ici";
+                description = "À l'endroit du module. Sinon au hasard.";
+                typeName = "BOOL";
+                defaultValue = 0;
+            };
+            class Faction {
+                displayName = "Faction ennemie";
+                description = "Vide : au hasard. Sinon son identifiant, par exemple rhs_faction_vdv.";
+                typeName = "STRING";
+                defaultValue = "";
+            };
+            class Civils {
+                displayName = "Civils sur place";
+                typeName = "BOOL";
+                defaultValue = 1;
+            };
+            class Renforts {
+                displayName = "Renforts ennemis";
+                typeName = "BOOL";
+                defaultValue = 1;
+            };
+            class Trafic {
+                displayName = "Trafic et habitants autour des joueurs";
+                typeName = "BOOL";
+                defaultValue = 1;
+            };
+        };
+
+        class ModuleDescription: ModuleDescription {
+            description = "Des missions au hasard s'enchaînent. Avec un PC de mission, on peut nettoyer une mission bloquée.";
         };
     };
 

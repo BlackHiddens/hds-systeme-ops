@@ -27,6 +27,11 @@ Module « Paramètres » (un seul) : aucun script à toucher
   et aussi : appels de renfort allié, marqueur de ta base,
   administrateurs, mode debug, camps.
 
+Module « Mission publique »
+  Des missions au hasard s'enchaînent : nombre, tâches par mission,
+  difficulté, lieux, faction, civils, renforts. Pose aussi un PC de
+  mission pour nettoyer une mission bloquée.
+
 Modules de mission
   Pose le module là où ça se passe. Le PC de mission n'est pas obligatoire.
 

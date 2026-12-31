@@ -252,7 +252,8 @@ comprises.
 VERSION MOD (ESSAI)
 -------------------
 « Hidden System OPS » : des modules à poser dans n'importe quelle mission.
-Un PC de mission, des Paramètres (qui est chef, radio, médecin…), et des
+Un PC de mission, des Paramètres (qui est chef, radio, médecin…), une
+Mission publique (missions au hasard enchaînées), et des
 missions (otage, arrestation, détruire, voler,
 récupérer, pirater, sécuriser, rejoindre) : le module posé donne
 l'endroit, l'objet relié la cible, sinon le système la crée.
