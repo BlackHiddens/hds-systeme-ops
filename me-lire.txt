@@ -216,6 +216,12 @@ Le mode debug vaut « AUTO » par défaut : allumé quand tu héberges la
 mission toi-même, éteint sur un serveur dédié. Rien à désactiver avant
 une mise en ligne.
 
+Allumé, la carte montre les ennemis, leurs trajets, et un repère nommé
+sur ce que les tâches en cours demandent de trouver : document, otage,
+cible, ordinateur, caisse, véhicule, antenne. Le repère dit la hauteur
+s'il est à l'étage, et passe au gris s'il est détruit ou disparu. Le
+journal note aussi où chacun a été posé.
+
 
 OUTILS ADMIN
 ------------

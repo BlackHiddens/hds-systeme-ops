@@ -29,6 +29,7 @@ if (_Visible isEqualTo false) then {
 } else {
   [true,[_Tache],[_Description,_TitreTache],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"intel"] call BIS_fnc_taskCreate;
 };
+{ [_x, "À ramasser", _Tache] call hds_fnc_debugElement } forEach _Objets;
 //Action « Récupérer » sur chaque objet, puis attente de la fin. Un objet
 //détruit ou supprimé fait échouer la tâche.
 [_Objets, _Tache, 1] call hds_fnc_objetsRamasser;

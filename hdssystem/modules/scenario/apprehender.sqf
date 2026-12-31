@@ -42,6 +42,7 @@ _groupe = createGroup east;
 _tache = "TacheLivrerPerso" + _rnum + str(_Position);
 _tachetitre = format ["Apprehender|%1", _NomCible];
 [true,[_tache],[_Description,_tachetitre],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"interact"] call BIS_fnc_taskCreate;
+[_Cible, "Cible à capturer", _tache] call hds_fnc_debugElement;
 
 
 // Elle se bat tant que sa garde tient, puis lève les mains.

@@ -15,6 +15,7 @@ Commencez par le bouton **Diagnostic** du [générateur](https://claude.ai/artif
 ## Voir ce qui se passe
 
 - **En jeu :** Échap → Options → Options des addons → **HDS** (mode debug, journal, civils, trafic).
+- **Mode debug :** la carte montre les ennemis, et un repère nommé sur chaque chose à trouver (document, otage, cible…).
 - **Copier le journal :** Échap → **HDS — Outils admin** (administrateurs).
 - **Le comprendre :** collez-le dans le générateur, bouton **Diagnostic**.
 

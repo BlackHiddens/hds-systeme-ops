@@ -48,6 +48,7 @@ publicVariable _tache;
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"kill"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _HommeCible] call hds_fnc_debugTache;
+[_HommeCible, "Cible", _tache] call hds_fnc_debugElement;
 
 //Attente que la cible soit tuée
 waitUntil { sleep 1; !alive _HommeCible};

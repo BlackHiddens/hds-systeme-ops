@@ -47,6 +47,7 @@ if (_Visible isEqualTo false) then {
 } else {
   [true,[_tache],[_Description,_tachetitre],(_NomMarquer call BIS_fnc_randomPosTrigger),0,2,true,"help"] call BIS_fnc_taskCreate;
 };
+{ [_x, "Otage", _tache] call hds_fnc_debugElement } forEach _Otages;
 
 //Ajout de l'addAction sur les l'otages
 {

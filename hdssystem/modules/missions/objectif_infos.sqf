@@ -38,7 +38,6 @@ _marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.
 _tache = "Tache_infos" + _rnum;
 _tachetitre = (_this select 1);
 _tacheDesc = format ["Cherchez les renseignements dans la zone d'opération : %1, posé sur une table.",_veh_nom];
-["INFO", "MISSIONS", format ["renseignements poses en grille %1, a %2 m du sol", mapGridPosition _intelobj, ((getPosATL _intelobj) select 2) toFixed 1]] call hds_fnc_log;
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -46,6 +45,7 @@ _tacheDesc = format ["Cherchez les renseignements dans la zone d'opération : %1
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"intel"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _intelobj] call hds_fnc_debugTache;
+[_intelobj, "Document", _tache] call hds_fnc_debugElement;
 // Ramasser l'objet ; détruit ou supprimé, la tâche échoue.
 [[_intelobj], _tache, 3] call hds_fnc_objetsRamasser;
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte

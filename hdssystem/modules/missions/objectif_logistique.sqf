@@ -37,6 +37,7 @@ _tacheDesc = format ["%1 est un élément de logistique prioritaire. détruisez-
 [true,[_tache],[_tacheDesc,_tachetitre],objnull,0,2,true,"destroy"] call BIS_fnc_taskCreate;
 (_suivi get "taches") pushBack _tache;
 [_tache, getPosATL _Vehicule] call hds_fnc_debugTache;
+[_Vehicule, "Véhicule", _tache] call hds_fnc_debugElement;
 
 waitUntil { sleep 1; !alive _Vehicule || [_tache] call BIS_fnc_taskCompleted };
 [_tache,'SUCCEEDED',true] call BIS_fnc_taskSetState;
