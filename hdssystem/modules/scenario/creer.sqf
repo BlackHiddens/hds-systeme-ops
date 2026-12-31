@@ -16,6 +16,9 @@
  */
 params ["_genre", "_centre", ["_rayon", 50], ["_nombre", 1], ["_faction", east], ["_gardes", true]];
 
+// Le campement et les gardes se choisissent dans le registre des factions.
+if (!hds_factions_pret && { canSuspend }) then { waitUntil { hds_factions_pret } };
+
 // Les tentes y sont notées. Rien ne nettoie une tâche de scénario.
 private _suivi = createHashMapFromArray [["objets", []], ["faction", _faction]];
 private _crees = [];
