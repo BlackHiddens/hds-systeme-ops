@@ -179,7 +179,7 @@ while { _restantes > 0 } do {
         if (_mission get "debloquer") exitWith {};
         sleep 5;
 
-        private _suivi = createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []]];
+        private _suivi = createHashMapFromArray [["taches", []], ["objets", []], ["marqueurs", []], ["faction", _ennemi]];
         if (_placer && { !(_ou isEqualTo []) }) then {
             _suivi set ["zone", [[_ou select 0, _ou select 1, 0], hds_rayon_objet]];
         };

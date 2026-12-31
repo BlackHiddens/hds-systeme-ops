@@ -97,8 +97,7 @@ hds_ops_etapes pushBack _etape;
     };
     if (_genre != "" && { _cibles isEqualTo [] }) then {
         // « Ennemis : aucun » : pas de gardes non plus, tu places les tiens.
-        private _gardes = if (_force > 0) then { _ennemi } else { false };
-        _cibles = [_genre, _centre, hds_rayon_objet, ["Combien", 1] call _chiffre, _gardes] call fnc_scenario_creer;
+        _cibles = [_genre, _centre, hds_rayon_objet, ["Combien", 1] call _chiffre, _ennemi, _force > 0] call fnc_scenario_creer;
     };
     // « Voler » a besoin d'un nom de variable, comme dans l'éditeur.
     {

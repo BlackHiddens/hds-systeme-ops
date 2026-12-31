@@ -6,18 +6,21 @@
  * au mur dans un bâtiment, sur une table, au bord d'une route, et sinon
  * près d'une tente. Côté serveur.
  *
- *   [genre, position, rayon, combien, gardes] call fnc_scenario_creer
+ *   [genre, position, rayon, combien, faction, gardes] call fnc_scenario_creer
  *
- * « gardes » : la faction des deux gardes d'un ordinateur, false pour
- * aucun.
+ * « faction » : celle du campement et des gardes. « gardes » : false pour
+ * qu'un ordinateur n'en ait pas.
  *
  * genre : "otage", "caisse", "ordinateur", "cible" (avec ses gardes) ou
  * "vehicule". Rend le tableau de ce qui a été créé.
  */
-params ["_genre", "_centre", ["_rayon", 50], ["_nombre", 1], ["_faction", east]];
+params ["_genre", "_centre", ["_rayon", 50], ["_nombre", 1], ["_faction", east], ["_gardes", true]];
+
+// Le campement et les gardes se choisissent dans le registre des factions.
+if (!hds_factions_pret && { canSuspend }) then { waitUntil { hds_factions_pret } };
 
 // Les tentes y sont notées. Rien ne nettoie une tâche de scénario.
-private _suivi = createHashMapFromArray [["objets", []]];
+private _suivi = createHashMapFromArray [["objets", []], ["faction", _faction]];
 private _crees = [];
 
 for "_i" from 1 to (_nombre max 1) do {
@@ -43,7 +46,7 @@ for "_i" from 1 to (_nombre max 1) do {
             private _table = [_ordinateur, _centre, _rayon, _suivi] call hds_fnc_poserSurTable;
             // Un repère qu'on voit de loin, retiré par « Télécharger ».
             _ordinateur setVariable ["hds_antenne", [_ordinateur, _table, _suivi] call hds_fnc_poserAntenne];
-            if !(_faction isEqualTo false) then { [_ordinateur, _faction] call hds_fnc_poserGardes };
+            if (_gardes) then { [_ordinateur, _faction] call hds_fnc_poserGardes };
             _ordinateur
         };
         case "cible": {

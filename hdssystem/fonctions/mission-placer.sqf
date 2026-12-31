@@ -125,14 +125,77 @@ hds_fnc_placeDehors = {
     _pos
 };
 
-// Une tente, notée dans la mission pour partir avec elle.
-// [position, suivi] call hds_fnc_campement  →  tente
+// Une armée, ou des irréguliers ? Sans mot « rebelle » dans son nom et avec
+// des blindés ou des aéronefs, c'est une armée.
+// id de faction call hds_fnc_factionArmee
+hds_fnc_factionArmee = {
+    private _nom = toLower (_this + " " + getText (configFile >> "CfgFactionClasses" >> _this >> "displayName"));
+    private _irreguliers = ["_g_f", "ind_c_f", "ind_l_f", "_gue", "guer", "rebel", "insurg", "militia",
+        "milice", "bandit", "loot", "napa", "chdkz", "isis", "ists", "boko", "taliban", "partisan", "fia"];
+    if (_irreguliers findIf { _x in _nom } >= 0) exitWith { false };
+
+    private _veh = (hds_factions getOrDefault [_this, createHashMap]) getOrDefault ["veh", createHashMap];
+    ["MECANISE", "BLINDE", "HELICO_TRANSPORT", "HELICO_ARME", "AVION"]
+        findIf { !((_veh getOrDefault [_x, []]) isEqualTo []) } >= 0
+};
+
+// Un campement à l'image de ceux qui l'occupent, noté dans la mission pour
+// partir avec elle. Une armée s'installe : filet, sacs de sable, groupe
+// électrogène, camion. Des irréguliers font sommaire : tente, feu, caisse,
+// pick-up. Le véhicule est celui de la faction, ou il n'y en a pas.
+// [position, suivi, avec un véhicule] call hds_fnc_campement  →  tente
 hds_fnc_campement = {
-    params ["_pos", "_suivi"];
-    private _classes = ["Land_TentDome_F", "Land_TentA_F"]
-        select { isClass (configFile >> "CfgVehicles" >> _x) };
-    private _tente = createVehicle [_classes select 0, [_pos select 0, _pos select 1, 0], [], 0, "CAN_COLLIDE"];
-    (_suivi get "objets") pushBack _tente;
+    params ["_pos", "_suivi", ["_avecVehicule", true]];
+    ([_suivi getOrDefault ["faction", east]] call hds_fnc_factionResoudre) params ["_id", "_camp"];
+    private _armee = _id call hds_fnc_factionArmee;
+    private _centre = [_pos select 0, _pos select 1, 0];
+    private _cap = random 360;
+
+    // Un élément autour de la tente : [classes, distance, angle].
+    private _poser = {
+        params ["_classes", "_distance", "_angle"];
+        private _classe = (_classes select { isClass (configFile >> "CfgVehicles" >> _x) }) param [0, ""];
+        if (_classe == "") exitWith { objNull };
+        private _p = _centre getPos [_distance, _cap + _angle];
+        private _o = createVehicle [_classe, [_p select 0, _p select 1, 0], [], 0, "CAN_COLLIDE"];
+        _o setDir (_cap + _angle);
+        _o setPosATL [_p select 0, _p select 1, 0];
+        (_suivi get "objets") pushBack _o;
+        _o
+    };
+
+    // La tente au centre : ce qu'on protège est posé à 2,5 m d'elle.
+    private _tente = [["Land_TentDome_F", "Land_TentA_F"], 0, 0] call _poser;
+
+    if (_armee) then {
+        private _filet = ["CamoNet_OPFOR_open_F", "CamoNet_BLUFOR_open_F", "CamoNet_INDP_open_F"]
+            select (([east, west, independent] find _camp) max 0);
+        [[_filet], 0, 0] call _poser;
+        { [["Land_BagFence_Long_F"], 7, _x] call _poser } forEach [0, 90, 270];
+        [["Land_TentA_F"], 5, 60] call _poser;
+        [["Land_PortableGenerator_01_F"], 5, 135] call _poser;
+        [["Land_Pallet_MilBoxes_F", "Land_PaperBox_closed_F"], 5.5, 225] call _poser;
+        [["Land_MetalBarrel_F"], 5, 250] call _poser;
+    } else {
+        [["Land_Campfire_F"], 4.5, 90] call _poser;
+        [["Land_Sleeping_bag_F"], 4, 270] call _poser;
+        [["Land_WoodenBox_F", "Land_Pallet_F"], 4.5, 160] call _poser;
+        [["Land_CanisterFuel_F"], 4, 200] call _poser;
+    };
+
+    if (_avecVehicule) then {
+        private _parRole = (hds_factions getOrDefault [_id, createHashMap]) getOrDefault ["veh", createHashMap];
+        private _classes = [];
+        {
+            if (_classes isEqualTo []) then { _classes = _parRole getOrDefault [_x, []] };
+        } forEach ([["LEGER", "ARME"], ["CAMION", "LEGER"]] select _armee);
+        if !(_classes isEqualTo []) then {
+            private _vehicule = createVehicle [selectRandom _classes, _centre getPos [12, _cap + 180], [], 0, "NONE"];
+            _vehicule setDir (_cap + 90);
+            (_suivi get "objets") pushBack _vehicule;
+        };
+    };
+
     _tente
 };
 
@@ -193,7 +256,7 @@ hds_fnc_campSiIsole = {
         _x != _objet && { !((_x buildingPos -1) isEqualTo []) }
     };
     if (_voisins isEqualTo []) then {
-        [_objet getPos [8, random 360], _suivi] call hds_fnc_campement;
+        [_objet getPos [14, random 360], _suivi, false] call hds_fnc_campement;
     };
 };
 
@@ -220,7 +283,7 @@ hds_fnc_poserAbrite = {
     } forEach [100, (_rayon * 1.5) max 150];
     if (_place isEqualTo []) exitWith {
         ["INFO", "MISSIONS", format ["aucun interieur pres de %1 : campement", _centre]] call hds_fnc_log;
-        private _tente = [[_centre, _rayon, 5] call hds_fnc_placeDehors, _suivi] call hds_fnc_campement;
+        private _tente = [[_centre, _rayon, 8] call hds_fnc_placeDehors, _suivi] call hds_fnc_campement;
         // Dos à la tente.
         private _cap = random 360;
         _objet setDir _cap;
