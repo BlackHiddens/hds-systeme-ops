@@ -41,9 +41,7 @@ _marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.
 _tache = "Tache_infos" + _rnum;
 _tachetitre = (_this select 1);
 _tacheDesc = format ["Cherchez les documents dans la zone d'opération. Ils sont dans cet objet, posé sur une table : %1.",_veh_nom];
-if !(isNull _antenne) then {
-  _tacheDesc = _tacheDesc + ([" Une antenne signale l'endroit.", " Un drapeau rouge signale l'endroit."] select (_antenne isKindOf "FlagCarrier"));
-};
+_tacheDesc = _tacheDesc + (_antenne call hds_fnc_phraseRepere);
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le

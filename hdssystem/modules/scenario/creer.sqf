@@ -37,7 +37,9 @@ for "_i" from 1 to (_nombre max 1) do {
         };
         case "ordinateur": {
             private _ordinateur = createVehicle ["Land_Laptop_unfolded_F", _centre, [], 0, "CAN_COLLIDE"];
-            [_ordinateur, _centre, _rayon, _suivi] call hds_fnc_poserSurTable;
+            private _table = [_ordinateur, _centre, _rayon, _suivi] call hds_fnc_poserSurTable;
+            // Un repère qu'on voit de loin, retiré par « Télécharger ».
+            _ordinateur setVariable ["hds_antenne", [_ordinateur, _table, _suivi] call hds_fnc_poserAntenne];
             _ordinateur
         };
         case "cible": {

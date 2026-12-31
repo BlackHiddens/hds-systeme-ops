@@ -167,6 +167,13 @@ hds_fnc_poserAntenne = {
     _antenne
 };
 
+// Ce que la tâche dit du repère, ou rien s'il n'y en a pas.
+// repere call hds_fnc_phraseRepere
+hds_fnc_phraseRepere = {
+    if (isNull _this) exitWith { "" };
+    [" Une antenne signale l'endroit.", " Un drapeau rouge signale l'endroit."] select (_this isKindOf "FlagCarrier")
+};
+
 // Pour ce qui reste dehors : autour d'un bâtiment s'il y en a un, plutôt
 // qu'en plein champ.  →  [centre, rayon]
 hds_fnc_presDunBatiment = {

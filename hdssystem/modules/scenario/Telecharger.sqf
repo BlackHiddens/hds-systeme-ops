@@ -25,7 +25,10 @@ if (_Visible isEqualTo false) then {_MarkerZoneM setMarkerAlpha 0} else {_Marker
 //creation de la tache
 _tache = "Tache_pirate" + _rnum + str(_pos_mission);
 _tachetitre = format ["Pirater|%1",_nom_box];
-_tacheDesc = _Description;
+// Un ordinateur créé par le script a son repère : la tâche le dit.
+private _antenne = objNull;
+if !(isNull _Piratobj) then { _antenne = _Piratobj getVariable ["hds_antenne", objNull] };
+_tacheDesc = _Description + (_antenne call hds_fnc_phraseRepere);
 
 
 //Rend visible ou non la tache selon la choix effectué via la variable <_Visible>
@@ -52,6 +55,7 @@ waitUntil {
     _Piratobj call hds_fnc_objetPerdu || { [_tache] call BIS_fnc_taskCompleted }
 };
 if !([_tache] call BIS_fnc_taskCompleted) then { [_tache,'FAILED',true] call BIS_fnc_taskSetState; };
+deleteVehicle _antenne;
 deleteMarker _NomMarqueur;
 
   sleep 5;
