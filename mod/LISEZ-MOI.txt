@@ -1,5 +1,5 @@
-HDS Ops — version mod (essai)
-=============================
+Hidden System OPS — version mod (essai)
+=======================================
 
 Installer
   1. Copie le dossier @hds_ops sur ton PC.
@@ -10,7 +10,7 @@ Essayer
   1. Ouvre une mission dans l'éditeur (pas NewHDS : elle a déjà le
      système, le module y est ignoré).
   2. Pose un objet qui servira de PC (table, ordinateur, caisse).
-  3. F5 > Modules > HDS Ops > « PC de mission HDS ».
+  3. F5 > Modules > Hidden System OPS > « PC de mission ».
   4. Relie le module à l'objet (clic droit > Connecter > Synchroniser).
   5. Lance, approche l'objet, molette : « Générer une mission ».
 
@@ -19,6 +19,27 @@ La base
   Pour la mettre ailleurs, pose un marqueur nommé hds_base_newhds.
   Le point de réapparition reste celui de ta mission.
 
+Module « Paramètres » (un seul) : aucun script à toucher
+  Nomme tes joueurs et objets dans l'éditeur (« Nom de variable »), puis
+  écris ces noms dans le module :
+    chefs d'équipe, opérateurs radio, médecins, ingénieurs ;
+    postes radio, objets arsenal, objets de soin ;
+  et aussi : appels de renfort allié, marqueur de ta base,
+  administrateurs, mode debug, camps.
+
+Modules de mission
+  Pose le module là où ça se passe. Le PC de mission n'est pas obligatoire.
+
+    Libérer un otage      Arrêter une cible     Détruire
+    Voler un véhicule     Récupérer des objets  Pirater un ordinateur
+    Sécuriser une zone    Rejoindre un point
+
+  La cible : relie ton objet au module (clic droit > Connecter >
+  Synchroniser) ou tape son nom de variable. Sans rien, le système la crée.
+  Étape : 1 démarre au début, 2 quand l'étape 1 est finie, etc.
+  Ennemis autour : « Aucun » si tu places les tiens.
+  Otage, cible et véhicule se ramènent à la base.
+
 Ta propre mission scénarisée
   Écris-la avec le générateur et pose son hdssystem\init-scenario.sqf
   dans le dossier de ta mission : le mod le lance.
@@ -26,15 +47,18 @@ Ta propre mission scénarisée
 À vérifier
   - l'action apparaît sur l'objet ;
   - la mission « Récupérer des renseignements » se crée et se termine ;
+  - un module « Détruire » sans cible : la caisse apparaît, la tâche se
+    valide ; puis avec ton propre camion relié ;
+  - un module « Paramètres » avec ton chef : il a l'appel de renfort ;
   - après une mort, le système marche toujours ;
   - en cas de souci : Échap > « HDS — Outils admin » > copie des erreurs
-    (mets ton UID Steam dans « Administrateurs » du module).
+    (mets ton UID Steam dans « Administrateurs » du module Paramètres).
 
 Publier : Arma 3 Tools > Publisher > dossier @hds_ops. Attends d'avoir
 essayé en jeu.
 
 Crédits
-HDS Ops : copyright (c) 2026 Hidden's (BlackHiddens), Arma Public
+Hidden System OPS : copyright (c) 2026 Hidden's (BlackHiddens), Arma Public
 License Share Alike, APL-SA (fichier LICENSE).
 Trafic civil : Engima's Traffic, copyright (c) 2019 Engima, licence MIT
 (notice dans le mod, engima\LICENSE).

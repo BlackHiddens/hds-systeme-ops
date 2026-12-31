@@ -35,7 +35,7 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 
 ## Version mod (`mod/`, essai)
 
-`mod/construire.js` copie les scripts de la mission dans un addon et réécrit les chemins écrits entre guillemets (`"hdssystem\...`, `"engima\...`) : un chemin construit autrement casse le mod. `mod/fonctions/` remplace `initserver.sqf`, `initplayerlocal.sqf` et `onplayerrespawn.sqf` : un changement dans ces trois-là se reporte aussi là. Ne jamais copier la mission dans `mod/`.
+`mod/construire.js` copie les scripts de la mission dans un addon et réécrit les chemins écrits entre guillemets (`"hdssystem\...`, `"engima\...`) : un chemin construit autrement casse le mod. `mod/fonctions/` remplace `initserver.sqf`, `initplayerlocal.sqf` et `onplayerrespawn.sqf` : un changement dans ces trois-là se reporte aussi là. Ne jamais copier la mission dans `mod/`. Les modules de mission (`fn_tache.sqf`) appellent les `fnc_scenario_*` : changer leurs paramètres se reporte là. Le mod se règle sans script : un nouveau réglage joueur s'ajoute aussi au module « Paramètres » (`config.cpp`, `fn_parametres.sqf`, `fn_reglages.sqf`).
 
 ## PC de mission
 

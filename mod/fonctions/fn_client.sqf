@@ -17,7 +17,7 @@ hds_reglages_module = hds_ops_fnc_reglages;
         hds_mod_options params ["_pc"];
         if !(_pc isEqualTo []) then {
             sontdesconsolesdemission = +_pc;
-            sontdespostesdecommunications = +_pc;
+            { sontdespostesdecommunications pushBackUnique _x } forEach _pc;
         };
     };
 
@@ -38,5 +38,6 @@ hds_reglages_module = hds_ops_fnc_reglages;
     call hds_fnc_outilsAdminInit;
 
     sleep 3;
-    hint "HDS Ops chargé : le PC de mission est prêt.";
+    hds_mod_options params ["_pc"];
+    hint (["Hidden System OPS chargé : le PC de mission est prêt.", "Hidden System OPS chargé."] select (_pc isEqualTo []));
 };
