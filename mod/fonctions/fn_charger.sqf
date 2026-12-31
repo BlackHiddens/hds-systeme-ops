@@ -23,10 +23,12 @@ hds_chemin_scenario = ["", "hdssystem\init-scenario.sqf"] select (fileExists "hd
     // « Paramètres » ont posé leurs réglages, s'ils sont là.
     waitUntil { missionNamespace getVariable ["BIS_fnc_init", false] || { time > 1 } };
     private _sansPc = isNil "hds_mod_pc";
-    (missionNamespace getVariable ["hds_mod_pc", [[], false]]) params ["_pc", "_pcAdmins"];
+    (missionNamespace getVariable ["hds_mod_pc", [[], false, ""]]) params ["_pc", "_pcAdmins", ["_adminsPc", ""]];
     (missionNamespace getVariable ["hds_mod_param", ["", 0, true, [], [], [], [], [], [], 0, [], ""]])
         params ["_admins", "_debug", "_camps", "_chefs", "_radios", "_medecins", "_ingenieurs", "_arsenaux", "_soins", "_appels", "_postes", "_marqueur"];
     if (_appels isEqualType "") then { _appels = parseNumber _appels };
+    // Les administrateurs se notent sur le PC, sur « Paramètres », ou les deux.
+    _admins = format ["%1,%2", _admins, _adminsPc];
     // Envoyé aussi aux joueurs.
     hds_mod_options = [_pc, _pcAdmins, _admins, _debug, _chefs, _radios, _medecins, _ingenieurs, _arsenaux, _soins, _postes, _marqueur];
 

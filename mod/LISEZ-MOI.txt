@@ -12,6 +12,7 @@ Essayer
   2. Pose un objet qui servira de PC (table, ordinateur, caisse).
   3. F5 > Modules > Hidden System OPS > « PC de mission ».
   4. Relie le module à l'objet (clic droit > Connecter > Synchroniser).
+     Ton numéro Steam se met dans « Administrateurs (UID Steam) ».
   5. Lance, approche l'objet, molette : « Générer une mission ».
 
 La base
@@ -24,8 +25,14 @@ Module « Paramètres » (un seul) : aucun script à toucher
   écris ces noms dans le module :
     chefs d'équipe, opérateurs radio, médecins, ingénieurs ;
     postes radio, objets arsenal, objets de soin ;
-  et aussi : appels de renfort allié, marqueur de ta base,
-  administrateurs, mode debug, camps.
+  et aussi : faction ennemie par défaut, appels de renfort allié, marqueur
+  de ta base, administrateurs, mode debug, camps.
+
+La faction ennemie
+  Une liste des factions installées (mods compris), sur chaque module de
+  mission et sur « Mission publique ». « Par défaut » : celle du module
+  Paramètres, sinon CSAT (au hasard pour la mission publique).
+  La cible et les gardes créés par le système restent CSAT.
 
 Module « Mission publique »
   Des missions au hasard s'enchaînent : nombre, tâches par mission,
@@ -57,7 +64,8 @@ Ta propre mission scénarisée
   - un module « Paramètres » avec ton chef : il a l'appel de renfort ;
   - après une mort, le système marche toujours ;
   - en cas de souci : Échap > « HDS — Outils admin » > copie des erreurs
-    (mets ton UID Steam dans « Administrateurs » du module Paramètres).
+    (mets ton UID Steam dans « Administrateurs » du PC de mission ou du
+    module Paramètres).
 
 Publier : Arma 3 Tools > Publisher > dossier @hds_ops. Attends d'avoir
 essayé en jeu.

@@ -28,4 +28,6 @@ hds_mod_param = [
     "Postes" call _noms,
     _logic getVariable ["Base", ""]
 ];
+// La faction des modules de mission laissés sur « Par défaut ».
+hds_mod_faction = _logic getVariable ["Faction", ""];
 call hds_ops_fnc_charger;

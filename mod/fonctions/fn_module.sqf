@@ -15,5 +15,5 @@ if (!isNil "hds_mod_pc") exitWith {
 private _pc = (synchronizedObjects _logic) select {
     !(_x isKindOf "Logic") && { !(_x isKindOf "EmptyDetector") }
 };
-hds_mod_pc = [_pc, _logic getVariable ["PcAdmins", false]];
+hds_mod_pc = [_pc, _logic getVariable ["PcAdmins", false], _logic getVariable ["Administrateurs", ""]];
 call hds_ops_fnc_charger;

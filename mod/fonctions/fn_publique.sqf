@@ -32,6 +32,7 @@ _logic spawn {
 
     // Sans faction indiquée, elle est tirée au hasard à chaque mission.
     private _faction = _logic getVariable ["Faction", ""];
+    if (_faction == "") then { _faction = missionNamespace getVariable ["hds_mod_faction", ""] };
     private _ennemi = if (_faction == "") then { east } else { _faction };
 
     private _lieux = [

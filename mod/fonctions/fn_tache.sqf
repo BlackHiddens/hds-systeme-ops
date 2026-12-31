@@ -75,6 +75,7 @@ hds_ops_etapes pushBack _etape;
         if (hds_ops_zones findIf { _centre distance2D (_x select 0) < (_x select 1) } < 0) then {
             hds_ops_zones pushBack [_centre, _rayon];
             private _faction = _logic getVariable ["Faction", ""];
+            if (_faction == "") then { _faction = missionNamespace getVariable ["hds_mod_faction", ""] };
             private _ennemi = if (_faction == "") then { east } else { _faction };
             private _occupation = [_centre, _force, _ennemi, _rayon, false] spawn fnc_hds_occupations;
             waitUntil { sleep 1; scriptDone _occupation };
