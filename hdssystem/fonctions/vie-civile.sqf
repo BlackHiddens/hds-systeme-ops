@@ -5,7 +5,8 @@
  * maisons autour, il y a des habitants et des voitures garées. Ailleurs
  * il n'y a rien, et rien ne tourne.
  *
- * Le trafic routier est confié au script d'Engima, qui suit déjà les
+ * Crédit : le trafic routier est confié à « Engima's Traffic », écrit
+ * par Engima (libre d'utilisation, nom de l'auteur à citer). Il suit les
  * joueurs de la même façon. Engima n'est pas exposé au scénario : il
  * est entièrement piloté d'ici, et tout ce qui le règle passe par les
  * paramètres ci-dessous.

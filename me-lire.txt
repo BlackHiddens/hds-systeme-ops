@@ -249,6 +249,13 @@ de kilo-octets ; le relief, lui, marche sur toutes les cartes, moddées
 comprises.
 
 
+CRÉDITS
+-------
+Trafic routier civil : « Engima's Traffic », script écrit par Engima
+(dossier engima\). Libre d'utilisation, à condition de citer son nom
+dans ce qui est publié avec.
+
+
 CE QUI N'EST PLUS LÀ
 --------------------
 (Sur GitHub seulement : ce n'est pas dans le téléchargement.)
