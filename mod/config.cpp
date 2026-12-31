@@ -77,7 +77,7 @@ class CfgVehicles {
         };
 
         class ModuleDescription: ModuleDescription {
-            description = "Relie ce module à l'objet qui servira de PC de mission.";
+            description = "Relie ce module à l'objet qui servira de PC de mission. L'emplacement du PC devient la base.";
         };
     };
 };

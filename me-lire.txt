@@ -252,6 +252,8 @@ comprises.
 VERSION MOD (ESSAI)
 -------------------
 Un module « PC de mission HDS » à poser dans n'importe quelle mission.
+L'emplacement du PC devient la base (sauf marqueur hds_base_newhds posé
+ailleurs). Un hdssystem\init-scenario.sqf dans la mission est lancé.
 Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
 « hds_ops-mod »). Cette mission-ci marche toujours sans addon.
 
