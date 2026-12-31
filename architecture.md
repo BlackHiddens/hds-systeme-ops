@@ -15,6 +15,7 @@
 | l'écran du PC de mission | `hdssystem/ui/` |
 | le générateur | `generateur/generateur-hds-ops.html` |
 | les contrôles automatiques | `controles/` |
+| la version mod (essai) | `mod/` : le module et `construire.js`, qui copie la mission |
 
 ## Le téléchargement
 

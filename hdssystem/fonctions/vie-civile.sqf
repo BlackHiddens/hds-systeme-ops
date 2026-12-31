@@ -6,7 +6,7 @@
  * il n'y a rien, et rien ne tourne.
  *
  * Crédit : le trafic routier est confié à « Engima's Traffic », écrit
- * par Engima (libre d'utilisation, nom de l'auteur à citer). Il suit les
+ * par Engima (licence MIT, notice dans engima\LICENSE). Il suit les
  * joueurs de la même façon. Engima n'est pas exposé au scénario : il
  * est entièrement piloté d'ici, et tout ce qui le règle passe par les
  * paramètres ci-dessous.

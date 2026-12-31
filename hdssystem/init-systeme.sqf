@@ -135,7 +135,14 @@ if (!(missionNamespace getVariable ["hds_prerequis_ok", true])) exitWith {
     diag_log "[HDS][SYSTEME] /!\ ARRET : CBA_A3 est requis.";
 };
 
-private _mission = preprocessFile "hdssystem\init-scenario.sqf";
+// Version mod : le scénario est celui de la mission de la personne, s'il
+// y en a un. Sans lui, le PC de mission suffit.
+private _scenario = missionNamespace getVariable ["hds_chemin_scenario", "hdssystem\init-scenario.sqf"];
+if (_scenario == "") exitWith {
+    ["INFO", "SYSTEME", "pas de scenario dans cette mission : PC de mission seul"] call hds_fnc_log;
+};
+
+private _mission = preprocessFile _scenario;
 private _blancs  = toString [32, 9, 10, 13];
 
 if ((_mission splitString _blancs) isEqualTo []) exitWith {
@@ -144,5 +151,5 @@ if ((_mission splitString _blancs) isEqualTo []) exitWith {
     ] call hds_fnc_log;
 };
 
-[] execVM "hdssystem\init-scenario.sqf";
+[] execVM _scenario;
 ["INFO", "SYSTEME", "init-scenario.sqf lance"] call hds_fnc_log;

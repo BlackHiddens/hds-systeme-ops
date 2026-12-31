@@ -38,3 +38,6 @@ mission.sqm
 # ─── Contrôles automatiques : ce qu'ils installent et produisent ───
 controles/node_modules/
 controles/sortie/
+
+# ─── Le mod fabriqué par mod/construire.js ───
+mod/sortie/

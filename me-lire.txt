@@ -249,11 +249,18 @@ de kilo-octets ; le relief, lui, marche sur toutes les cartes, moddées
 comprises.
 
 
+VERSION MOD (ESSAI)
+-------------------
+Un module « PC de mission HDS » à poser dans n'importe quelle mission.
+Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
+« hds_ops-mod »). Cette mission-ci marche toujours sans addon.
+
+
 CRÉDITS
 -------
-Trafic routier civil : « Engima's Traffic », script écrit par Engima
-(dossier engima\). Libre d'utilisation, à condition de citer son nom
-dans ce qui est publié avec.
+Trafic routier civil : « Engima's Traffic », écrit par Engima (dossier
+engima\). Licence MIT, copyright (c) 2019 Engima : libre d'utilisation
+et de publication, à condition de joindre sa notice (engima\LICENSE).
 
 
 CE QUI N'EST PLUS LÀ
