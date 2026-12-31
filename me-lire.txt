@@ -256,6 +256,15 @@ Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
 « hds_ops-mod »). Cette mission-ci marche toujours sans addon.
 
 
+LICENCE
+-------
+Copyright (c) 2026 Hidden's (BlackHiddens), licence MIT : chacun peut
+reprendre, modifier et republier le code, à condition de garder cette
+notice avec ton nom (fichier LICENSE, copié aussi dans hdssystem\).
+Elle couvre le code, pas les images ni les sons. engima\ garde la
+sienne.
+
+
 CRÉDITS
 -------
 Trafic routier civil : « Engima's Traffic », écrit par Engima (dossier
