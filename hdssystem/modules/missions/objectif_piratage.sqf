@@ -30,13 +30,16 @@ publicVariable _nomvariable;
 // Contre un mur, dans un bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
 [_Piratobj, _zc, _zr, -1, _suivi] call hds_fnc_poserAbrite;
+// Sur une grande zone, il faut un indice qu'on voit de loin.
+private _antenne = [_Piratobj, objNull, _suivi] call hds_fnc_poserAntenne;
 _marqueurdemission setMarkerPos (_Piratobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 //creation de la tache
 _tache = "Tache_pirate" + _rnum;
 _tachemarquer = format ["%1",_veh_nom];
 _tachetitre = (_this select 1);
-_tacheDesc = format ["Telecharger les donnée de %1 dans la zone hostile",_veh_nom];
+_tacheDesc = format ["Téléchargez les données de %1 dans la zone hostile.",_veh_nom];
+_tacheDesc = _tacheDesc + (_antenne call hds_fnc_phraseRepere);
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -72,6 +75,7 @@ waitUntil {
     _Piratobj call hds_fnc_objetPerdu || { [_tache] call BIS_fnc_taskCompleted }
 };
 if !([_tache] call BIS_fnc_taskCompleted) then { [_tache,'FAILED',true] call BIS_fnc_taskSetState; };
+deleteVehicle _antenne;                                                       //Plus rien à chercher ici
 
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;
