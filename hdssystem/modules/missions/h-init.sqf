@@ -31,7 +31,7 @@ fnc_objectif_creermarqueur = compile preprocessFile "hdssystem\modules\missions\
 
 var_mission_transparance_marqueur = 0.2;
 var_mission_style_marqueur = "SolidBorder";
-var_mission_forme_marqueur = "Rectangle";
+var_mission_forme_marqueur = "Ellipse";
 
 /* publicVariable "var_mission_transparance_marqueur";
 publicVariable "var_mission_style_marqueur";

@@ -50,10 +50,10 @@ hdssysteme = if (hds_debug_choix isEqualType true) then {
 
 // Opacite des formes que le mode debug allume : cercles de secteur,
 // zones de combat. A 1 elles noircissent la carte et cachent le
-// terrain ; 0.3 laisse lire ce qu'il y a dessous. Ne s'applique qu'aux
+// terrain ; 0.15 laisse lire ce qu'il y a dessous. Ne s'applique qu'aux
 // marqueurs que le debug rend visibles : celui qu'une mission demande
 // pour elle-meme garde l'opacite qu'elle a choisie.
-hds_debug_alpha = 0.3;
+hds_debug_alpha = 0.15;
 
 // ─── Listes héritées, lues par aucun chemin actif ───
 sontdesappuismanageurs  = [];

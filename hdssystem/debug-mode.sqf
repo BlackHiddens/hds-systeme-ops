@@ -46,7 +46,7 @@ if (isNil "hds_debug_taches")    then { hds_debug_taches = [] };
 // Opacité des formes que le debug allume. Réglable depuis
 // mes-parametres.sqf ; à 1, les cercles de secteur noircissent la
 // carte et cachent le terrain qu'on cherche justement à lire.
-if (isNil "hds_debug_alpha") then { hds_debug_alpha = 0.3 };
+if (isNil "hds_debug_alpha") then { hds_debug_alpha = 0.15 };
 
 // L'opacité à appliquer à un marqueur : celle du debug, mais jamais
 // moins que celle que la mission a demandée pour lui.

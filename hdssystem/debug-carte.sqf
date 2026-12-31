@@ -103,6 +103,7 @@
                 _m setMarkerTypeLocal  "mil_objective";
                 _m setMarkerColorLocal _couleur;
                 _m setMarkerTextLocal  _texte;
+                _m setMarkerSizeLocal  [0.7, 0.7];
                 _elements pushBack _m;
             } forEach (missionNamespace getVariable ["hds_elements", []]);
 
@@ -137,8 +138,8 @@
                 _mGrp setMarkerTypeLocal  "mil_triangle";
                 _mGrp setMarkerColorLocal "ColorRed";
                 _mGrp setMarkerTextLocal  format ["%1 (%2u)", _gid, _nb];
-                _mGrp setMarkerSizeLocal  [1.5, 1.5];
-                _mGrp setMarkerAlphaLocal 1;
+                _mGrp setMarkerSizeLocal  [0.8, 0.8];
+                _mGrp setMarkerAlphaLocal 0.7;
                 _mkrs pushBack _mGrp;
 
                 // Points individuels
@@ -147,8 +148,8 @@
                     _pu setMarkerShapeLocal "ICON";
                     _pu setMarkerTypeLocal  "mil_dot";
                     _pu setMarkerColorLocal "ColorRed";
-                    _pu setMarkerSizeLocal  [0.55, 0.55];
-                    _pu setMarkerAlphaLocal 0.9;
+                    _pu setMarkerSizeLocal  [0.35, 0.35];
+                    _pu setMarkerAlphaLocal 0.55;
                     _mkrs pushBack _pu;
                 } forEach _vivants;
 
@@ -217,7 +218,7 @@
                     _ligne setMarkerShapeLocal    "POLYLINE";
                     _ligne setMarkerPolylineLocal _plat;
                     _ligne setMarkerColorLocal    _couleur;
-                    _ligne setMarkerAlphaLocal    0.7;
+                    _ligne setMarkerAlphaLocal    0.4;
                     _mkrs pushBack _ligne;
 
                     // Étapes numérotées, celle en cours en jaune :
@@ -231,9 +232,9 @@
                         _e setMarkerShapeLocal "ICON";
                         _e setMarkerTypeLocal  "mil_dot";
                         _e setMarkerColorLocal (["ColorYellow", _couleur] select (_n != _actuel));
-                        _e setMarkerSizeLocal  [0.5, 0.5];
+                        _e setMarkerSizeLocal  [0.35, 0.35];
                         _e setMarkerTextLocal  (format ["%1", _n]);
-                        _e setMarkerAlphaLocal 0.8;
+                        _e setMarkerAlphaLocal 0.55;
                         _mkrs pushBack _e;
                     } forEach _pts;
                 };
