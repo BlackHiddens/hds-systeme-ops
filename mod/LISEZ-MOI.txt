@@ -14,6 +14,15 @@ Essayer
   4. Relie le module à l'objet (clic droit > Connecter > Synchroniser).
   5. Lance, approche l'objet, molette : « Générer une mission ».
 
+La base
+  Par défaut, c'est l'emplacement du PC : un marqueur « Base » y est créé.
+  Pour la mettre ailleurs, pose un marqueur nommé hds_base_newhds.
+  Le point de réapparition reste celui de ta mission.
+
+Ta propre mission scénarisée
+  Écris-la avec le générateur et pose son hdssystem\init-scenario.sqf
+  dans le dossier de ta mission : le mod le lance.
+
 À vérifier
   - l'action apparaît sur l'objet ;
   - la mission « Récupérer des renseignements » se crée et se termine ;
