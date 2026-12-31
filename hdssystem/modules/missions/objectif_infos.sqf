@@ -30,14 +30,20 @@ publicVariable _nomvariable;
 
 // Sur une table, contre un mur.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
-(_suivi get "objets") pushBack ([_intelobj, _zc, _zr, _suivi] call hds_fnc_poserSurTable);
+private _table = [_intelobj, _zc, _zr, _suivi] call hds_fnc_poserSurTable;
+(_suivi get "objets") pushBack _table;
+// Sur une grande zone, il faut un indice qu'on voit de loin.
+private _antenne = [_intelobj, _table, _suivi] call hds_fnc_poserAntenne;
 _marqueurdemission setMarkerPos (_intelobj getPos [random ((_this select 2) * 0.4), random 360]);
 
 
 //creation de la tache
 _tache = "Tache_infos" + _rnum;
 _tachetitre = (_this select 1);
-_tacheDesc = format ["Cherchez les renseignements dans la zone d'opération : %1, posé sur une table.",_veh_nom];
+_tacheDesc = format ["Cherchez les documents dans la zone d'opération. Ils sont dans cet objet, posé sur une table : %1.",_veh_nom];
+if !(isNull _antenne) then {
+  _tacheDesc = _tacheDesc + ([" Une antenne signale l'endroit.", " Un drapeau rouge signale l'endroit."] select (_antenne isKindOf "FlagCarrier"));
+};
 
 // La tache est creee sans destination : c'est hds_fnc_debugTache
 // qui pose le repere quand le mode debug est allume, et qui le
@@ -48,6 +54,7 @@ _tacheDesc = format ["Cherchez les renseignements dans la zone d'opération : %1
 [_intelobj, "Document", _tache] call hds_fnc_debugElement;
 // Ramasser l'objet ; détruit ou supprimé, la tâche échoue.
 [[_intelobj], _tache, 3] call hds_fnc_objetsRamasser;
+deleteVehicle _antenne;                                                       //Plus rien à chercher ici
 deleteMarker _marqueurdemission;                                               //Supprime le marquer sur carte
 deleteMarker _marqueurzonedecombat;
 

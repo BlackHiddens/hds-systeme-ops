@@ -176,6 +176,10 @@ dans un bâtiment, document sur une table, terminal et caisse contre un
 mur, antenne près d'un bâtiment, camion au bord d'une route. Sans
 bâtiment alentour, un petit camp (une tente) est monté à côté.
 
+Renseignements : les documents sont dans une mallette, et une antenne
+posée sur le toit (ou à côté de la tente) signale l'endroit. Elle
+disparaît une fois les documents récupérés.
+
 Le PC de mission ne nettoie que les missions automatiques et les siennes,
 pas les étapes d'un scénario écrit dans init-scenario.sqf.
 

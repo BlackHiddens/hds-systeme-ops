@@ -157,7 +157,6 @@ hds_miradors_classes = [
 fnc_hds_ajoutaction            = compile preprocessFile "hdssystem\fonctions\ajouteraction.sqf";
 fnc_hds_arsenaux               = compile preprocessFile "hdssystem\fonctions\arsenaux.sqf";
 fnc_hds_medical                = compile preprocessFile "hdssystem\fonctions\lieumedical.sqf";
-fnc_hds_poste_de_communication = compile preprocessFile "hdssystem\fonctions\postedecommunication.sqf";
 
 // PC de mission : la fenêtre en jeu qui génère une mission à la demande.
 call compile preprocessFileLineNumbers "hdssystem\ui\console-mission.sqf";

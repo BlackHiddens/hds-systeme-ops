@@ -136,6 +136,37 @@ hds_fnc_campement = {
     _tente
 };
 
+// Un repère qu'on voit de loin : une antenne sur le toit au-dessus de
+// l'objet, ou à côté s'il n'a rien au-dessus. Un drapeau rouge si le jeu
+// n'a pas d'antenne. Rend le repère, ou objNull.
+// [objet, sa table, suivi] call hds_fnc_poserAntenne
+hds_fnc_poserAntenne = {
+    params ["_objet", "_table", "_suivi"];
+    private _classes = ["Land_SatelliteAntenna_01_F", "OmniDirectionalAntenna_01_black_F", "Flag_Red_F"]
+        select { isClass (configFile >> "CfgVehicles" >> _x) };
+    if (_classes isEqualTo []) exitWith { objNull };
+
+    // Le toit : la première surface rencontrée en descendant du ciel.
+    private _p = getPosASL _objet;
+    private _toit = lineIntersectsSurfaces [
+        _p vectorAdd [0, 0, 40], _p vectorAdd [0, 0, 0.6], _objet, _table, true, 1, "GEOM", "NONE"
+    ];
+    private _pos = if (_toit isEqualTo []) then {
+        AGLToASL (_objet getPos [3, random 360])
+    } else {
+        _toit select 0 select 0
+    };
+
+    private _antenne = createVehicle [_classes select 0, ASLToAGL _pos, [], 0, "CAN_COLLIDE"];
+    // Figée pour qu'elle reste sur le toit ; un drapeau doit flotter.
+    if !(_antenne isKindOf "FlagCarrier") then { _antenne enableSimulationGlobal false };
+    _antenne allowDamage false;
+    _antenne setPosASL _pos;
+    _antenne setVectorUp [0, 0, 1];
+    (_suivi get "objets") pushBack _antenne;
+    _antenne
+};
+
 // Pour ce qui reste dehors : autour d'un bâtiment s'il y en a un, plutôt
 // qu'en plein champ.  →  [centre, rayon]
 hds_fnc_presDunBatiment = {
