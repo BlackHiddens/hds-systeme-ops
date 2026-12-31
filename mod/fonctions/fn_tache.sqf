@@ -68,14 +68,15 @@ hds_ops_etapes pushBack _etape;
     private _rayon = (["Rayon", 150] call _chiffre) max 25;
 
     // ─── Les ennemis, avant ce qu'on pose au milieu d'eux ───
+    private _faction = _logic getVariable ["Faction", ""];
+    if (_faction == "") then { _faction = missionNamespace getVariable ["hds_mod_faction", ""] };
+    private _ennemi = if (_faction == "") then { east } else { _faction };
     private _force = ["Ennemis", 2] call _chiffre;
     if (_force > 0) then {
         if (isNil "hds_ops_zones") then { hds_ops_zones = [] };
         // Une zone déjà tenue par un autre module n'est pas occupée deux fois.
         if (hds_ops_zones findIf { _centre distance2D (_x select 0) < (_x select 1) } < 0) then {
             hds_ops_zones pushBack [_centre, _rayon];
-            private _faction = _logic getVariable ["Faction", ""];
-            private _ennemi = if (_faction == "") then { east } else { _faction };
             private _occupation = [_centre, _force, _ennemi, _rayon, false] spawn fnc_hds_occupations;
             waitUntil { sleep 1; scriptDone _occupation };
             if (["Renforts", false] call _coche) then {
@@ -95,7 +96,9 @@ hds_ops_etapes pushBack _etape;
         default           { "" };
     };
     if (_genre != "" && { _cibles isEqualTo [] }) then {
-        _cibles = [_genre, _centre, hds_rayon_objet, ["Combien", 1] call _chiffre] call fnc_scenario_creer;
+        // « Ennemis : aucun » : pas de gardes non plus, tu places les tiens.
+        private _gardes = if (_force > 0) then { _ennemi } else { false };
+        _cibles = [_genre, _centre, hds_rayon_objet, ["Combien", 1] call _chiffre, _gardes] call fnc_scenario_creer;
     };
     // « Voler » a besoin d'un nom de variable, comme dans l'éditeur.
     {

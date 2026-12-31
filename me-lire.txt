@@ -174,7 +174,10 @@ joueurs et les civils de la vie civile ne sont pas concernés.
 Au hasard ne veut pas dire n'importe où : otage et cibles dos au mur
 dans un bâtiment, document sur une table, terminal et caisse contre un
 mur, antenne près d'un bâtiment, camion au bord d'une route. Sans
-bâtiment alentour, un petit camp (une tente) est monté à côté.
+bâtiment où entrer à moins de 150 m, un petit camp (une tente) est
+monté à côté.
+
+L'ordinateur à pirater est gardé par deux hommes.
 
 Renseignements et piratage : une antenne posée sur le toit (ou à côté de
 la tente) signale où sont les documents (dans une mallette) ou
@@ -252,12 +255,15 @@ comprises.
 VERSION MOD (ESSAI)
 -------------------
 « Hidden System OPS » : des modules à poser dans n'importe quelle mission.
-Un PC de mission, des Paramètres (qui est chef, radio, médecin…), et des
+Un PC de mission, des Paramètres (qui est chef, radio, médecin…), une
+Mission publique (missions au hasard enchaînées), et des
 missions (otage, arrestation, détruire, voler,
 récupérer, pirater, sécuriser, rejoindre) : le module posé donne
 l'endroit, l'objet relié la cible, sinon le système la crée.
+La faction ennemie se choisit dans une liste, sur chaque mission ou par
+défaut dans les Paramètres.
 L'emplacement du PC devient la base (sauf marqueur hds_base_newhds posé
-ailleurs). Un hdssystem\init-scenario.sqf dans la mission est lancé.
+ailleurs), et on y réapparaît si la mission n'a pas son propre point. Un hdssystem\init-scenario.sqf dans la mission est lancé.
 Détails : mod\LISEZ-MOI.txt.
 Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
 « hds_ops-mod »). Cette mission-ci marche toujours sans addon.

@@ -28,7 +28,7 @@ private _script = switch (_type) do {
     case "logistique":     { [_pos, hds_txt_objectif_logistique, _taille, _suivi] spawn fnc_objectif_logistique };
     case "hvt":            { [_pos, hds_txt_objectif_hvt, _taille, _suivi] spawn fnc_objectif_tuer };
     case "renseignements": { [_pos, hds_txt_objectif_infos, _taille, _suivi] spawn fnc_objectif_infos };
-    case "piratage":       { [_pos, hds_txt_objectif_piratage, _taille, _suivi] spawn fnc_objectif_piratage };
+    case "piratage":       { [_pos, hds_txt_objectif_piratage, _taille, _suivi, _faction] spawn fnc_objectif_piratage };
     case "tenir":          { [_pos, hds_txt_objectif_structure, 200, 30, _faction, _suivi, _taille * 1.5] spawn fnc_objectif_capturerTenir };
     case "cache":          { [_pos, hds_txt_objectif_cache, _taille, _suivi] spawn fnc_objectif_cacheArmes };
     case "arrestation":    { [_pos, hds_txt_objectif_arrestation, _taille, _suivi] spawn fnc_objectif_apprehender };

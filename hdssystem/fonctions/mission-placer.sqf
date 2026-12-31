@@ -210,12 +210,16 @@ hds_fnc_poserAbrite = {
     };
 
     private _place = [_centre, _rayon, _ecart] call hds_fnc_placeDedans;
-    // Au hasard et rien par ici : on élargit à tout le cercle de la
-    // mission. Une zone choisie sur le PC, elle, est respectée.
-    if (_place isEqualTo [] && { _rayon > hds_rayon_objet }) then {
-        _place = [_centre, _rayon * 1.5, _ecart] call hds_fnc_placeDedans;
-    };
+    // Rien dans la zone : une maison un peu plus loin vaut mieux qu'un
+    // campement à côté d'elle. On élargit par paliers, jusqu'à 150 m au
+    // moins, une fois et demie le rayon pour une grande zone.
+    {
+        if (_place isEqualTo [] && { _x > _rayon }) then {
+            _place = [_centre, _x, _ecart] call hds_fnc_placeDedans;
+        };
+    } forEach [100, (_rayon * 1.5) max 150];
     if (_place isEqualTo []) exitWith {
+        ["INFO", "MISSIONS", format ["aucun interieur pres de %1 : campement", _centre]] call hds_fnc_log;
         private _tente = [[_centre, _rayon, 5] call hds_fnc_placeDehors, _suivi] call hds_fnc_campement;
         // Dos à la tente.
         private _cap = random 360;
@@ -256,6 +260,26 @@ hds_fnc_poserSurTable = {
     _objet setPosASL [_p select 0, _p select 1, _z];
 
     _table
+};
+
+// Deux gardes près de ce qu'il faut protéger, qui tiennent leur place.
+// [objet, faction] call hds_fnc_poserGardes  →  gardes
+hds_fnc_poserGardes = {
+    params ["_objet", ["_faction", east]];
+    private _cfg = [_faction, "PATROUILLE"] call hds_fnc_factionGroupe;
+    private _classes = (("true" configClasses _cfg) apply { getText (_x >> "vehicle") })
+        select { _x isKindOf "CAManBase" };
+    if (_classes isEqualTo []) exitWith { [] };
+
+    ([_faction] call hds_fnc_factionResoudre) params ["", "_camp"];
+    private _groupe = createGroup [_camp, true];
+    for "_i" from 1 to 2 do {
+        _groupe createUnit [selectRandom _classes, getPosATL _objet, [], 0, "NONE"];
+    };
+    private _gardes = units _groupe;
+    [_gardes, _objet] call hds_fnc_poserAutour;
+    { _x disableAI "PATH" } forEach _gardes;
+    _gardes
 };
 
 // Des hommes autour d'un autre : aux autres places de son bâtiment, ou en

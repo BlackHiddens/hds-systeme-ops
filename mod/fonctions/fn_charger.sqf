@@ -23,10 +23,12 @@ hds_chemin_scenario = ["", "hdssystem\init-scenario.sqf"] select (fileExists "hd
     // « Paramètres » ont posé leurs réglages, s'ils sont là.
     waitUntil { missionNamespace getVariable ["BIS_fnc_init", false] || { time > 1 } };
     private _sansPc = isNil "hds_mod_pc";
-    (missionNamespace getVariable ["hds_mod_pc", [[], false]]) params ["_pc", "_pcAdmins"];
+    (missionNamespace getVariable ["hds_mod_pc", [[], false, ""]]) params ["_pc", "_pcAdmins", ["_adminsPc", ""]];
     (missionNamespace getVariable ["hds_mod_param", ["", 0, true, [], [], [], [], [], [], 0, [], ""]])
         params ["_admins", "_debug", "_camps", "_chefs", "_radios", "_medecins", "_ingenieurs", "_arsenaux", "_soins", "_appels", "_postes", "_marqueur"];
     if (_appels isEqualType "") then { _appels = parseNumber _appels };
+    // Les administrateurs se notent sur le PC, sur « Paramètres », ou les deux.
+    _admins = format ["%1,%2", _admins, _adminsPc];
     // Envoyé aussi aux joueurs.
     hds_mod_options = [_pc, _pcAdmins, _admins, _debug, _chefs, _radios, _medecins, _ingenieurs, _arsenaux, _soins, _postes, _marqueur];
 
@@ -67,7 +69,24 @@ hds_chemin_scenario = ["", "hdssystem\init-scenario.sqf"] select (fileExists "hd
         _nom setMarkerColorLocal "ColorWEST";
         _nom setMarkerText "Base";
     };
-    [] spawn { call hds_fnc_baseMarqueur };
+    // Et la réapparition autour, si la mission n'a pas la sienne.
+    [] spawn {
+        call hds_fnc_baseMarqueur;
+        if (allMapMarkers findIf { (toLower _x) find "respawn" == 0 } >= 0) exitWith {};
+        private _joueurs = playableUnits + switchableUnits;
+        private _camps = [west, east, independent] select {
+            private _camp = _x;
+            _joueurs findIf { side group _x == _camp } >= 0
+        };
+        if (_camps isEqualTo []) then { _camps = [west] };
+        {
+            private _nom = ["respawn_west", "respawn_east", "respawn_guerrila"] select ([west, east, independent] find _x);
+            createMarker [_nom, (getMarkerPos (hdsnombase select 0)) getPos [6, random 360]];
+            _nom setMarkerType "Empty";
+        } forEach _camps;
+        hds_ops_respawn = true;
+        publicVariable "hds_ops_respawn";
+    };
 
     private _systeme = [] execVM "\z\hds_ops\addons\main\hdssystem\init-systeme.sqf";
 

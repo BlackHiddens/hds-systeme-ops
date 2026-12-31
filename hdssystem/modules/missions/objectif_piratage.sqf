@@ -30,6 +30,7 @@ publicVariable _nomvariable;
 // Contre un mur, dans un bâtiment.
 ([_suivi, _this select 0, _this select 2] call hds_fnc_zoneObjet) params ["_zc", "_zr"];
 [_Piratobj, _zc, _zr, -1, _suivi] call hds_fnc_poserAbrite;
+(_suivi get "objets") append ([_Piratobj, _this param [4, east]] call hds_fnc_poserGardes);
 // Sur une grande zone, il faut un indice qu'on voit de loin.
 private _antenne = [_Piratobj, objNull, _suivi] call hds_fnc_poserAntenne;
 _marqueurdemission setMarkerPos (_Piratobj getPos [random ((_this select 2) * 0.4), random 360]);

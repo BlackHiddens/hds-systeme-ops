@@ -254,7 +254,7 @@ hds_fnc_consoleClic = {
 
     // Dire tout de suite s'il y a un bâtiment pour l'accueillir.
     private _dehors = (_tache select 0) in ["communication", "logistique"];
-    private _batiment = (nearestObjects [_pos, ["House"], hds_rayon_objet])
+    private _batiment = (nearestObjects [_pos, ["House"], 150])
         findIf { !((_x buildingPos -1) isEqualTo []) } >= 0;
     _etat ctrlSetText (
         ["Aucun bâtiment ici : ce sera dans un petit camp.", "Emplacement choisi."] select (_dehors || _batiment)
