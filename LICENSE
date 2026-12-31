@@ -1,21 +1,21 @@
-MIT License
-
+HDS Ops
 Copyright (c) 2026 Hidden's (BlackHiddens)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Ce code est partagé sous la licence Arma Public License Share Alike (APL-SA).
+This work is licensed under the Arma Public License Share Alike (APL-SA).
+Texte complet / full text :
+https://www.bohemia.net/community/licenses/arma-public-license-share-alike
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+En bref (seul le texte complet fait foi) :
+- citez « Hidden's (BlackHiddens) » et le lien du projet, y compris sur la
+  page de ce que vous publiez (Workshop), et dites ce que vous avez modifié ;
+- pas d'usage commercial ;
+- uniquement pour les jeux Arma ;
+- une version modifiée se partage sous la même licence.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Projet : https://github.com/BlackHiddens/hds-systeme-ops
+
+Fourni tel quel, sans garantie.
+
+Non couverts : le dossier engima (Engima's Traffic, licence MIT, voir
+engima/LICENSE), les images et les sons.

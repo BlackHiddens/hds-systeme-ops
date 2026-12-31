@@ -258,11 +258,12 @@ Sur GitHub : dossier mod\ (le mod tout prêt est dans l'onglet Actions,
 
 LICENCE
 -------
-Copyright (c) 2026 Hidden's (BlackHiddens), licence MIT : chacun peut
-reprendre, modifier et republier le code, à condition de garder cette
-notice avec ton nom (fichier LICENSE, copié aussi dans hdssystem\).
-Elle couvre le code, pas les images ni les sons. engima\ garde la
-sienne.
+Copyright (c) 2026 Hidden's (BlackHiddens), Arma Public License Share
+Alike (APL-SA). Ceux qui reprennent le code doivent te citer (page
+Workshop comprise), ne pas le vendre, rester dans les jeux Arma, et
+partager leurs versions modifiées sous la même licence.
+Fichier LICENSE (copié aussi dans hdssystem\). Elle couvre le code, pas
+les images ni les sons. engima\ garde la sienne (MIT).
 
 
 CRÉDITS
