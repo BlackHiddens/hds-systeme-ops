@@ -174,7 +174,8 @@ joueurs et les civils de la vie civile ne sont pas concernés.
 Au hasard ne veut pas dire n'importe où : otage et cibles dos au mur
 dans un bâtiment, document sur une table, terminal et caisse contre un
 mur, antenne près d'un bâtiment, camion au bord d'une route. Sans
-bâtiment alentour, un petit camp (une tente) est monté à côté.
+bâtiment où entrer à moins de 150 m, un petit camp (une tente) est
+monté à côté.
 
 Renseignements et piratage : une antenne posée sur le toit (ou à côté de
 la tente) signale où sont les documents (dans une mallette) ou

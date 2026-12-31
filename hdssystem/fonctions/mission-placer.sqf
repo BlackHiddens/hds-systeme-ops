@@ -210,12 +210,16 @@ hds_fnc_poserAbrite = {
     };
 
     private _place = [_centre, _rayon, _ecart] call hds_fnc_placeDedans;
-    // Au hasard et rien par ici : on élargit à tout le cercle de la
-    // mission. Une zone choisie sur le PC, elle, est respectée.
-    if (_place isEqualTo [] && { _rayon > hds_rayon_objet }) then {
-        _place = [_centre, _rayon * 1.5, _ecart] call hds_fnc_placeDedans;
-    };
+    // Rien dans la zone : une maison un peu plus loin vaut mieux qu'un
+    // campement à côté d'elle. On élargit par paliers, jusqu'à 150 m au
+    // moins, une fois et demie le rayon pour une grande zone.
+    {
+        if (_place isEqualTo [] && { _x > _rayon }) then {
+            _place = [_centre, _x, _ecart] call hds_fnc_placeDedans;
+        };
+    } forEach [100, (_rayon * 1.5) max 150];
     if (_place isEqualTo []) exitWith {
+        ["INFO", "MISSIONS", format ["aucun interieur pres de %1 : campement", _centre]] call hds_fnc_log;
         private _tente = [[_centre, _rayon, 5] call hds_fnc_placeDehors, _suivi] call hds_fnc_campement;
         // Dos à la tente.
         private _cap = random 360;
