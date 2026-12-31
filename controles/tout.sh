@@ -6,7 +6,7 @@
 cd "$(dirname "$0")" || exit 1
 rm -rf sortie
 echec=0
-for controle in "node generateur.js" "sh scripts.sh" "node diagnostic.js"; do
+for controle in "node generateur.js" "sh scripts.sh" "node diagnostic.js" "node ../mod/construire.js"; do
   echo
   echo "=== $controle"
   $controle || echec=1

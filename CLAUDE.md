@@ -33,6 +33,10 @@ Ce qu'un joueur reçoit selon son rôle (capacités, actions posées sur lui) va
 - Un objectif pose ses éléments avec `fonctions/mission-placer.sqf` (dos au mur, sur une table, bord de route, près d'un bâtiment, sinon un campement), jamais au milieu de nulle part. La zone choisie sur le PC arrive dans `_suivi` sous la clé `zone`.
 - La vie civile (`fonctions/vie-civile.sqf`) ne supprime que ce qu'elle a créé (`hds_civil_ambiance`).
 
+## Version mod (`mod/`, essai)
+
+`mod/construire.js` copie les scripts de la mission dans un addon et réécrit les chemins écrits entre guillemets (`"hdssystem\...`, `"engima\...`) : un chemin construit autrement casse le mod. `mod/fonctions/` remplace `initserver.sqf`, `initplayerlocal.sqf` et `onplayerrespawn.sqf` : un changement dans ces trois-là se reporte aussi là. Ne jamais copier la mission dans `mod/`.
+
 ## PC de mission
 
 `ui/console-mission.sqf` (client, contrôles créés par `ctrlCreate`) envoie au serveur (`fonctions/console-serveur.sqf`), qui revérifie tout. Un « Lancer » crée une seule mission, décrite par sa liste de tâches `[type, emplacement]` ; plusieurs missions du PC peuvent tourner en même temps.

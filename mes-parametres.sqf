@@ -29,9 +29,15 @@ sontdesconsolesdemission      = nil;
 hds_administrateurs      = ["76561198024919122"];
 hds_console_admins_seuls = false;
 
+// Version mod : les réglages du module. Dans la mission HDS, rien.
+call (missionNamespace getVariable ["hds_reglages_module", {}]);
+
 // call compile et non #include : une faute de frappe dans tes réglages
-// ne fait tomber qu'eux, pas tout le système.
-call compile preprocessFileLineNumbers "mes-reglages.sqf";
+// ne fait tomber qu'eux, pas tout le système. En mod, le fichier est
+// facultatif.
+if (isNil "hds_reglages_module" || { fileExists "mes-reglages.sqf" }) then {
+    call compile preprocessFileLineNumbers "mes-reglages.sqf";
+};
 
 // PC de mission : à défaut, le poste de communication.
 if (isNil "sontdesconsolesdemission") then { sontdesconsolesdemission = +sontdespostesdecommunications };

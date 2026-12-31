@@ -1,0 +1,29 @@
+HDS Ops — version mod (essai)
+=============================
+
+Installer
+  1. Copie le dossier @hds_ops sur ton PC.
+  2. Lanceur Arma 3 > Mods > « Mod local » > choisis @hds_ops.
+     Active aussi CBA_A3.
+
+Essayer
+  1. Ouvre une mission dans l'éditeur (pas NewHDS : elle a déjà le
+     système, le module y est ignoré).
+  2. Pose un objet qui servira de PC (table, ordinateur, caisse).
+  3. F5 > Modules > HDS Ops > « PC de mission HDS ».
+  4. Relie le module à l'objet (clic droit > Connecter > Synchroniser).
+  5. Lance, approche l'objet, molette : « Générer une mission ».
+
+À vérifier
+  - l'action apparaît sur l'objet ;
+  - la mission « Récupérer des renseignements » se crée et se termine ;
+  - après une mort, le système marche toujours ;
+  - en cas de souci : Échap > « HDS — Outils admin » > copie des erreurs
+    (mets ton UID Steam dans « Administrateurs » du module).
+
+Publier : Arma 3 Tools > Publisher > dossier @hds_ops. Attends d'avoir
+essayé en jeu.
+
+Crédits
+Trafic civil : Engima's Traffic, copyright (c) 2019 Engima, licence MIT
+(notice dans le mod, engima\LICENSE).

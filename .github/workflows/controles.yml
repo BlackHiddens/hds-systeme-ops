@@ -32,3 +32,9 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - run: sh controles/tout.sh
+      # Le mod d'essai, à télécharger depuis l'onglet « Actions ».
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hds_ops-mod
+          path: mod/sortie/@hds_ops
+          if-no-files-found: error
