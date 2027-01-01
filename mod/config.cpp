@@ -401,7 +401,7 @@ class CfgVehicles {
     class hds_ops_zeus: Module_F {
         scope = 1;
         scopeCurator = 2;
-        displayName = "Mission ici";
+        displayName = "Générer une mission";
         category = "hds_ops";
         author = "Hidden's";
         function = "hds_ops_fnc_zeus";

@@ -41,11 +41,11 @@ Module « Mission publique »
   difficulté, lieux, faction, civils, renforts. Pose aussi un PC de
   mission pour nettoyer une mission bloquée.
 
-Dans Zeus : « Mission ici »
-  Modules > Hidden System OPS > « Mission ici », posé sur la carte : la
-  fenêtre du PC de mission s'ouvre avec ce lieu déjà choisi. Rien n'est à
-  poser dans l'éditeur avant. Le Zeus passe outre « PC réservé aux
-  administrateurs ».
+Dans Zeus : « Générer une mission »
+  Modules > Hidden System OPS > « Générer une mission », posé sur la
+  carte : la fenêtre du PC de mission s'ouvre avec ce lieu déjà choisi.
+  Rien n'est à poser dans l'éditeur avant. Le Zeus passe outre « PC réservé
+  aux administrateurs ».
 
 Modules de mission
   Pose le module là où ça se passe. Le PC de mission n'est pas obligatoire.

@@ -261,8 +261,8 @@ Mission publique (missions au hasard enchaînées), et des
 missions (otage, arrestation, détruire, voler,
 récupérer, pirater, sécuriser, rejoindre) : le module posé donne
 l'endroit, l'objet relié la cible, sinon le système la crée.
-Dans Zeus, le module « Mission ici » ouvre la fenêtre du PC de mission avec
-ce lieu déjà choisi.
+Dans Zeus, le module « Générer une mission » ouvre la fenêtre du PC de
+mission avec ce lieu déjà choisi.
 La faction ennemie se choisit dans une liste, sur chaque mission ou par
 défaut dans les Paramètres.
 L'emplacement du PC devient la base (sauf marqueur hds_base_newhds posé

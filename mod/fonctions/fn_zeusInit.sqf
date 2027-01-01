@@ -1,7 +1,8 @@
 /*
  * hds_ops_fnc_zeusInit
- * Dans toute mission : « Mission ici » doit être proposé à chaque Zeus, même
- * sans module posé dans l'éditeur et même à un Zeus créé en cours de partie.
+ * Dans toute mission : « Générer une mission » doit être proposé à chaque
+ * Zeus, même sans module posé dans l'éditeur et même à un Zeus créé en cours
+ * de partie.
  * Serveur.
  */
 if (!isServer) exitWith {};
