@@ -6,7 +6,8 @@ class CfgPatches {
         author = "Hidden's";
         units[] = {
             "hds_ops_module", "hds_ops_parametres", "hds_ops_publique", "hds_ops_otage", "hds_ops_arreter", "hds_ops_detruire", "hds_ops_voler",
-            "hds_ops_collecter", "hds_ops_pirater", "hds_ops_securiser", "hds_ops_rejoindre"
+            "hds_ops_collecter", "hds_ops_pirater", "hds_ops_securiser", "hds_ops_rejoindre",
+            "hds_ops_zeus"
         };
         weapons[] = {};
         requiredVersion = 2.18;
@@ -26,6 +27,10 @@ class CfgFunctions {
             class charger {};
             class client {};
             class reglages {};
+            class zeus {};
+            class zeusDemande {};
+            class zeusOuvrir {};
+            class zeusInit { postInit = 1; };
         };
     };
 };
@@ -390,6 +395,19 @@ class CfgVehicles {
         class ModuleDescription: ModuleDescription {
             description = "Des missions au hasard s'enchaînent. Avec un PC de mission, on peut nettoyer une mission bloquée.";
         };
+    };
+
+    // Dans Zeus seulement : ouvre la fenêtre du PC à l'endroit du module.
+    class hds_ops_zeus: Module_F {
+        scope = 1;
+        scopeCurator = 2;
+        displayName = "Générer une mission";
+        category = "hds_ops";
+        author = "Hidden's";
+        function = "hds_ops_fnc_zeus";
+        isGlobal = 1;
+        isTriggerActivated = 0;
+        isDisposable = 0;
     };
 
     // ─── Modules de mission ───

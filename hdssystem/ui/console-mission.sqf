@@ -281,7 +281,10 @@ hds_fnc_consoleAfficher = {
     params [["_factions", []], ["_enCours", []]];
     if !(hasInterface) exitWith {};
 
-    private _d = (findDisplay 46) createDisplay "RscDisplayEmpty";
+    // Ouverte depuis Zeus, la fenêtre doit passer par-dessus son écran.
+    private _parent = findDisplay 312;
+    if (isNull _parent) then { _parent = findDisplay 46 };
+    private _d = _parent createDisplay "RscDisplayEmpty";
     if (isNull _d) exitWith {};
 
     private _w = safeZoneW * 0.72;
@@ -465,8 +468,15 @@ hds_fnc_consoleAfficher = {
         };
     }];
 
-    [_d, []] call hds_fnc_consoleLieu;
+    // Un lieu déjà donné (module Zeus) : la carte s'ouvre dessus.
+    private _depart = missionNamespace getVariable ["hds_console_depart", []];
+    hds_console_depart = [];
+    [_d, _depart] call hds_fnc_consoleLieu;
 
-    _carte ctrlMapAnimAdd [0, 0.8, [worldSize / 2, worldSize / 2, 0]];
+    if (_depart isEqualTo []) then {
+        _carte ctrlMapAnimAdd [0, 0.8, [worldSize / 2, worldSize / 2, 0]];
+    } else {
+        _carte ctrlMapAnimAdd [0, 0.15, _depart];
+    };
     ctrlMapAnimCommit _carte;
 };
