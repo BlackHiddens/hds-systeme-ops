@@ -7,6 +7,12 @@
  */
 if (!isServer) exitWith {};
 
+// Zeus ne propose que les addons activés. CBA les active tous au démarrage,
+// mais pas toujours en aperçu solo depuis l'éditeur (comme le fait ACE).
+if (!isMultiplayer && { !isNull (findDisplay 313) }) then {
+    activateAddons (("true" configClasses (configFile >> "CfgPatches")) apply { configName _x });
+};
+
 [] spawn {
     while { true } do {
         {
