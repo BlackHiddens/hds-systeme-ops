@@ -21,6 +21,7 @@ hds_fnc_consoleAutorise = {
 
     private _ok = !(missionNamespace getVariable ["hds_console_admins_seuls", false])
         || { (getPlayerUID _joueur) in hds_administrateurs }
+        || { !isNull (getAssignedCuratorLogic _joueur) }
         || { hasInterface && { local _joueur } };
 
     if (!_ok) then {
